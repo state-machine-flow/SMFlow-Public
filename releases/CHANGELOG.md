@@ -10,6 +10,51 @@ All notable changes to SMFlow are recorded here. The format follows
 ### Changed
 ### Fixed
 
+## [1.4.0] - 2026-11-30
+
+### Added
+
+- **Subflows.** Turn a group of nodes into a reusable building block. Select them and choose
+  **Make Subflow from Selection** (Ctrl+Shift+G): they become one node, with inputs and outputs
+  where your wires crossed the selection, and the flow works exactly as before. Place the same
+  subflow as many times as you need. Each copy has its own state, and fixing the subflow once fixes
+  every copy.
+  - Every subflow gets its own violet tab after your task tabs. Click it, or double-click a
+    subflow node, to edit it; click a task tab to go back.
+  - Rename a subflow's inputs and outputs by selecting them inside the subflow. Every copy's wires
+    follow.
+  - **Explode Instance** turns a subflow node back into its nodes.
+  - In the simulator, a subflow node shows live values on its inputs and outputs. Opening a
+    subflow from one of its copies shows that copy's live values inside it.
+- **The editor remembers where you were.** Each tab keeps its zoom and position when you switch
+  away and back. Reopening a project brings you back to the tab and view you left. This is saved
+  in a `.smflow.user` file next to your project, which you can leave out of source control.
+- **Lookup Table node.** Turns a number (such as a gear or mode code) into a value from a table you
+  type in, with a default for anything not listed. One node replaces a Value Map feeding a chain of
+  Selects.
+- **Active-low digital outputs.** Tick **Active-low** on an output's pin for relay boards and
+  anything else that switches on when the pin is LOW. Your flow still writes "on" as true, with no
+  NOT node needed.
+- **To Text can print several values on one line**, each with its own number format, for example
+  `2.660V, pos 2`.
+- **More on the right-click menu:** group, make or open a subflow, explode a subflow, and rename or
+  delete a group.
+- **AI assistants** can now create and edit subflows and group nodes, and warn you when the editor
+  and the assistant's SMFlow are different versions.
+
+### Fixed
+
+- Text with symbols such as arrows, dashes or degree signs, sent by an AI assistant on Windows,
+  no longer arrives garbled.
+- The simulator now prints the whole line from a To Text format, not just the number.
+- An AI assistant now sees node comments and input constants when it reads your flow, and nodes it
+  adds keep their comments, constants and size.
+- An AI assistant's build of a project open in the editor now uses the editor's pin assignments.
+- An AI assistant's misspelled instruction is now rejected with an explanation instead of being
+  quietly ignored.
+- Undoing a node deletion now restores it to its original place, so your flow runs exactly as it did
+  before.
+
 ## [1.3.0] - 2026-11-17
 
 ### Added
