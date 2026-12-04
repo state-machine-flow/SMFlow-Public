@@ -1,5 +1,12 @@
 # Standalone Electric Cooling Fan Controller (EF-ECU)
 
+> **New to this sample?** Start with the minimal [cooling-fan-controller-basic](../cooling-fan-controller-basic/README.md) version, which shows just the core control idea in a handful of nodes. The full version adds:
+> - After-run cooldown (30 s TOF) that keeps Fan 1 running after key-off while coolant stays hot
+> - A second stage (96/91 °C) driving the Fan 2 relay and 100 % Fan 1 duty
+> - A/C request and the 70 km/h ram-air lockout for Stage 1
+> - Sensor plausibility (In Range 0-130 °C) and 106 °C emergency cooling
+> - Fan-failure latch and the warning lamp with bulb check
+
 An industry reference implementation of an electronic cooling fan control unit for automotive retrofits and restomods, replacing inefficient mechanical engine-driven clutch fans with modern dual electric cooling fans (e.g. Spal, Derale, Flex-A-Lite, or OEM dual-fan assemblies from C6 Corvette, Ford Contour, or GM LS/LT trucks).
 
 Designed for classic muscle car restomods, pro-touring builds, custom hot rods, truck repowers, and aftermarket EFI conversions (e.g. Holley Sniper/Terminator, Haltech, MoTeC, FiTech) requiring standalone multi-stage temperature regulation, A/C condenser cooling, vehicle speed ram-air lockouts, and post-shutdown after-run cooling.
@@ -61,7 +68,7 @@ The SMFlow **Electric Cooling Fan Controller** solves these challenges with dete
 
 ## 3. Calibrated Setpoints & Operating Modes
 
-| Parameter Variable | Calibrated Value | Function |
+| Parameter | Calibrated Value | Function |
 | :--- | :---: | :--- |
 | `TempStage1On` | **88.0°C (190.4°F)** | Primary fan cut-in setpoint (thermostat full-open temperature). |
 | `TempStage1Off` | **83.0°C (181.4°F)** | Primary fan cut-out setpoint providing **5.0°C hysteresis deadband**. |
@@ -133,6 +140,16 @@ When the driver switches the ignition key OFF:
 | `Fan1Pwm` | **GP16** | Output | PWM | 20 kHz PWM signal driving solid-state power module (e.g. C6 Corvette / Ford PWM fan module). |
 | `Fan2Relay` | **GP17** | Output | Digital | Logic-level N-FET (2N7002 / IRLZ44N) driving coil of standard 40 A SPST automotive relay. |
 | `WarningOutput` | **GP18** | Output | Digital | Low-side driver or smart high-side switch powering dash "CHECK COOLANT" lamp. |
+
+---
+
+### SMFlow Graph Notes
+
+The graph is drawn in labelled group boxes, read left to right: **Inputs**, **Sensor fault / overheat emergency**, **Stage 1 / Stage 2 demand**, **After-run cooldown**, **Fan outputs**, **Warning lamp**. Each stage is one **Hysteresis** node (Stage 1 on 88 / off 83 °C, Stage 2 on 96 / off 91 °C) and the sensor check is one **In Range** node (0-130 °C, `outOfRange` used). `CoolantTemp` and `Ignition` each reach four groups, so they leave the Inputs group through an on-page connector and re-enter each group through a matching connector instead of long wires.
+
+Thresholds, setpoints and duty cycles are **inline input constants** typed directly onto the Compare and Select inputs that use them (shown as `=value` on the port), so the graph carries no constant variables or Variable Read nodes. The parameter names in this README label those values.
+
+The high-speed demand (emergency OR Stage 2) is a single OR that drives the Fan 2 relay directly and selects 100% Fan 1 duty; both of its terms are already gated by ignition, so no extra ignition AND is needed. The ram-air gate is a single Compare (`VehicleSpeed < 70.0`).
 
 ---
 

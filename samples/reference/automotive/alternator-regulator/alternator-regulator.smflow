@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "alternator-regulator",
   "targets": [
     "rp2040-pico",
@@ -16,7 +16,7 @@
       "id": "in_ign",
       "type": "digital-input",
       "name": "Ignition",
-      "comment": "Switched +12V vehicle ignition RUN input (level-shifted to 3.3V). True indicates ignition is active."
+      "comment": "Switched \u002B12V vehicle ignition RUN input (level-shifted to 3.3V). True indicates ignition is active."
     },
     {
       "id": "in_eng",
@@ -34,61 +34,7 @@
       "id": "in_temp",
       "type": "analog-input",
       "name": "AlternatorTemp",
-      "comment": "Alternator housing / rectifier heatsink temperature in °C from NTC thermistor or analog sensor."
-    },
-    {
-      "id": "rd_vlow",
-      "type": "variable-read",
-      "name": "VTargetLow",
-      "comment": "Lower voltage regulation threshold (14.15V) for hysteresis band."
-    },
-    {
-      "id": "rd_vhigh",
-      "type": "variable-read",
-      "name": "VTargetHigh",
-      "comment": "Upper voltage regulation threshold (14.25V) for hysteresis band."
-    },
-    {
-      "id": "rd_vov",
-      "type": "variable-read",
-      "name": "VOvervoltageLimit",
-      "comment": "Critical overvoltage threshold (15.60V) for safety shutdown."
-    },
-    {
-      "id": "rd_tderate",
-      "type": "variable-read",
-      "name": "TempDerateLimit",
-      "comment": "Thermal derating threshold (105.0°C) triggering reduced excitation duty ceiling."
-    },
-    {
-      "id": "rd_tshutdown",
-      "type": "variable-read",
-      "name": "TempShutdownLimit",
-      "comment": "Critical thermal shutdown threshold (130.0°C) triggering emergency shutdown."
-    },
-    {
-      "id": "rd_dboost",
-      "type": "variable-read",
-      "name": "DutyBoost",
-      "comment": "Field excitation PWM duty (0.80 = 80%, commanding 14.94V per GM RVC spec) applied when voltage is below target."
-    },
-    {
-      "id": "rd_dfloat",
-      "type": "variable-read",
-      "name": "DutyFloat",
-      "comment": "Field excitation PWM duty (0.20 = 20%, commanding 11.56V per GM RVC spec) applied when voltage is at/above target."
-    },
-    {
-      "id": "rd_dderate",
-      "type": "variable-read",
-      "name": "DutyDerated",
-      "comment": "Field excitation PWM duty ceiling (0.40 = 40%, commanding 12.68V per GM RVC spec) applied under thermal derating."
-    },
-    {
-      "id": "rd_doff",
-      "type": "variable-read",
-      "name": "DutyOff",
-      "comment": "Zero field excitation PWM duty (0.00 = 0%) applied during shutdown, cranking, or fault (disables GM generator field)."
+      "comment": "Alternator housing / rectifier heatsink temperature in \u00B0C from NTC thermistor or analog sensor."
     },
     {
       "id": "gate_crank_check",
@@ -107,22 +53,28 @@
       "id": "cmp_vlow",
       "type": "compare",
       "properties": {
-        "operator": "<"
+        "operator": "\u003C"
       },
-      "comment": "Compares BatterySense < VTargetLow (14.15V) to trigger boost charging."
+      "comment": "Compares BatterySense \u003C VTargetLow (14.15V) to trigger boost charging.",
+      "inputs": {
+        "b": "14.15"
+      }
     },
     {
       "id": "cmp_vhigh",
       "type": "compare",
       "properties": {
-        "operator": ">"
+        "operator": "\u003E"
       },
-      "comment": "Compares BatterySense > VTargetHigh (14.25V) to switch to float regulating."
+      "comment": "Compares BatterySense \u003E VTargetHigh (14.25V) to switch to float regulating.",
+      "inputs": {
+        "b": "14.25"
+      }
     },
     {
       "id": "latch_boost",
       "type": "set-reset",
-      "comment": "Regulation hysteresis latch: Set on V < 14.15V, Reset on V > 14.25V to prevent high-frequency chatter."
+      "comment": "Regulation hysteresis latch: Set on V \u003C 14.15V, Reset on V \u003E 14.25V to prevent high-frequency chatter."
     },
     {
       "id": "sel_reg_duty",
@@ -130,15 +82,22 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Selects DutyBoost (0.80) when boost latch is active, else DutyFloat (0.20)."
+      "comment": "Selects DutyBoost (0.80) when boost latch is active, else DutyFloat (0.20).",
+      "inputs": {
+        "whenFalse": "0.20",
+        "whenTrue": "0.80"
+      }
     },
     {
       "id": "cmp_derate",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if AlternatorTemp >= TempDerateLimit (105.0°C) for thermal protection."
+      "comment": "Checks if AlternatorTemp \u003E= TempDerateLimit (105.0\u00B0C) for thermal protection.",
+      "inputs": {
+        "b": "105.0"
+      }
     },
     {
       "id": "sel_thermal_duty",
@@ -146,23 +105,32 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Selects DutyDerated (0.40) when overheated, otherwise passes normal regulated duty."
+      "comment": "Selects DutyDerated (0.40) when overheated, otherwise passes normal regulated duty.",
+      "inputs": {
+        "whenTrue": "0.40"
+      }
     },
     {
       "id": "cmp_tshutdown",
       "type": "compare",
       "properties": {
-        "operator": ">"
+        "operator": "\u003E"
       },
-      "comment": "Detects severe overtemperature (> 130.0°C) triggering emergency shutdown."
+      "comment": "Detects severe overtemperature (\u003E 130.0\u00B0C) triggering emergency shutdown.",
+      "inputs": {
+        "b": "130.0"
+      }
     },
     {
       "id": "cmp_ov",
       "type": "compare",
       "properties": {
-        "operator": ">"
+        "operator": "\u003E"
       },
-      "comment": "Detects hazardous overvoltage (> 15.60V) to protect vehicle electrical systems."
+      "comment": "Detects hazardous overvoltage (\u003E 15.60V) to protect vehicle electrical systems.",
+      "inputs": {
+        "b": "15.60"
+      }
     },
     {
       "id": "gate_fault",
@@ -195,7 +163,10 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Master excitation switch: routes active duty when healthy, 0.00 when stopped, cranking, or faulted."
+      "comment": "Master excitation switch: routes active duty when healthy, 0.00 when stopped, cranking, or faulted.",
+      "inputs": {
+        "whenFalse": "0.00"
+      }
     },
     {
       "id": "out_pwm",
@@ -269,32 +240,12 @@
     },
     {
       "from": {
-        "node": "rd_vlow",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_vlow",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "in_vbatt",
         "port": "value"
       },
       "to": {
         "node": "cmp_vhigh",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_vhigh",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_vhigh",
-        "port": "b"
       }
     },
     {
@@ -329,26 +280,6 @@
     },
     {
       "from": {
-        "node": "rd_dboost",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_reg_duty",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_dfloat",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_reg_duty",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
         "node": "in_temp",
         "port": "value"
       },
@@ -359,32 +290,12 @@
     },
     {
       "from": {
-        "node": "rd_tderate",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_derate",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "cmp_derate",
         "port": "out"
       },
       "to": {
         "node": "sel_thermal_duty",
         "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_dderate",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_thermal_duty",
-        "port": "whenTrue"
       }
     },
     {
@@ -409,32 +320,12 @@
     },
     {
       "from": {
-        "node": "rd_vov",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_ov",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "in_temp",
         "port": "value"
       },
       "to": {
         "node": "cmp_tshutdown",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_tshutdown",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_tshutdown",
-        "port": "b"
       }
     },
     {
@@ -539,16 +430,6 @@
     },
     {
       "from": {
-        "node": "rd_doff",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_field_pwm",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
         "node": "sel_field_pwm",
         "port": "out"
       },
@@ -608,53 +489,6 @@
       }
     }
   ],
-  "variables": [
-    {
-      "name": "VTargetLow",
-      "type": "float32",
-      "initial": "14.15"
-    },
-    {
-      "name": "VTargetHigh",
-      "type": "float32",
-      "initial": "14.25"
-    },
-    {
-      "name": "VOvervoltageLimit",
-      "type": "float32",
-      "initial": "15.60"
-    },
-    {
-      "name": "TempDerateLimit",
-      "type": "float32",
-      "initial": "105.0"
-    },
-    {
-      "name": "TempShutdownLimit",
-      "type": "float32",
-      "initial": "130.0"
-    },
-    {
-      "name": "DutyBoost",
-      "type": "float32",
-      "initial": "0.80"
-    },
-    {
-      "name": "DutyFloat",
-      "type": "float32",
-      "initial": "0.20"
-    },
-    {
-      "name": "DutyDerated",
-      "type": "float32",
-      "initial": "0.40"
-    },
-    {
-      "name": "DutyOff",
-      "type": "float32",
-      "initial": "0.00"
-    }
-  ],
   "hardware": [
     {
       "logical": "Ignition",
@@ -695,40 +529,153 @@
   ],
   "ui": {
     "nodes": {
-      "in_ign": { "x": 40, "y": 40 },
-      "in_eng": { "x": 40, "y": 140 },
-      "in_vbatt": { "x": 40, "y": 240 },
-      "in_temp": { "x": 40, "y": 380 },
-      "rd_vlow": { "x": 40, "y": 480 },
-      "rd_vhigh": { "x": 40, "y": 560 },
-      "rd_vov": { "x": 40, "y": 640 },
-      "rd_tderate": { "x": 40, "y": 720 },
-      "rd_tshutdown": { "x": 40, "y": 800 },
-      "rd_dboost": { "x": 240, "y": 480 },
-      "rd_dfloat": { "x": 240, "y": 560 },
-      "rd_dderate": { "x": 240, "y": 640 },
-      "rd_doff": { "x": 240, "y": 720 },
-      "gate_crank_check": { "x": 240, "y": 80 },
-      "timer_startup": { "x": 420, "y": 80 },
-      "cmp_vlow": { "x": 240, "y": 240 },
-      "cmp_vhigh": { "x": 240, "y": 340 },
-      "latch_boost": { "x": 420, "y": 280 },
-      "sel_reg_duty": { "x": 600, "y": 280 },
-      "cmp_derate": { "x": 240, "y": 420 },
-      "sel_thermal_duty": { "x": 760, "y": 320 },
-      "cmp_ov": { "x": 420, "y": 640 },
-      "cmp_tshutdown": { "x": 420, "y": 740 },
-      "gate_fault": { "x": 600, "y": 680 },
-      "not_ign": { "x": 420, "y": 540 },
-      "latch_fault": { "x": 760, "y": 600 },
-      "not_fault": { "x": 920, "y": 600 },
-      "gate_healthy": { "x": 920, "y": 140 },
-      "sel_field_pwm": { "x": 1080, "y": 240 },
-      "out_pwm": { "x": 1260, "y": 240 },
-      "not_healthy": { "x": 1080, "y": 80 },
-      "gate_warn_lamp": { "x": 1260, "y": 80 },
-      "out_warn_lamp": { "x": 1420, "y": 80 },
-      "out_fault_lamp": { "x": 1420, "y": 600 }
-    }
+      "cmp_derate": {
+        "x": 1110,
+        "y": 570
+      },
+      "cmp_ov": {
+        "x": 598,
+        "y": 239
+      },
+      "cmp_tshutdown": {
+        "x": 598,
+        "y": 360
+      },
+      "cmp_vhigh": {
+        "x": 598,
+        "y": 744
+      },
+      "cmp_vlow": {
+        "x": 598,
+        "y": 623
+      },
+      "gate_crank_check": {
+        "x": 598,
+        "y": 61
+      },
+      "gate_fault": {
+        "x": 856,
+        "y": 304
+      },
+      "gate_healthy": {
+        "x": 1686,
+        "y": 262
+      },
+      "gate_warn_lamp": {
+        "x": 2202,
+        "y": 305
+      },
+      "in_eng": {
+        "x": 264,
+        "y": 278
+      },
+      "in_ign": {
+        "x": 24,
+        "y": 278
+      },
+      "in_temp": {
+        "x": 264,
+        "y": 413
+      },
+      "in_vbatt": {
+        "x": 24,
+        "y": 413
+      },
+      "latch_boost": {
+        "x": 856,
+        "y": 689
+      },
+      "latch_fault": {
+        "x": 1114,
+        "y": 361
+      },
+      "not_fault": {
+        "x": 1368,
+        "y": 366
+      },
+      "not_healthy": {
+        "x": 1944,
+        "y": 325
+      },
+      "not_ign": {
+        "x": 856,
+        "y": 410
+      },
+      "out_fault_lamp": {
+        "x": 1686,
+        "y": 445
+      },
+      "out_pwm": {
+        "x": 2460,
+        "y": 184
+      },
+      "out_warn_lamp": {
+        "x": 2460,
+        "y": 290
+      },
+      "sel_field_pwm": {
+        "x": 1944,
+        "y": 184
+      },
+      "sel_reg_duty": {
+        "x": 1110,
+        "y": 692
+      },
+      "sel_thermal_duty": {
+        "x": 1368,
+        "y": 604
+      },
+      "timer_startup": {
+        "x": 852,
+        "y": 46
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Inputs",
+        "x": 0,
+        "y": 232,
+        "width": 468,
+        "height": 280,
+        "task": "Main"
+      },
+      {
+        "id": "g2",
+        "label": "Start-up delay",
+        "x": 574,
+        "y": 0,
+        "width": 482,
+        "height": 165,
+        "task": "Main"
+      },
+      {
+        "id": "g3",
+        "label": "Voltage regulation \u002B thermal derate",
+        "x": 574,
+        "y": 524,
+        "width": 998,
+        "height": 339,
+        "task": "Main"
+      },
+      {
+        "id": "g4",
+        "label": "Fault latch",
+        "x": 574,
+        "y": 193,
+        "width": 998,
+        "height": 302,
+        "task": "Main"
+      },
+      {
+        "id": "g5",
+        "label": "Outputs",
+        "x": 1662,
+        "y": 138,
+        "width": 1002,
+        "height": 406,
+        "task": "Main"
+      }
+    ]
   }
 }

@@ -1,5 +1,11 @@
 # Automotive Windshield Wiper Controller (WCM)
 
+> **New to this sample?** Start with the minimal [wiper-controller-basic](../wiper-controller-basic/README.md) version, which shows just the core control idea in a handful of nodes. The full version adds:
+> - High speed and intermittent (4 s) modes
+> - Washer with a 3 s drip wipe
+> - Ignition-off run-down to park (5 s)
+> - Run and park stall watchdogs with a latched fault
+
 An industry reference implementation of an electronic Windshield Wiper Control Module (WCM) for automotive retrofits, restomods, commercial truck repowers, and aftermarket body control electronics.
 
 Designed for modernizing classic muscle cars, vintage trucks, hot rods, and kit vehicles with full-featured wiper automation: multi-speed continuous wiping, timed intermittent mode with immediate first-wipe response, coordinated washer pump fluid management with post-wash drip clearing cycles, automatic park switch cam detection, ignition-off park rundown, and dual watchdog stall protection.
@@ -144,6 +150,14 @@ When the vehicle ignition is OFF or all stalk switches are in their neutral OFF 
 | `WiperMotorHigh`| DO | **GP21** | 3.3V logic -> N-MOSFET gate -> 40A Relay coil | High-speed wiper motor brush (+12V) |
 | `WasherPump` | DO | **GP22** | 3.3V logic -> N-MOSFET gate -> 20A Relay coil | Washer fluid reservoir pump (+12V) |
 | `FaultIndicator`| DO | **GP26** | 3.3V logic -> Low-side driver -> Dash MIL | Cluster wiper fault / stall warning lamp |
+
+---
+
+### SMFlow Graph Notes
+
+The graph is drawn in labelled group boxes, read left to right: **Inputs**, **Switch requests**, **Intermittent**, **Low speed + park run-down**, **Stall fault**, **Outputs**. `ParkSwitch` and `NotParked` reach other groups through on-page connectors.
+
+The High-over-Low interlock is applied once, on the combined Low-speed command (`gate_low_interlocked`), which covers the Low switch, the washer drip wipe, the intermittent wipe and the park run-down together.
 
 ---
 

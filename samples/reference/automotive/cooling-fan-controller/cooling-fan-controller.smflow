@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "cooling-fan-controller",
   "targets": [
     "rp2040-pico",
@@ -16,7 +16,7 @@
       "id": "in_ign",
       "type": "digital-input",
       "name": "Ignition",
-      "comment": "Switched +12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
+      "comment": "Switched \u002B12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
     },
     {
       "id": "in_eng",
@@ -34,7 +34,7 @@
       "id": "in_temp",
       "type": "analog-input",
       "name": "CoolantTemp",
-      "comment": "Engine coolant temperature in °C sensed via GM Delphi NTC thermistor circuit."
+      "comment": "Engine coolant temperature in \u00B0C sensed via GM Delphi NTC thermistor circuit."
     },
     {
       "id": "in_speed",
@@ -43,111 +43,15 @@
       "comment": "Vehicle ground speed in km/h from transmission Vehicle Speed Sensor (VSS) or pulse converter."
     },
     {
-      "id": "rd_temp_s1_on",
-      "type": "variable-read",
-      "name": "TempStage1On",
-      "comment": "Primary fan cut-in setpoint (88.0°C / 190°F) where Stage 1 cooling is initiated."
-    },
-    {
-      "id": "rd_temp_s1_off",
-      "type": "variable-read",
-      "name": "TempStage1Off",
-      "comment": "Primary fan cut-out setpoint (83.0°C / 181°F) providing 5.0°C hysteresis deadband."
-    },
-    {
-      "id": "rd_temp_s2_on",
-      "type": "variable-read",
-      "name": "TempStage2On",
-      "comment": "Secondary fan cut-in setpoint (96.0°C / 205°F) where Stage 2 high cooling is initiated."
-    },
-    {
-      "id": "rd_temp_s2_off",
-      "type": "variable-read",
-      "name": "TempStage2Off",
-      "comment": "Secondary fan cut-out setpoint (91.0°C / 196°F) providing 5.0°C hysteresis deadband."
-    },
-    {
-      "id": "rd_temp_emerg",
-      "type": "variable-read",
-      "name": "TempEmergency",
-      "comment": "Emergency overheat threshold (106.0°C / 223°F) forcing both fans to full speed."
-    },
-    {
-      "id": "rd_temp_crit",
-      "type": "variable-read",
-      "name": "TempCritical",
-      "comment": "Critical temperature alarm threshold (110.0°C / 230°F) for fan failure trip."
-    },
-    {
-      "id": "rd_temp_after_run",
-      "type": "variable-read",
-      "name": "TempAfterRunThresh",
-      "comment": "Minimum coolant temperature threshold (92.0°C / 198°F) required to initiate post-shutdown after-run cooling."
-    },
-    {
-      "id": "rd_sensor_min",
-      "type": "variable-read",
-      "name": "TempSensorMin",
-      "comment": "Lower plausibility limit (0.0°C). Readings below indicate shorted NTC circuit."
-    },
-    {
-      "id": "rd_sensor_max",
-      "type": "variable-read",
-      "name": "TempSensorMax",
-      "comment": "Upper plausibility limit (130.0°C). Readings above indicate open circuit or unplugged harness."
-    },
-    {
-      "id": "rd_speed_cutoff",
-      "type": "variable-read",
-      "name": "SpeedCutoff",
-      "comment": "Highway ram-air speed threshold (70.0 km/h / 44 mph) where forward motion supplies radiator airflow."
-    },
-    {
-      "id": "rd_duty_low",
-      "type": "variable-read",
-      "name": "DutyLow",
-      "comment": "Stage 1 / A/C / After-run low-noise PWM duty cycle (0.50 = 50%)."
-    },
-    {
-      "id": "rd_duty_high",
-      "type": "variable-read",
-      "name": "DutyHigh",
-      "comment": "Stage 2 / Emergency high-power PWM duty cycle (1.00 = 100%)."
-    },
-    {
-      "id": "rd_duty_off",
-      "type": "variable-read",
-      "name": "DutyOff",
-      "comment": "Zero PWM duty cycle (0.00 = 0%) for stopped fan."
-    },
-    {
-      "id": "cmp_sensor_short",
-      "type": "compare",
-      "properties": {
-        "operator": "<"
-      },
-      "comment": "Checks if CoolantTemp < TempSensorMin (0.0°C) indicating sensor short-to-ground fault."
-    },
-    {
-      "id": "cmp_sensor_open",
-      "type": "compare",
-      "properties": {
-        "operator": ">"
-      },
-      "comment": "Checks if CoolantTemp > TempSensorMax (130.0°C) indicating open sensor harness fault."
-    },
-    {
-      "id": "gate_sensor_fault",
-      "type": "or",
-      "comment": "Detects any sensor plausibility fault (shorted or open circuit)."
-    },
-    {
       "id": "cmp_emerg",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if CoolantTemp >= TempEmergency (106.0°C) for emergency cooling."
+      "comment": "Checks if CoolantTemp \u003E= TempEmergency (106.0\u00B0C) for emergency cooling.",
+      "inputs": {
+        "b": "106.0"
+      }
     },
     {
       "id": "gate_emergency",
@@ -163,56 +67,12 @@
       "id": "cmp_speed_high",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003C"
       },
-      "comment": "Checks if VehicleSpeed >= SpeedCutoff (70.0 km/h) for highway ram-air suppression."
-    },
-    {
-      "id": "not_speed_high",
-      "type": "not",
-      "comment": "Inverts highway speed flag; true when vehicle is stopped or driving below ram-air cutoff."
-    },
-    {
-      "id": "cmp_s1_on",
-      "type": "compare",
-      "properties": {
-        "operator": ">="
-      },
-      "comment": "Checks if CoolantTemp >= TempStage1On (88.0°C) to set Stage 1 cooling latch."
-    },
-    {
-      "id": "cmp_s1_off",
-      "type": "compare",
-      "properties": {
-        "operator": "<"
-      },
-      "comment": "Checks if CoolantTemp < TempStage1Off (83.0°C) to reset Stage 1 cooling latch."
-    },
-    {
-      "id": "latch_stage1",
-      "type": "set-reset",
-      "comment": "Hysteresis latch for Stage 1 primary cooling (Set at 88°C, Reset below 83°C)."
-    },
-    {
-      "id": "cmp_s2_on",
-      "type": "compare",
-      "properties": {
-        "operator": ">="
-      },
-      "comment": "Checks if CoolantTemp >= TempStage2On (96.0°C) to set Stage 2 cooling latch."
-    },
-    {
-      "id": "cmp_s2_off",
-      "type": "compare",
-      "properties": {
-        "operator": "<"
-      },
-      "comment": "Checks if CoolantTemp < TempStage2Off (91.0°C) to reset Stage 2 cooling latch."
-    },
-    {
-      "id": "latch_stage2",
-      "type": "set-reset",
-      "comment": "Hysteresis latch for Stage 2 secondary cooling (Set at 96°C, Reset below 91°C)."
+      "comment": "Ram-air threshold: true while vehicle speed is below 70 km/h, so Stage 1 may run.",
+      "inputs": {
+        "b": "70.0"
+      }
     },
     {
       "id": "gate_engine_running",
@@ -243,9 +103,12 @@
       "id": "cmp_after_run_temp",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if CoolantTemp >= TempAfterRunThresh (92.0°C) qualifying hot engine for after-run cooling."
+      "comment": "Checks if CoolantTemp \u003E= TempAfterRunThresh (92.0\u00B0C) qualifying hot engine for after-run cooling.",
+      "inputs": {
+        "b": "92.0"
+      }
     },
     {
       "id": "gate_after_run_in",
@@ -271,11 +134,6 @@
       "comment": "True during post-shutdown cooldown window (key OFF and after-run timer timing)."
     },
     {
-      "id": "not_s1_off",
-      "type": "not",
-      "comment": "Inverts Stage 1 reset condition; true while coolant remains at or above 83.0°C."
-    },
-    {
       "id": "gate_after_run_cool",
       "type": "and",
       "comment": "Enables after-run fan operation only while coolant remains hot enough to warrant cooling, protecting battery."
@@ -284,14 +142,17 @@
       "id": "cmp_crit",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if CoolantTemp >= TempCritical (110.0°C) indicating extreme heat or cooling loss."
+      "comment": "Checks if CoolantTemp \u003E= TempCritical (110.0\u00B0C) indicating extreme heat or cooling loss.",
+      "inputs": {
+        "b": "110.0"
+      }
     },
     {
       "id": "gate_fan_fail_trip",
       "type": "and",
-      "comment": "Detects fan failure: coolant exceeds 110°C despite Stage 2 cooling commanded active."
+      "comment": "Detects fan failure: coolant exceeds 110\u00B0C despite Stage 2 cooling commanded active."
     },
     {
       "id": "latch_fan_fail",
@@ -301,23 +162,13 @@
     {
       "id": "gate_fan2_demand",
       "type": "or",
-      "comment": "Demands secondary fan if emergency mode or normal Stage 2 is active."
-    },
-    {
-      "id": "gate_fan2_active",
-      "type": "and",
-      "comment": "Energizes secondary fan relay only when ignition is ON and demand is present."
+      "comment": "High-speed cooling demand: emergency (already gated by ignition) or Stage 2 (already gated by engine running). Drives the Fan 2 relay directly and selects 100% Fan 1 duty."
     },
     {
       "id": "out_fan2_relay",
       "type": "digital-output",
       "name": "Fan2Relay",
       "comment": "Secondary fan relay output."
-    },
-    {
-      "id": "gate_fan1_high",
-      "type": "or",
-      "comment": "Demands high speed (100% PWM) on Fan 1 during emergency mode or Stage 2."
     },
     {
       "id": "gate_fan1_low",
@@ -335,7 +186,11 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Selects DutyHigh (1.00) when high demand active, else DutyLow (0.50)."
+      "comment": "Selects DutyHigh (1.00) when high demand active, else DutyLow (0.50).",
+      "inputs": {
+        "whenFalse": "0.50",
+        "whenTrue": "1.00"
+      }
     },
     {
       "id": "sel_fan1_final",
@@ -343,7 +198,10 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Selects commanded speed when run requested, else DutyOff (0.00)."
+      "comment": "Selects commanded speed when run requested, else DutyOff (0.00).",
+      "inputs": {
+        "whenFalse": "0.00"
+      }
     },
     {
       "id": "out_fan1_pwm",
@@ -376,117 +234,153 @@
       "type": "digital-output",
       "name": "WarningOutput",
       "comment": "Instrument cluster / dash overheat and fault warning indicator."
+    },
+    {
+      "id": "rng_sensor",
+      "type": "in-range",
+      "comment": "Coolant sensor plausibility: outside 0-130 \u00B0C means a shorted or open sensor circuit.",
+      "inputs": {
+        "high": "130.0",
+        "low": "0.0"
+      }
+    },
+    {
+      "id": "hyst_stage1",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "rising"
+      },
+      "comment": "Stage 1: on at 88 \u00B0C, off below 83 \u00B0C.",
+      "inputs": {
+        "off": "83.0",
+        "on": "88.0"
+      }
+    },
+    {
+      "id": "hyst_stage2",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "rising"
+      },
+      "comment": "Stage 2: on at 96 \u00B0C, off below 91 \u00B0C.",
+      "inputs": {
+        "off": "91.0",
+        "on": "96.0"
+      }
+    },
+    {
+      "id": "cmp_still_hot",
+      "type": "compare",
+      "properties": {
+        "operator": "\u003E="
+      },
+      "comment": "After-run continues only while coolant stays at or above 83 \u00B0C (the Stage 1 off point).",
+      "inputs": {
+        "b": "83.0"
+      }
+    },
+    {
+      "id": "cin_in_temp",
+      "type": "connector",
+      "name": "CoolantTemp",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries CoolantTemp to the other groups."
+    },
+    {
+      "id": "cout_temp_fault",
+      "type": "connector",
+      "name": "CoolantTemp",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_temp"
+      }
+    },
+    {
+      "id": "cout_temp_stage",
+      "type": "connector",
+      "name": "CoolantTemp",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_temp"
+      }
+    },
+    {
+      "id": "cout_temp_afterrun",
+      "type": "connector",
+      "name": "CoolantTemp",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_temp"
+      }
+    },
+    {
+      "id": "cout_temp_warn",
+      "type": "connector",
+      "name": "CoolantTemp",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_temp"
+      }
+    },
+    {
+      "id": "cin_in_ign",
+      "type": "connector",
+      "name": "Ignition",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries Ignition to the other groups."
+    },
+    {
+      "id": "cout_ign_fault",
+      "type": "connector",
+      "name": "Ignition",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_ign"
+      }
+    },
+    {
+      "id": "cout_ign_stage",
+      "type": "connector",
+      "name": "Ignition",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_ign"
+      }
+    },
+    {
+      "id": "cout_ign_afterrun",
+      "type": "connector",
+      "name": "Ignition",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_ign"
+      }
+    },
+    {
+      "id": "cout_ign_warn",
+      "type": "connector",
+      "name": "Ignition",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_ign"
+      }
     }
   ],
   "connections": [
     {
       "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_short",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_sensor_min",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_short",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_open",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_sensor_max",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_open",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_sensor_short",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_sensor_fault",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_sensor_open",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_sensor_fault",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_emerg",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_emerg",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_emerg",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_sensor_fault",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_emergency",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "cmp_emerg",
         "port": "out"
       },
       "to": {
         "node": "gate_emergency",
         "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_emerg_active",
-        "port": "a"
       }
     },
     {
@@ -511,172 +405,12 @@
     },
     {
       "from": {
-        "node": "rd_speed_cutoff",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_speed_high",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_speed_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "not_speed_high",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s1_on",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_s1_on",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s1_on",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s1_off",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_s1_off",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s1_off",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_s1_on",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_stage1",
-        "port": "S"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_s1_off",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_stage1",
-        "port": "R"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s2_on",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_s2_on",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s2_on",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s2_off",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_s2_off",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_s2_off",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_s2_on",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_stage2",
-        "port": "S"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_s2_off",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_stage2",
-        "port": "R"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_engine_running",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "in_eng",
         "port": "value"
       },
       "to": {
         "node": "gate_engine_running",
         "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_stage1",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_s1_or_ac",
-        "port": "a"
       }
     },
     {
@@ -701,7 +435,7 @@
     },
     {
       "from": {
-        "node": "not_speed_high",
+        "node": "cmp_speed_high",
         "port": "out"
       },
       "to": {
@@ -736,46 +470,6 @@
       },
       "to": {
         "node": "gate_run_stage2",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_stage2",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_run_stage2",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_after_run_temp",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_after_run",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_after_run_temp",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_after_run_in",
         "port": "a"
       }
     },
@@ -801,16 +495,6 @@
     },
     {
       "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_ign",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
         "node": "not_ign",
         "port": "out"
       },
@@ -831,52 +515,12 @@
     },
     {
       "from": {
-        "node": "cmp_s1_off",
-        "port": "out"
-      },
-      "to": {
-        "node": "not_s1_off",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
         "node": "gate_after_run_active",
         "port": "out"
       },
       "to": {
         "node": "gate_after_run_cool",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_s1_off",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_after_run_cool",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_crit",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_crit",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_crit",
-        "port": "b"
       }
     },
     {
@@ -941,52 +585,12 @@
     },
     {
       "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_fan2_active",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "gate_fan2_demand",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan2_active",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_fan2_active",
         "port": "out"
       },
       "to": {
         "node": "out_fan2_relay",
         "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_emerg_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan1_high",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_run_stage2",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan1_high",
-        "port": "b"
       }
     },
     {
@@ -1011,7 +615,7 @@
     },
     {
       "from": {
-        "node": "gate_fan1_high",
+        "node": "gate_fan2_demand",
         "port": "out"
       },
       "to": {
@@ -1031,32 +635,12 @@
     },
     {
       "from": {
-        "node": "gate_fan1_high",
+        "node": "gate_fan2_demand",
         "port": "out"
       },
       "to": {
         "node": "sel_speed",
         "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_high",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_speed",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_low",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_speed",
-        "port": "whenFalse"
       }
     },
     {
@@ -1077,16 +661,6 @@
       "to": {
         "node": "sel_fan1_final",
         "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_off",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_fan1_final",
-        "port": "whenFalse"
       }
     },
     {
@@ -1107,16 +681,6 @@
       "to": {
         "node": "not_eng",
         "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_bulb_check",
-        "port": "a"
       }
     },
     {
@@ -1178,73 +742,186 @@
         "node": "out_warn",
         "port": "value"
       }
-    }
-  ],
-  "variables": [
-    {
-      "name": "TempStage1On",
-      "type": "float32",
-      "initial": "88.0"
     },
     {
-      "name": "TempStage1Off",
-      "type": "float32",
-      "initial": "83.0"
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "gate_emergency",
+        "port": "a"
+      }
     },
     {
-      "name": "TempStage2On",
-      "type": "float32",
-      "initial": "96.0"
+      "from": {
+        "node": "hyst_stage1",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_s1_or_ac",
+        "port": "a"
+      }
     },
     {
-      "name": "TempStage2Off",
-      "type": "float32",
-      "initial": "91.0"
+      "from": {
+        "node": "hyst_stage2",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_run_stage2",
+        "port": "b"
+      }
     },
     {
-      "name": "TempEmergency",
-      "type": "float32",
-      "initial": "106.0"
+      "from": {
+        "node": "cmp_still_hot",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_after_run_cool",
+        "port": "b"
+      }
     },
     {
-      "name": "TempCritical",
-      "type": "float32",
-      "initial": "110.0"
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "cin_in_temp",
+        "port": "in"
+      }
     },
     {
-      "name": "TempAfterRunThresh",
-      "type": "float32",
-      "initial": "92.0"
+      "from": {
+        "node": "cout_temp_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "rng_sensor",
+        "port": "in"
+      }
     },
     {
-      "name": "TempSensorMin",
-      "type": "float32",
-      "initial": "0.0"
+      "from": {
+        "node": "cout_temp_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_emerg",
+        "port": "a"
+      }
     },
     {
-      "name": "TempSensorMax",
-      "type": "float32",
-      "initial": "130.0"
+      "from": {
+        "node": "cout_temp_stage",
+        "port": "out"
+      },
+      "to": {
+        "node": "hyst_stage1",
+        "port": "in"
+      }
     },
     {
-      "name": "SpeedCutoff",
-      "type": "float32",
-      "initial": "70.0"
+      "from": {
+        "node": "cout_temp_stage",
+        "port": "out"
+      },
+      "to": {
+        "node": "hyst_stage2",
+        "port": "in"
+      }
     },
     {
-      "name": "DutyLow",
-      "type": "float32",
-      "initial": "0.50"
+      "from": {
+        "node": "cout_temp_afterrun",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_after_run_temp",
+        "port": "a"
+      }
     },
     {
-      "name": "DutyHigh",
-      "type": "float32",
-      "initial": "1.00"
+      "from": {
+        "node": "cout_temp_afterrun",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_still_hot",
+        "port": "a"
+      }
     },
     {
-      "name": "DutyOff",
-      "type": "float32",
-      "initial": "0.00"
+      "from": {
+        "node": "cout_temp_warn",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_crit",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cin_in_ign",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_ign_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_emerg_active",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_ign_stage",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_engine_running",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_ign_afterrun",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_after_run_in",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_ign_afterrun",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_ign",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_ign_warn",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_bulb_check",
+        "port": "a"
+      }
     }
   ],
   "hardware": [
@@ -1292,67 +969,258 @@
   ],
   "ui": {
     "nodes": {
-      "in_ign": { "x": 40, "y": 40 },
-      "in_eng": { "x": 40, "y": 120 },
-      "in_ac": { "x": 40, "y": 200 },
-      "in_temp": { "x": 40, "y": 280 },
-      "in_speed": { "x": 40, "y": 360 },
-      "rd_temp_s1_on": { "x": 40, "y": 440 },
-      "rd_temp_s1_off": { "x": 40, "y": 520 },
-      "rd_temp_s2_on": { "x": 40, "y": 600 },
-      "rd_temp_s2_off": { "x": 40, "y": 680 },
-      "rd_temp_emerg": { "x": 40, "y": 760 },
-      "rd_temp_crit": { "x": 40, "y": 840 },
-      "rd_temp_after_run": { "x": 40, "y": 920 },
-      "rd_sensor_min": { "x": 40, "y": 1000 },
-      "rd_sensor_max": { "x": 40, "y": 1080 },
-      "rd_speed_cutoff": { "x": 40, "y": 1160 },
-      "rd_duty_low": { "x": 40, "y": 1240 },
-      "rd_duty_high": { "x": 40, "y": 1320 },
-      "rd_duty_off": { "x": 40, "y": 1400 },
-      "cmp_sensor_short": { "x": 260, "y": 1000 },
-      "cmp_sensor_open": { "x": 260, "y": 1080 },
-      "gate_sensor_fault": { "x": 440, "y": 1040 },
-      "cmp_emerg": { "x": 260, "y": 760 },
-      "gate_emergency": { "x": 620, "y": 760 },
-      "gate_emerg_active": { "x": 800, "y": 760 },
-      "cmp_speed_high": { "x": 260, "y": 360 },
-      "not_speed_high": { "x": 440, "y": 360 },
-      "cmp_s1_on": { "x": 260, "y": 440 },
-      "cmp_s1_off": { "x": 260, "y": 520 },
-      "latch_stage1": { "x": 440, "y": 480 },
-      "cmp_s2_on": { "x": 260, "y": 600 },
-      "cmp_s2_off": { "x": 260, "y": 680 },
-      "latch_stage2": { "x": 440, "y": 640 },
-      "gate_engine_running": { "x": 260, "y": 80 },
-      "gate_s1_or_ac": { "x": 620, "y": 200 },
-      "gate_stage1_ram_gated": { "x": 800, "y": 200 },
-      "gate_run_stage1": { "x": 980, "y": 200 },
-      "gate_run_stage2": { "x": 980, "y": 640 },
-      "cmp_after_run_temp": { "x": 260, "y": 920 },
-      "gate_after_run_in": { "x": 440, "y": 920 },
-      "timer_after_run": { "x": 620, "y": 920 },
-      "not_ign": { "x": 260, "y": 40 },
-      "gate_after_run_active": { "x": 800, "y": 920 },
-      "not_s1_off": { "x": 440, "y": 540 },
-      "gate_after_run_cool": { "x": 980, "y": 920 },
-      "cmp_crit": { "x": 260, "y": 840 },
-      "gate_fan_fail_trip": { "x": 1160, "y": 740 },
-      "latch_fan_fail": { "x": 1340, "y": 740 },
-      "gate_fan2_demand": { "x": 1160, "y": 640 },
-      "gate_fan2_active": { "x": 1340, "y": 640 },
-      "out_fan2_relay": { "x": 1520, "y": 640 },
-      "gate_fan1_high": { "x": 1160, "y": 480 },
-      "gate_fan1_low": { "x": 1160, "y": 300 },
-      "gate_fan1_run": { "x": 1340, "y": 390 },
-      "sel_speed": { "x": 1340, "y": 480 },
-      "sel_fan1_final": { "x": 1520, "y": 440 },
-      "out_fan1_pwm": { "x": 1700, "y": 440 },
-      "not_eng": { "x": 260, "y": 140 },
-      "gate_bulb_check": { "x": 440, "y": 140 },
-      "gate_warn_or_fault": { "x": 1520, "y": 760 },
-      "gate_warn_final": { "x": 1700, "y": 760 },
-      "out_warn": { "x": 1880, "y": 760 }
-    }
+      "cin_in_ign": {
+        "x": 278,
+        "y": 584
+      },
+      "cin_in_temp": {
+        "x": 642,
+        "y": 584
+      },
+      "cmp_after_run_temp": {
+        "x": 962,
+        "y": 940
+      },
+      "cmp_crit": {
+        "x": 2602,
+        "y": 755
+      },
+      "cmp_emerg": {
+        "x": 1494,
+        "y": 172
+      },
+      "cmp_speed_high": {
+        "x": 1224,
+        "y": 657
+      },
+      "cmp_still_hot": {
+        "x": 962,
+        "y": 1061
+      },
+      "cout_ign_afterrun": {
+        "x": 826,
+        "y": 893
+      },
+      "cout_ign_fault": {
+        "x": 1882,
+        "y": 72
+      },
+      "cout_ign_stage": {
+        "x": 826,
+        "y": 389
+      },
+      "cout_ign_warn": {
+        "x": 2470,
+        "y": 643
+      },
+      "cout_temp_afterrun": {
+        "x": 826,
+        "y": 1038
+      },
+      "cout_temp_fault": {
+        "x": 1366,
+        "y": 138
+      },
+      "cout_temp_stage": {
+        "x": 826,
+        "y": 580
+      },
+      "cout_temp_warn": {
+        "x": 2470,
+        "y": 792
+      },
+      "gate_after_run_active": {
+        "x": 1752,
+        "y": 908
+      },
+      "gate_after_run_cool": {
+        "x": 2010,
+        "y": 941
+      },
+      "gate_after_run_in": {
+        "x": 1228,
+        "y": 920
+      },
+      "gate_bulb_check": {
+        "x": 2602,
+        "y": 649
+      },
+      "gate_emerg_active": {
+        "x": 2010,
+        "y": 72
+      },
+      "gate_emergency": {
+        "x": 1752,
+        "y": 126
+      },
+      "gate_engine_running": {
+        "x": 958,
+        "y": 367
+      },
+      "gate_fan1_low": {
+        "x": 2340,
+        "y": 397
+      },
+      "gate_fan1_run": {
+        "x": 2606,
+        "y": 322
+      },
+      "gate_fan2_demand": {
+        "x": 2340,
+        "y": 291
+      },
+      "gate_fan_fail_trip": {
+        "x": 2860,
+        "y": 743
+      },
+      "gate_run_stage1": {
+        "x": 1744,
+        "y": 520
+      },
+      "gate_run_stage2": {
+        "x": 1224,
+        "y": 438
+      },
+      "gate_s1_or_ac": {
+        "x": 1224,
+        "y": 551
+      },
+      "gate_stage1_ram_gated": {
+        "x": 1486,
+        "y": 590
+      },
+      "gate_warn_final": {
+        "x": 3634,
+        "y": 675
+      },
+      "gate_warn_or_fault": {
+        "x": 3376,
+        "y": 709
+      },
+      "hyst_stage1": {
+        "x": 958,
+        "y": 614
+      },
+      "hyst_stage2": {
+        "x": 958,
+        "y": 473
+      },
+      "in_ac": {
+        "x": 264,
+        "y": 682
+      },
+      "in_eng": {
+        "x": 24,
+        "y": 682
+      },
+      "in_ign": {
+        "x": 24,
+        "y": 547
+      },
+      "in_speed": {
+        "x": 504,
+        "y": 682
+      },
+      "in_temp": {
+        "x": 388,
+        "y": 547
+      },
+      "latch_fan_fail": {
+        "x": 3118,
+        "y": 737
+      },
+      "not_eng": {
+        "x": 2340,
+        "y": 697
+      },
+      "not_ign": {
+        "x": 962,
+        "y": 852
+      },
+      "out_fan1_pwm": {
+        "x": 3126,
+        "y": 397
+      },
+      "out_fan2_relay": {
+        "x": 3126,
+        "y": 296
+      },
+      "out_warn": {
+        "x": 3888,
+        "y": 660
+      },
+      "rng_sensor": {
+        "x": 1494,
+        "y": 46
+      },
+      "sel_fan1_final": {
+        "x": 2868,
+        "y": 381
+      },
+      "sel_speed": {
+        "x": 2606,
+        "y": 428
+      },
+      "timer_after_run": {
+        "x": 1490,
+        "y": 917
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Inputs",
+        "x": 0,
+        "y": 501,
+        "width": 716,
+        "height": 280,
+        "task": "Main"
+      },
+      {
+        "id": "g2",
+        "label": "Sensor fault / overheat emergency",
+        "x": 1342,
+        "y": 0,
+        "width": 872,
+        "height": 291,
+        "task": "Main"
+      },
+      {
+        "id": "g3",
+        "label": "Stage 1 / Stage 2 demand",
+        "x": 802,
+        "y": 321,
+        "width": 1146,
+        "height": 455,
+        "task": "Main"
+      },
+      {
+        "id": "g4",
+        "label": "After-run cooldown",
+        "x": 802,
+        "y": 806,
+        "width": 1412,
+        "height": 374,
+        "task": "Main"
+      },
+      {
+        "id": "g5",
+        "label": "Fan outputs",
+        "x": 2316,
+        "y": 245,
+        "width": 1014,
+        "height": 322,
+        "task": "Main"
+      },
+      {
+        "id": "g6",
+        "label": "Warning lamp",
+        "x": 2316,
+        "y": 597,
+        "width": 1776,
+        "height": 277,
+        "task": "Main"
+      }
+    ]
   }
 }

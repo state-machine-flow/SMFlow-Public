@@ -214,10 +214,8 @@ The controller implements an **off-delay timer (`timer_ign_timeout`, TOF with 10
 | `in_temp` | `analog-input` | Cushion NTC thermistor temperature in °C. |
 | `timer_ign_timeout` | `tof` | 10.0-second off-delay timer preserving operation after key-off. |
 | `gate_power_enable` | `and` | AND gate combining valid power window and seat occupied status. |
-| `cmp_sensor_short` | `compare` (`<`) | Detects sensor short circuit (< 0.0°C). |
-| `cmp_sensor_open` | `compare` (`>`) | Detects sensor open circuit (> 80.0°C). |
+| `rng_sensor` | `in-range` (0.0-80.0) | `outOfRange` flags a shorted (< 0°C) or open (> 80°C) sensor. |
 | `cmp_overtemp` | `compare` (`>`) | Detects cushion over-temperature condition (> 45.0°C). |
-| `gate_sensor_fault` | `or` | Combines sensor short and open fault signals. |
 | `gate_fault_trip` | `or` | Combines sensor faults and over-temperature into master trip signal. |
 | `not_ign` | `not` | Inverts ignition to reset fault latch when key is turned OFF. |
 | `latch_fault` | `set-reset` | Latches safety fault until ignition key is cycled. |

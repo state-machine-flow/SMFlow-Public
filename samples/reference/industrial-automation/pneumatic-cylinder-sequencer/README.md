@@ -1,5 +1,12 @@
 # Pneumatic Cylinder Sequencer Reference Architecture
 
+> **New to this sample?** Start with [`pneumatic-cylinder-sequencer-basic`](../pneumatic-cylinder-sequencer-basic/README.md), which shows just the core control idea in a handful of nodes. This full version adds:
+> - Stop and Reset buttons that abort the cycle at any point
+> - Home-position check (retracted and not extended) before a start is accepted
+> - Extend and retract jam watchdog timers (2.5 s)
+> - Both-sensors-on conflict detection, latched alarm and reset
+> - Extend/retract solenoid cross-interlock and an `InCycleOutput` indicator
+
 A production-grade reference implementation of an industrial pneumatic actuator sequencer for deterministic micro-PLCs (**Arduino Opta**) and embedded targets (**Raspberry Pi Pico**, **SMFlow Simulator**).
 
 This architecture controls a double-acting pneumatic cylinder through an **Extend → Dwell → Retract** motion sequence using 5/2-way directional solenoid valves and magnetic reed/proximity end-position sensors, with dual watchdog jam timeouts, simultaneous-sensor conflict detection, immediate cycle abort, and set-dominant latched alarms.
@@ -193,3 +200,16 @@ smflow build samples/reference/industrial-automation/pneumatic-cylinder-sequence
 # Compile native Linux binary
 smflow build samples/reference/industrial-automation/pneumatic-cylinder-sequencer/pneumatic-cylinder-sequencer.smflow --target linux-x64 --out ./build/linux
 ```
+
+## Reading the Graph
+
+The canvas is divided into labelled group boxes, read left to right like a block diagram:
+
+1. **Inputs and start/stop**: buttons and sensors, the home check, start trigger and abort.
+2. **Step 1: extend**: `latch_extend` plus its jam timeout.
+3. **Step 2: dwell at end of stroke**: 1.5 s dwell TON, holding extend pressure while dwelling.
+4. **Step 3: retract**: `latch_retract` plus its jam timeout.
+5. **Faults and alarm latch**: jam and sensor-conflict faults set `latch_alarm`; `gate_safety_ok` is the permissive.
+6. **Solenoid interlock and outputs**: cross-interlock, safety gating and the four outputs.
+
+The extend and retract steps look alike but differ (extend is triggered by a start edge from home and is extended by the dwell; retract is triggered by the dwell timer), so they are kept as plain nodes rather than a subflow.

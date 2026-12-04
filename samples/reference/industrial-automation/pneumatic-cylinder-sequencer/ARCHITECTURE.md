@@ -240,3 +240,7 @@ In SMFlow, compilation produces native C++ without runtime interpreters. Cyclic 
 
 ### 5.3 SMFlow Simulator (`simulator`)
 - **Virtual IO**: Full automated CI test coverage via `.smtest` specifications with millisecond-exact virtual clock advancement.
+
+## Graph Organisation
+
+The nodes are arranged in six labelled groups: Inputs and start/stop, Step 1: extend, Step 2: dwell, Step 3: retract, Faults and alarm latch, Solenoid interlock and outputs. A simplified three-input version lives in [`pneumatic-cylinder-sequencer-basic`](../pneumatic-cylinder-sequencer-basic/README.md).

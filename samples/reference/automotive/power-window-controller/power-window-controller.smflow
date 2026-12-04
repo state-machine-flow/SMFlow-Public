@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 8,
   "name": "power-window-controller",
   "targets": [
     "rp2040-pico",
@@ -16,7 +16,7 @@
       "id": "in_ign",
       "type": "digital-input",
       "name": "Ignition",
-      "comment": "Switched +12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
+      "comment": "Switched \u002B12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
     },
     {
       "id": "in_door",
@@ -41,18 +41,6 @@
       "type": "analog-input",
       "name": "MotorCurrent",
       "comment": "Window regulator DC motor shunt current sensor in Amperes (0.0 A to 15.0 A)."
-    },
-    {
-      "id": "rd_thresh_pinch",
-      "type": "variable-read",
-      "name": "PinchCurrentThreshold",
-      "comment": "Anti-pinch obstruction current threshold (6.5 A). Sensed currents between 6.5A and 10.0A indicate an obstruction."
-    },
-    {
-      "id": "rd_thresh_stall",
-      "type": "variable-read",
-      "name": "StallCurrentThreshold",
-      "comment": "Mechanical end-stop locked-rotor stall current threshold (10.0 A). Currents >= 10.0A indicate full travel stop."
     },
     {
       "id": "not_ign",
@@ -101,17 +89,23 @@
       "id": "cmp_pinch_curr",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if MotorCurrent >= PinchCurrentThreshold (6.5 A)."
+      "comment": "Checks if MotorCurrent \u003E= PinchCurrentThreshold (6.5 A).",
+      "inputs": {
+        "b": "6.5"
+      }
     },
     {
       "id": "cmp_stall_curr",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if MotorCurrent >= StallCurrentThreshold (10.0 A)."
+      "comment": "Checks if MotorCurrent \u003E= StallCurrentThreshold (10.0 A).",
+      "inputs": {
+        "b": "10.0"
+      }
     },
     {
       "id": "not_stall_curr",
@@ -121,7 +115,7 @@
     {
       "id": "gate_pinch_zone",
       "type": "and",
-      "comment": "Detects current in anti-pinch obstruction range (6.5 A <= MotorCurrent < 10.0 A)."
+      "comment": "Detects current in anti-pinch obstruction range (6.5 A \u003C= MotorCurrent \u003C 10.0 A)."
     },
     {
       "id": "edge_up_press",
@@ -129,27 +123,13 @@
       "comment": "Detects rising edge of Up switch press."
     },
     {
-      "id": "edge_up_release",
-      "type": "falling-edge",
-      "comment": "Detects falling edge of Up switch release."
-    },
-    {
-      "id": "timer_hold_up",
-      "type": "ton",
+      "id": "tap_up",
+      "type": "subflow",
+      "name": "Tap Up",
       "properties": {
-        "presetTime": "350"
+        "definition": "tap_detector"
       },
-      "comment": "On-delay timer measuring 350 ms hold duration to distinguish manual hold from quick tap."
-    },
-    {
-      "id": "not_hold_up",
-      "type": "not",
-      "comment": "True during the first 350 ms of Up switch press (tap duration window)."
-    },
-    {
-      "id": "gate_tap_up",
-      "type": "and",
-      "comment": "Fires for 1 scan when Up switch is released within 350 ms, triggering Express UP."
+      "comment": "One-touch up tap: the up switch was released within 350 ms of being pressed."
     },
     {
       "id": "edge_down_press",
@@ -157,27 +137,13 @@
       "comment": "Detects rising edge of Down switch press."
     },
     {
-      "id": "edge_down_release",
-      "type": "falling-edge",
-      "comment": "Detects falling edge of Down switch release."
-    },
-    {
-      "id": "timer_hold_down",
-      "type": "ton",
+      "id": "tap_down",
+      "type": "subflow",
+      "name": "Tap Down",
       "properties": {
-        "presetTime": "350"
+        "definition": "tap_detector"
       },
-      "comment": "On-delay timer measuring 350 ms hold duration to distinguish manual hold from quick tap."
-    },
-    {
-      "id": "not_hold_down",
-      "type": "not",
-      "comment": "True during the first 350 ms of Down switch press (tap duration window)."
-    },
-    {
-      "id": "gate_tap_down",
-      "type": "and",
-      "comment": "Fires for 1 scan when Down switch is released within 350 ms, triggering Express DOWN."
+      "comment": "One-touch down tap: the down switch was released within 350 ms of being pressed."
     },
     {
       "id": "gate_reset_exp_up",
@@ -187,7 +153,7 @@
     {
       "id": "latch_express_up",
       "type": "set-reset",
-      "comment": "Express UP latch: set on quick tap of Up switch (< 350 ms); reset by Down switch or power loss."
+      "comment": "Express UP latch: set on quick tap of Up switch (\u003C 350 ms); reset by Down switch or power loss."
     },
     {
       "id": "gate_reset_exp_down",
@@ -197,7 +163,7 @@
     {
       "id": "latch_express_down",
       "type": "set-reset",
-      "comment": "Express DOWN latch: set on quick tap of Down switch (< 350 ms); reset by Up switch or power loss."
+      "comment": "Express DOWN latch: set on quick tap of Down switch (\u003C 350 ms); reset by Up switch or power loss."
     },
     {
       "id": "gate_up_commanded",
@@ -221,11 +187,6 @@
         "presetTime": "1000"
       },
       "comment": "Anti-pinch safety reversal timer: forces window DOWN for 1.0 second to release obstruction."
-    },
-    {
-      "id": "not_reversal",
-      "type": "not",
-      "comment": "Inverts safety reversal status; true when no safety reversal is active."
     },
     {
       "id": "latch_pinch_hold",
@@ -340,6 +301,72 @@
       "type": "digital-output",
       "name": "PinchAlarm",
       "comment": "Diagnostic MIL output illuminating cluster window warning lamp or sounding chime during anti-pinch event."
+    },
+    {
+      "id": "cin_gate_power_ok",
+      "type": "connector",
+      "name": "PowerOK",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries PowerOK to the other groups."
+    },
+    {
+      "id": "cout_pok_express",
+      "type": "connector",
+      "name": "PowerOK",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_gate_power_ok"
+      }
+    },
+    {
+      "id": "cout_pok_motor",
+      "type": "connector",
+      "name": "PowerOK",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_gate_power_ok"
+      }
+    },
+    {
+      "id": "cin_not_stall",
+      "type": "connector",
+      "name": "NoStall",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries NoStall to the other groups."
+    },
+    {
+      "id": "cout_nostall_motor",
+      "type": "connector",
+      "name": "NoStall",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_not_stall"
+      }
+    },
+    {
+      "id": "cin_gate_any_motion",
+      "type": "connector",
+      "name": "Moving",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries Moving to the other groups."
+    },
+    {
+      "id": "cout_moving_stall",
+      "type": "connector",
+      "name": "Moving",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_gate_any_motion"
+      }
     }
   ],
   "connections": [
@@ -455,16 +482,6 @@
     },
     {
       "from": {
-        "node": "gate_power_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "not_power_ok",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
         "node": "in_current",
         "port": "value"
       },
@@ -475,32 +492,12 @@
     },
     {
       "from": {
-        "node": "rd_thresh_pinch",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_pinch_curr",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "in_current",
         "port": "value"
       },
       "to": {
         "node": "cmp_stall_curr",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_thresh_stall",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_stall_curr",
-        "port": "b"
       }
     },
     {
@@ -555,56 +552,6 @@
     },
     {
       "from": {
-        "node": "in_up",
-        "port": "value"
-      },
-      "to": {
-        "node": "edge_up_release",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_up",
-        "port": "value"
-      },
-      "to": {
-        "node": "timer_hold_up",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_hold_up",
-        "port": "Q"
-      },
-      "to": {
-        "node": "not_hold_up",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "edge_up_release",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_tap_up",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_hold_up",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_tap_up",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "in_down",
         "port": "value"
       },
@@ -615,58 +562,8 @@
     },
     {
       "from": {
-        "node": "in_down",
-        "port": "value"
-      },
-      "to": {
-        "node": "edge_down_release",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_down",
-        "port": "value"
-      },
-      "to": {
-        "node": "timer_hold_down",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_hold_down",
-        "port": "Q"
-      },
-      "to": {
-        "node": "not_hold_down",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "edge_down_release",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_tap_down",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_hold_down",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_tap_down",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_tap_up",
-        "port": "out"
+        "node": "tap_up",
+        "port": "tap"
       },
       "to": {
         "node": "latch_express_up",
@@ -705,8 +602,8 @@
     },
     {
       "from": {
-        "node": "gate_tap_down",
-        "port": "out"
+        "node": "tap_down",
+        "port": "tap"
       },
       "to": {
         "node": "latch_express_down",
@@ -801,16 +698,6 @@
       "to": {
         "node": "timer_reversal",
         "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_reversal",
-        "port": "Q"
-      },
-      "to": {
-        "node": "not_reversal",
-        "port": "in"
       }
     },
     {
@@ -935,16 +822,6 @@
     },
     {
       "from": {
-        "node": "gate_any_motion",
-        "port": "out"
-      },
-      "to": {
-        "node": "timer_max_travel",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
         "node": "timer_stall_filter",
         "port": "Q"
       },
@@ -985,32 +862,12 @@
     },
     {
       "from": {
-        "node": "gate_power_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_up_pwr",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_down_sources_all",
         "port": "out"
       },
       "to": {
         "node": "gate_down_pwr",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_power_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_down_pwr",
-        "port": "b"
       }
     },
     {
@@ -1051,16 +908,6 @@
       "to": {
         "node": "gate_up_final",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_stall",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_up_final",
-        "port": "b"
       }
     },
     {
@@ -1115,7 +962,97 @@
     },
     {
       "from": {
+        "node": "gate_down_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_motor_down",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "in_up",
+        "port": "value"
+      },
+      "to": {
+        "node": "tap_up",
+        "port": "button"
+      }
+    },
+    {
+      "from": {
+        "node": "in_down",
+        "port": "value"
+      },
+      "to": {
+        "node": "tap_down",
+        "port": "button"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_power_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "cin_gate_power_ok",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_pok_express",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_power_ok",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_pok_motor",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_up_pwr",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_pok_motor",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_down_pwr",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
         "node": "not_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "cin_not_stall",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_nostall_motor",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_up_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_nostall_motor",
         "port": "out"
       },
       "to": {
@@ -1125,25 +1062,23 @@
     },
     {
       "from": {
-        "node": "gate_down_final",
+        "node": "gate_any_motion",
         "port": "out"
       },
       "to": {
-        "node": "out_motor_down",
-        "port": "value"
+        "node": "cin_gate_any_motion",
+        "port": "in"
       }
-    }
-  ],
-  "variables": [
-    {
-      "name": "PinchCurrentThreshold",
-      "type": "float32",
-      "initial": "6.5"
     },
     {
-      "name": "StallCurrentThreshold",
-      "type": "float32",
-      "initial": "10.0"
+      "from": {
+        "node": "cout_moving_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "timer_max_travel",
+        "port": "IN"
+      }
     }
   ],
   "hardware": [
@@ -1190,65 +1125,475 @@
   ],
   "ui": {
     "nodes": {
-      "in_ign": { "x": 40, "y": 100 },
-      "in_door": { "x": 40, "y": 220 },
-      "in_up": { "x": 40, "y": 400 },
-      "in_down": { "x": 40, "y": 600 },
-      "in_current": { "x": 40, "y": 800 },
-      "rd_thresh_pinch": { "x": 40, "y": 920 },
-      "rd_thresh_stall": { "x": 40, "y": 1020 },
-      "not_ign": { "x": 220, "y": 60 },
-      "timer_rap": { "x": 220, "y": 140 },
-      "cmp_pinch_curr": { "x": 220, "y": 860 },
-      "cmp_stall_curr": { "x": 220, "y": 980 },
-      "edge_up_press": { "x": 220, "y": 340 },
-      "edge_up_release": { "x": 220, "y": 420 },
-      "timer_hold_up": { "x": 220, "y": 500 },
-      "edge_down_press": { "x": 220, "y": 580 },
-      "edge_down_release": { "x": 220, "y": 660 },
-      "timer_hold_down": { "x": 220, "y": 740 },
-      "gate_rap_raw": { "x": 400, "y": 100 },
-      "gate_door_trip": { "x": 400, "y": 180 },
-      "not_stall_curr": { "x": 400, "y": 980 },
-      "not_hold_up": { "x": 400, "y": 500 },
-      "not_hold_down": { "x": 400, "y": 740 },
-      "timer_stall_filter": { "x": 400, "y": 1080 },
-      "latch_rap_kill": { "x": 580, "y": 180 },
-      "gate_pinch_zone": { "x": 580, "y": 920 },
-      "gate_tap_up": { "x": 580, "y": 460 },
-      "gate_tap_down": { "x": 580, "y": 700 },
-      "not_rap_kill": { "x": 760, "y": 180 },
-      "gate_reset_exp_up": { "x": 760, "y": 380 },
-      "gate_reset_exp_down": { "x": 760, "y": 620 },
-      "gate_power_ok": { "x": 940, "y": 140 },
-      "latch_express_up": { "x": 940, "y": 420 },
-      "latch_express_down": { "x": 940, "y": 660 },
-      "not_power_ok": { "x": 1120, "y": 140 },
-      "gate_up_commanded": { "x": 1120, "y": 420 },
-      "gate_down_sources": { "x": 1120, "y": 660 },
-      "gate_pinch_detected": { "x": 1300, "y": 520 },
-      "edge_pinch": { "x": 1480, "y": 520 },
-      "timer_reversal": { "x": 1660, "y": 520 },
-      "latch_pinch_hold": { "x": 1660, "y": 620 },
-      "not_reversal": { "x": 1840, "y": 520 },
-      "not_pinch_hold": { "x": 1840, "y": 620 },
-      "out_pinch_alarm": { "x": 1840, "y": 420 },
-      "gate_down_sources_all": { "x": 1840, "y": 720 },
-      "gate_up_effective": { "x": 2020, "y": 480 },
-      "gate_any_motion": { "x": 2020, "y": 780 },
-      "gate_up_pwr": { "x": 2200, "y": 480 },
-      "gate_down_pwr": { "x": 2200, "y": 640 },
-      "timer_max_travel": { "x": 2200, "y": 780 },
-      "not_down_pwr": { "x": 2380, "y": 640 },
-      "gate_stall_trip": { "x": 2380, "y": 900 },
-      "gate_up_interlocked": { "x": 2560, "y": 480 },
-      "not_stall": { "x": 2560, "y": 900 },
-      "gate_up_final": { "x": 2740, "y": 480 },
-      "not_up_final": { "x": 2920, "y": 540 },
-      "out_motor_up": { "x": 2920, "y": 440 },
-      "gate_down_interlocked": { "x": 3100, "y": 640 },
-      "gate_down_final": { "x": 3280, "y": 640 },
-      "out_motor_down": { "x": 3460, "y": 640 }
+      "cin_gate_any_motion": {
+        "x": 4764,
+        "y": 431
+      },
+      "cin_gate_power_ok": {
+        "x": 1900,
+        "y": 116
+      },
+      "cin_not_stall": {
+        "x": 4848,
+        "y": 664
+      },
+      "cmp_pinch_curr": {
+        "x": 2350,
+        "y": 469
+      },
+      "cmp_stall_curr": {
+        "x": 2096,
+        "y": 575
+      },
+      "cout_moving_stall": {
+        "x": 3958,
+        "y": 763
+      },
+      "cout_nostall_motor": {
+        "x": 5156,
+        "y": 298
+      },
+      "cout_pok_express": {
+        "x": 614,
+        "y": 589
+      },
+      "cout_pok_motor": {
+        "x": 4088,
+        "y": 265
+      },
+      "edge_down_press": {
+        "x": 738,
+        "y": 450
+      },
+      "edge_pinch": {
+        "x": 3120,
+        "y": 401
+      },
+      "edge_up_press": {
+        "x": 738,
+        "y": 657
+      },
+      "gate_any_motion": {
+        "x": 4498,
+        "y": 409
+      },
+      "gate_door_trip": {
+        "x": 872,
+        "y": 157
+      },
+      "gate_down_final": {
+        "x": 6086,
+        "y": 281
+      },
+      "gate_down_interlocked": {
+        "x": 5824,
+        "y": 265
+      },
+      "gate_down_pwr": {
+        "x": 4498,
+        "y": 303
+      },
+      "gate_down_sources": {
+        "x": 3958,
+        "y": 425
+      },
+      "gate_down_sources_all": {
+        "x": 4228,
+        "y": 394
+      },
+      "gate_pinch_detected": {
+        "x": 2866,
+        "y": 431
+      },
+      "gate_pinch_zone": {
+        "x": 2608,
+        "y": 517
+      },
+      "gate_power_ok": {
+        "x": 1646,
+        "y": 94
+      },
+      "gate_rap_raw": {
+        "x": 872,
+        "y": 51
+      },
+      "gate_reset_exp_down": {
+        "x": 1004,
+        "y": 657
+      },
+      "gate_reset_exp_up": {
+        "x": 1004,
+        "y": 450
+      },
+      "gate_stall_trip": {
+        "x": 4340,
+        "y": 657
+      },
+      "gate_up_commanded": {
+        "x": 2608,
+        "y": 411
+      },
+      "gate_up_effective": {
+        "x": 3958,
+        "y": 319
+      },
+      "gate_up_final": {
+        "x": 5292,
+        "y": 325
+      },
+      "gate_up_interlocked": {
+        "x": 5026,
+        "y": 352
+      },
+      "gate_up_pwr": {
+        "x": 4228,
+        "y": 254
+      },
+      "in_current": {
+        "x": 24,
+        "y": 508
+      },
+      "in_door": {
+        "x": 264,
+        "y": 238
+      },
+      "in_down": {
+        "x": 264,
+        "y": 373
+      },
+      "in_ign": {
+        "x": 24,
+        "y": 238
+      },
+      "in_up": {
+        "x": 24,
+        "y": 373
+      },
+      "latch_express_down": {
+        "x": 1270,
+        "y": 595
+      },
+      "latch_express_up": {
+        "x": 1270,
+        "y": 388
+      },
+      "latch_pinch_hold": {
+        "x": 3378,
+        "y": 441
+      },
+      "latch_rap_kill": {
+        "x": 1130,
+        "y": 143
+      },
+      "not_down_pwr": {
+        "x": 4764,
+        "y": 342
+      },
+      "not_ign": {
+        "x": 614,
+        "y": 167
+      },
+      "not_pinch_hold": {
+        "x": 3636,
+        "y": 435
+      },
+      "not_power_ok": {
+        "x": 738,
+        "y": 567
+      },
+      "not_rap_kill": {
+        "x": 1388,
+        "y": 129
+      },
+      "not_stall": {
+        "x": 4594,
+        "y": 648
+      },
+      "not_stall_curr": {
+        "x": 2350,
+        "y": 590
+      },
+      "not_up_final": {
+        "x": 5558,
+        "y": 294
+      },
+      "out_motor_down": {
+        "x": 6344,
+        "y": 258
+      },
+      "out_motor_up": {
+        "x": 6344,
+        "y": 359
+      },
+      "out_pinch_alarm": {
+        "x": 3636,
+        "y": 314
+      },
+      "tap_down": {
+        "x": 1004,
+        "y": 556
+      },
+      "tap_up": {
+        "x": 1004,
+        "y": 349
+      },
+      "timer_max_travel": {
+        "x": 4082,
+        "y": 726
+      },
+      "timer_rap": {
+        "x": 614,
+        "y": 46
+      },
+      "timer_reversal": {
+        "x": 3378,
+        "y": 320
+      },
+      "timer_stall_filter": {
+        "x": 4082,
+        "y": 605
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Inputs",
+        "x": 0,
+        "y": 192,
+        "width": 468,
+        "height": 415,
+        "task": "Main"
+      },
+      {
+        "id": "g2",
+        "label": "Power \u002B retained accessory",
+        "x": 590,
+        "y": 0,
+        "width": 1384,
+        "height": 261,
+        "task": "Main"
+      },
+      {
+        "id": "g3",
+        "label": "Express up / down (tap)",
+        "x": 590,
+        "y": 303,
+        "width": 884,
+        "height": 458,
+        "task": "Main"
+      },
+      {
+        "id": "g4",
+        "label": "Pinch protection",
+        "x": 2072,
+        "y": 268,
+        "width": 1768,
+        "height": 426,
+        "task": "Main"
+      },
+      {
+        "id": "g5",
+        "label": "Stall / max travel",
+        "x": 3934,
+        "y": 559,
+        "width": 988,
+        "height": 286,
+        "task": "Main"
+      },
+      {
+        "id": "g6",
+        "label": "Motor drive \u002B interlock",
+        "x": 3934,
+        "y": 208,
+        "width": 2614,
+        "height": 321,
+        "task": "Main"
+      }
+    ]
+  },
+  "subflows": [
+    {
+      "id": "tap_detector",
+      "name": "Tap Detector",
+      "description": "Pulses for one scan when a switch is released after being held less than 350 ms (a tap, not a hold). A long press is latched until the next press, so the release scan still knows the press was a hold.",
+      "nodes": [
+        {
+          "id": "button",
+          "type": "subflow-input",
+          "name": "button",
+          "properties": {
+            "type": "bool"
+          }
+        },
+        {
+          "id": "release",
+          "type": "falling-edge",
+          "comment": "One-scan pulse when the switch is released."
+        },
+        {
+          "id": "hold",
+          "type": "ton",
+          "properties": {
+            "presetTime": "350"
+          },
+          "comment": "Hold time: a press longer than 350 ms is a manual hold, not a tap."
+        },
+        {
+          "id": "press",
+          "type": "rising-edge",
+          "comment": "A new press clears the hold memory."
+        },
+        {
+          "id": "was_held",
+          "type": "set-reset",
+          "comment": "Remembers that this press lasted 350 ms or more; the TON itself resets on the release scan."
+        },
+        {
+          "id": "not_hold",
+          "type": "not",
+          "comment": "True when the current press has not been held."
+        },
+        {
+          "id": "is_tap",
+          "type": "and"
+        },
+        {
+          "id": "tap",
+          "type": "subflow-output",
+          "name": "tap",
+          "properties": {
+            "type": "bool"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": {
+            "node": "button",
+            "port": "value"
+          },
+          "to": {
+            "node": "release",
+            "port": "IN"
+          }
+        },
+        {
+          "from": {
+            "node": "button",
+            "port": "value"
+          },
+          "to": {
+            "node": "hold",
+            "port": "IN"
+          }
+        },
+        {
+          "from": {
+            "node": "release",
+            "port": "Q"
+          },
+          "to": {
+            "node": "is_tap",
+            "port": "a"
+          }
+        },
+        {
+          "from": {
+            "node": "not_hold",
+            "port": "out"
+          },
+          "to": {
+            "node": "is_tap",
+            "port": "b"
+          }
+        },
+        {
+          "from": {
+            "node": "is_tap",
+            "port": "out"
+          },
+          "to": {
+            "node": "tap",
+            "port": "value"
+          }
+        },
+        {
+          "from": {
+            "node": "button",
+            "port": "value"
+          },
+          "to": {
+            "node": "press",
+            "port": "IN"
+          }
+        },
+        {
+          "from": {
+            "node": "hold",
+            "port": "Q"
+          },
+          "to": {
+            "node": "was_held",
+            "port": "S"
+          }
+        },
+        {
+          "from": {
+            "node": "press",
+            "port": "Q"
+          },
+          "to": {
+            "node": "was_held",
+            "port": "R"
+          }
+        },
+        {
+          "from": {
+            "node": "was_held",
+            "port": "Q"
+          },
+          "to": {
+            "node": "not_hold",
+            "port": "in"
+          }
+        }
+      ],
+      "ui": {
+        "nodes": {
+          "button": {
+            "x": 0,
+            "y": 88
+          },
+          "hold": {
+            "x": 262,
+            "y": 86
+          },
+          "is_tap": {
+            "x": 1040,
+            "y": 68
+          },
+          "not_hold": {
+            "x": 782,
+            "y": 110
+          },
+          "press": {
+            "x": 262,
+            "y": 207
+          },
+          "release": {
+            "x": 262,
+            "y": 0
+          },
+          "tap": {
+            "x": 1294,
+            "y": 53
+          },
+          "was_held": {
+            "x": 524,
+            "y": 133
+          }
+        }
+      }
     }
-  }
+  ]
 }

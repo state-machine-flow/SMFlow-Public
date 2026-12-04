@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "seat-climate-controller",
   "targets": [
     "rp2040-pico",
@@ -16,7 +16,7 @@
       "id": "in_ign",
       "type": "digital-input",
       "name": "Ignition",
-      "comment": "Switched +12V vehicle ignition / accessory (ACC/RUN) line level-shifted to 3.3V logic. True indicates vehicle is switched ON."
+      "comment": "Switched \u002B12V vehicle ignition / accessory (ACC/RUN) line level-shifted to 3.3V logic. True indicates vehicle is switched ON."
     },
     {
       "id": "in_occ",
@@ -40,109 +40,7 @@
       "id": "in_temp",
       "type": "analog-input",
       "name": "SeatTemp",
-      "comment": "Seat cushion NTC thermistor / analog temperature reading in °C (-10.0°C to 85.0°C)."
-    },
-    {
-      "id": "rd_sensor_min",
-      "type": "variable-read",
-      "name": "SensorMinLimit",
-      "comment": "Lower limit of plausible sensor temperature (0.0°C). Values below this indicate short-circuit or pinched wire."
-    },
-    {
-      "id": "rd_sensor_max",
-      "type": "variable-read",
-      "name": "SensorMaxLimit",
-      "comment": "Upper limit of plausible sensor temperature (80.0°C). Values above this indicate open-circuit or unplugged harness."
-    },
-    {
-      "id": "rd_temp_cutoff",
-      "type": "variable-read",
-      "name": "TempCutoffLimit",
-      "comment": "Critical over-temperature safety threshold (45.0°C) triggering emergency shutdown to prevent burns and leather damage."
-    },
-    {
-      "id": "rd_lvl1_thresh",
-      "type": "variable-read",
-      "name": "Level1Threshold",
-      "comment": "Threshold to detect Level 1 (Low) mode (0.5)."
-    },
-    {
-      "id": "rd_lvl2_thresh",
-      "type": "variable-read",
-      "name": "Level2Threshold",
-      "comment": "Threshold to detect Level 2 (Medium) mode (1.5)."
-    },
-    {
-      "id": "rd_lvl3_thresh",
-      "type": "variable-read",
-      "name": "Level3Threshold",
-      "comment": "Threshold to detect Level 3 (High) mode (2.5)."
-    },
-    {
-      "id": "rd_target_low",
-      "type": "variable-read",
-      "name": "TargetTempLow",
-      "comment": "Target temperature setpoint for Level 1 heating (32.0°C)."
-    },
-    {
-      "id": "rd_target_med",
-      "type": "variable-read",
-      "name": "TargetTempMed",
-      "comment": "Target temperature setpoint for Level 2 heating (37.0°C)."
-    },
-    {
-      "id": "rd_target_high",
-      "type": "variable-read",
-      "name": "TargetTempHigh",
-      "comment": "Target temperature setpoint for Level 3 heating (42.0°C)."
-    },
-    {
-      "id": "rd_heat_duty_low",
-      "type": "variable-read",
-      "name": "DutyHeatLow",
-      "comment": "Normal PWM duty cycle for Level 1 heating (0.35 = 35%)."
-    },
-    {
-      "id": "rd_heat_duty_med",
-      "type": "variable-read",
-      "name": "DutyHeatMed",
-      "comment": "Normal PWM duty cycle for Level 2 heating (0.65 = 65%)."
-    },
-    {
-      "id": "rd_heat_duty_high",
-      "type": "variable-read",
-      "name": "DutyHeatHigh",
-      "comment": "Normal PWM duty cycle for Level 3 heating (0.95 = 95%)."
-    },
-    {
-      "id": "rd_duty_soft",
-      "type": "variable-read",
-      "name": "DutySoftStart",
-      "comment": "Soft-start heater PWM duty cycle (0.25 = 25%) applied during initial 3.0s warmup to limit inrush current."
-    },
-    {
-      "id": "rd_fan_duty_low",
-      "type": "variable-read",
-      "name": "DutyFanLow",
-      "comment": "Low ventilation fan PWM duty cycle for Level 1 (0.35 = 35% whisper quiet airflow)."
-    },
-    {
-      "id": "rd_fan_duty_med",
-      "type": "variable-read",
-      "name": "DutyFanMed",
-      "comment": "Medium ventilation fan PWM duty cycle for Level 2 (0.65 = 65% balanced airflow)."
-    },
-    {
-      "id": "rd_fan_duty_high",
-      "type": "variable-read",
-      "name": "DutyFanHigh",
-      "comment": "High ventilation fan PWM duty cycle for Level 3 (1.00 = 100% max cooling airflow)."
-    },
-    {
-      "id": "rd_duty_zero",
-      "type": "variable-read",
-      "name": "DutyZero",
-      "comment": "Zero PWM duty cycle (0.00 = 0%) for de-energized actuators."
+      "comment": "Seat cushion NTC thermistor / analog temperature reading in \u00B0C (-10.0\u00B0C to 85.0\u00B0C)."
     },
     {
       "id": "timer_ign_timeout",
@@ -158,33 +56,15 @@
       "comment": "Requires both valid ignition power window AND seat occupied to permit climate actuation."
     },
     {
-      "id": "cmp_sensor_short",
-      "type": "compare",
-      "properties": {
-        "operator": "<"
-      },
-      "comment": "Detects sensor short-to-ground or pinched wire (< 0.0°C)."
-    },
-    {
-      "id": "cmp_sensor_open",
-      "type": "compare",
-      "properties": {
-        "operator": ">"
-      },
-      "comment": "Detects sensor open-circuit or unplugged harness (> 80.0°C)."
-    },
-    {
       "id": "cmp_overtemp",
       "type": "compare",
       "properties": {
-        "operator": ">"
+        "operator": "\u003E"
       },
-      "comment": "Detects unsafe seat surface over-temperature condition (> 45.0°C)."
-    },
-    {
-      "id": "gate_sensor_fault",
-      "type": "or",
-      "comment": "Combines sensor short-circuit or open-circuit detection."
+      "comment": "Detects unsafe seat surface over-temperature condition (\u003E 45.0\u00B0C).",
+      "inputs": {
+        "b": "45.0"
+      }
     },
     {
       "id": "gate_fault_trip",
@@ -212,76 +92,40 @@
       "comment": "Master enable: true only when power and occupancy valid AND no safety fault latched."
     },
     {
-      "id": "cmp_lvl1",
-      "type": "compare",
+      "id": "lut_target_temp",
+      "type": "lookup",
       "properties": {
-        "operator": ">="
+        "default": "32.0",
+        "keyType": "int32",
+        "keys": "1,2,3",
+        "type": "float32",
+        "values": "32.0,37.0,42.0"
       },
-      "comment": "Checks if LevelSetting >= 0.5 (Level 1 Low or higher)."
+      "comment": "Heater target cushion temperature per level (degC)."
     },
     {
-      "id": "cmp_lvl2",
-      "type": "compare",
+      "id": "lut_heat_duty",
+      "type": "lookup",
       "properties": {
-        "operator": ">="
+        "default": "0.35",
+        "keyType": "int32",
+        "keys": "1,2,3",
+        "type": "float32",
+        "values": "0.35,0.65,0.95"
       },
-      "comment": "Checks if LevelSetting >= 1.5 (Level 2 Medium or higher)."
+      "comment": "Heater PWM duty per level."
     },
     {
-      "id": "cmp_lvl3",
-      "type": "compare",
+      "id": "lut_fan_duty",
+      "type": "lookup",
       "properties": {
-        "operator": ">="
+        "default": "0.35",
+        "keyType": "int32",
+        "keys": "1,2,3",
+        "type": "float32",
+        "values": "0.35,0.65,1.00"
       },
-      "comment": "Checks if LevelSetting >= 2.5 (Level 3 High)."
-    },
-    {
-      "id": "sel_target_med",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects TargetTempMed (37.0°C) if Level >= 2, else TargetTempLow (32.0°C)."
-    },
-    {
-      "id": "sel_target_temp",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects TargetTempHigh (42.0°C) if Level >= 3, else result of Level 1/2 target selection."
-    },
-    {
-      "id": "sel_heat_duty_med",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects DutyHeatMed (0.65) if Level >= 2, else DutyHeatLow (0.35)."
-    },
-    {
-      "id": "sel_heat_duty_high",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects DutyHeatHigh (0.95) if Level >= 3, else result of Level 1/2 heat duty selection."
-    },
-    {
-      "id": "sel_fan_duty_med",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects DutyFanMed (0.65) if Level >= 2, else DutyFanLow (0.35)."
-    },
-    {
-      "id": "sel_fan_duty_high",
-      "type": "select",
-      "properties": {
-        "type": "float32"
-      },
-      "comment": "Selects DutyFanHigh (1.00) if Level >= 3, else result of Level 1/2 fan duty selection."
+      "comment": "Ventilation fan PWM duty per level."
     },
     {
       "id": "not_cool_mode",
@@ -302,9 +146,9 @@
       "id": "cmp_temp_satisfied",
       "type": "compare",
       "properties": {
-        "operator": "<"
+        "operator": "\u003C"
       },
-      "comment": "Compares SeatTemp < TargetTemp. True when seat is below setpoint and requires heating."
+      "comment": "Compares SeatTemp \u003C TargetTemp. True when seat is below setpoint and requires heating."
     },
     {
       "id": "gate_heater_active",
@@ -325,7 +169,10 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Selects full commanded heat duty when soft-start delay completes, else DutySoftStart (0.25)."
+      "comment": "Selects full commanded heat duty when soft-start delay completes, else DutySoftStart (0.25).",
+      "inputs": {
+        "whenFalse": "0.25"
+      }
     },
     {
       "id": "sel_heater_final",
@@ -333,7 +180,10 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Routes active heating duty when heater is energizing, else 0.00."
+      "comment": "Routes active heating duty when heater is energizing, else 0.00.",
+      "inputs": {
+        "whenFalse": "0.00"
+      }
     },
     {
       "id": "gate_cool_selected",
@@ -351,7 +201,10 @@
       "properties": {
         "type": "float32"
       },
-      "comment": "Routes active ventilation duty when fan is active, else 0.00."
+      "comment": "Routes active ventilation duty when fan is active, else 0.00.",
+      "inputs": {
+        "whenFalse": "0.00"
+      }
     },
     {
       "id": "out_heater_pwm",
@@ -382,6 +235,37 @@
       "type": "digital-output",
       "name": "FaultIndicator",
       "comment": "Cockpit diagnostic MIL / red warning LED indicating latched sensor fault or thermal trip."
+    },
+    {
+      "id": "map_level",
+      "type": "range-map",
+      "name": "Level",
+      "properties": {
+        "breakpoints": "0.5,1.5,2.5",
+        "values": "0,1,2,3"
+      },
+      "comment": "Classifies the level knob voltage into a level code: \u003C0.5 OFF(0), \u003C1.5 LOW(1), \u003C2.5 MED(2), else HIGH(3)."
+    },
+    {
+      "id": "cmp_level_on",
+      "type": "compare",
+      "properties": {
+        "operator": "\u003E=",
+        "type": "int32"
+      },
+      "comment": "True when any comfort level (LOW/MED/HIGH) is selected.",
+      "inputs": {
+        "b": "1"
+      }
+    },
+    {
+      "id": "rng_sensor",
+      "type": "in-range",
+      "comment": "Seat sensor plausibility: outside 0-80 \u00B0C means a shorted or open sensor.",
+      "inputs": {
+        "high": "80.0",
+        "low": "0.0"
+      }
     }
   ],
   "connections": [
@@ -431,87 +315,7 @@
         "port": "value"
       },
       "to": {
-        "node": "cmp_sensor_short",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_sensor_min",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_short",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_open",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_sensor_max",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_open",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
         "node": "cmp_overtemp",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_temp_cutoff",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_overtemp",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_sensor_short",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_sensor_fault",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_sensor_open",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_sensor_fault",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_sensor_fault",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fault_trip",
         "port": "a"
       }
     },
@@ -587,246 +391,6 @@
     },
     {
       "from": {
-        "node": "in_level",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl1",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_lvl1_thresh",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl1",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_level",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl2",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_lvl2_thresh",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl2",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_level",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl3",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_lvl3_thresh",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_lvl3",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl2",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_target_med",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_target_med",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_target_med",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_target_low",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_target_med",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl3",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_target_temp",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_target_high",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_target_temp",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "sel_target_med",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_target_temp",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl2",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_heat_duty_med",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_heat_duty_med",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_heat_duty_med",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_heat_duty_low",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_heat_duty_med",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl3",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_heat_duty_high",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_heat_duty_high",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_heat_duty_high",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "sel_heat_duty_med",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_heat_duty_high",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl2",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_fan_duty_med",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_fan_duty_med",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_fan_duty_med",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_fan_duty_low",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_fan_duty_med",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl3",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_fan_duty_high",
-        "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_fan_duty_high",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_fan_duty_high",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "sel_fan_duty_med",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_fan_duty_high",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
         "node": "in_cool_mode",
         "port": "value"
       },
@@ -843,16 +407,6 @@
       "to": {
         "node": "gate_heat_selected",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "cmp_lvl1",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_heat_selected",
-        "port": "b"
       }
     },
     {
@@ -887,8 +441,8 @@
     },
     {
       "from": {
-        "node": "sel_target_temp",
-        "port": "out"
+        "node": "lut_target_temp",
+        "port": "value"
       },
       "to": {
         "node": "cmp_temp_satisfied",
@@ -937,22 +491,12 @@
     },
     {
       "from": {
-        "node": "sel_heat_duty_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_soft_start",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_soft",
+        "node": "lut_heat_duty",
         "port": "value"
       },
       "to": {
         "node": "sel_soft_start",
-        "port": "whenFalse"
+        "port": "whenTrue"
       }
     },
     {
@@ -973,16 +517,6 @@
       "to": {
         "node": "sel_heater_final",
         "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_zero",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_heater_final",
-        "port": "whenFalse"
       }
     },
     {
@@ -1017,16 +551,6 @@
     },
     {
       "from": {
-        "node": "cmp_lvl1",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_cool_selected",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_run_enable",
         "port": "out"
       },
@@ -1057,22 +581,12 @@
     },
     {
       "from": {
-        "node": "sel_fan_duty_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "sel_fan_final",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "rd_duty_zero",
+        "node": "lut_fan_duty",
         "port": "value"
       },
       "to": {
         "node": "sel_fan_final",
-        "port": "whenFalse"
+        "port": "whenTrue"
       }
     },
     {
@@ -1094,93 +608,96 @@
         "node": "out_cool_indicator",
         "port": "value"
       }
-    }
-  ],
-  "variables": [
-    {
-      "name": "SensorMinLimit",
-      "type": "float32",
-      "initial": "0.0"
     },
     {
-      "name": "SensorMaxLimit",
-      "type": "float32",
-      "initial": "80.0"
+      "from": {
+        "node": "in_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "map_level",
+        "port": "in"
+      }
     },
     {
-      "name": "TempCutoffLimit",
-      "type": "float32",
-      "initial": "45.0"
+      "from": {
+        "node": "map_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_level_on",
+        "port": "a"
+      }
     },
     {
-      "name": "Level1Threshold",
-      "type": "float32",
-      "initial": "0.5"
+      "from": {
+        "node": "map_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "lut_target_temp",
+        "port": "in"
+      }
     },
     {
-      "name": "Level2Threshold",
-      "type": "float32",
-      "initial": "1.5"
+      "from": {
+        "node": "map_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "lut_heat_duty",
+        "port": "in"
+      }
     },
     {
-      "name": "Level3Threshold",
-      "type": "float32",
-      "initial": "2.5"
+      "from": {
+        "node": "map_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "lut_fan_duty",
+        "port": "in"
+      }
     },
     {
-      "name": "TargetTempLow",
-      "type": "float32",
-      "initial": "32.0"
+      "from": {
+        "node": "cmp_level_on",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_selected",
+        "port": "b"
+      }
     },
     {
-      "name": "TargetTempMed",
-      "type": "float32",
-      "initial": "37.0"
+      "from": {
+        "node": "cmp_level_on",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_selected",
+        "port": "b"
+      }
     },
     {
-      "name": "TargetTempHigh",
-      "type": "float32",
-      "initial": "42.0"
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "rng_sensor",
+        "port": "in"
+      }
     },
     {
-      "name": "DutyHeatLow",
-      "type": "float32",
-      "initial": "0.35"
-    },
-    {
-      "name": "DutyHeatMed",
-      "type": "float32",
-      "initial": "0.65"
-    },
-    {
-      "name": "DutyHeatHigh",
-      "type": "float32",
-      "initial": "0.95"
-    },
-    {
-      "name": "DutySoftStart",
-      "type": "float32",
-      "initial": "0.25"
-    },
-    {
-      "name": "DutyFanLow",
-      "type": "float32",
-      "initial": "0.35"
-    },
-    {
-      "name": "DutyFanMed",
-      "type": "float32",
-      "initial": "0.65"
-    },
-    {
-      "name": "DutyFanHigh",
-      "type": "float32",
-      "initial": "1.00"
-    },
-    {
-      "name": "DutyZero",
-      "type": "float32",
-      "initial": "0.00"
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "gate_fault_trip",
+        "port": "a"
+      }
     }
   ],
   "hardware": [
@@ -1239,64 +756,202 @@
   ],
   "ui": {
     "nodes": {
-      "in_ign": { "x": 40, "y": 40 },
-      "in_occ": { "x": 40, "y": 140 },
-      "in_cool_mode": { "x": 40, "y": 240 },
-      "in_level": { "x": 40, "y": 340 },
-      "in_temp": { "x": 40, "y": 460 },
-      "rd_sensor_min": { "x": 40, "y": 560 },
-      "rd_sensor_max": { "x": 40, "y": 640 },
-      "rd_temp_cutoff": { "x": 40, "y": 720 },
-      "rd_lvl1_thresh": { "x": 40, "y": 800 },
-      "rd_lvl2_thresh": { "x": 40, "y": 880 },
-      "rd_lvl3_thresh": { "x": 40, "y": 960 },
-      "rd_target_low": { "x": 40, "y": 1040 },
-      "rd_target_med": { "x": 40, "y": 1120 },
-      "rd_target_high": { "x": 40, "y": 1200 },
-      "rd_heat_duty_low": { "x": 40, "y": 1280 },
-      "rd_heat_duty_med": { "x": 40, "y": 1360 },
-      "rd_heat_duty_high": { "x": 40, "y": 1440 },
-      "rd_duty_soft": { "x": 40, "y": 1520 },
-      "rd_fan_duty_low": { "x": 40, "y": 1600 },
-      "rd_fan_duty_med": { "x": 40, "y": 1680 },
-      "rd_fan_duty_high": { "x": 40, "y": 1760 },
-      "rd_duty_zero": { "x": 40, "y": 1840 },
-      "timer_ign_timeout": { "x": 240, "y": 40 },
-      "gate_power_enable": { "x": 420, "y": 80 },
-      "not_ign": { "x": 240, "y": 140 },
-      "cmp_sensor_short": { "x": 240, "y": 500 },
-      "cmp_sensor_open": { "x": 240, "y": 600 },
-      "cmp_overtemp": { "x": 240, "y": 700 },
-      "gate_sensor_fault": { "x": 420, "y": 550 },
-      "gate_fault_trip": { "x": 600, "y": 620 },
-      "latch_fault": { "x": 760, "y": 620 },
-      "not_fault": { "x": 920, "y": 620 },
-      "out_fault_indicator": { "x": 1100, "y": 620 },
-      "gate_run_enable": { "x": 1080, "y": 120 },
-      "cmp_lvl1": { "x": 240, "y": 300 },
-      "cmp_lvl2": { "x": 240, "y": 380 },
-      "cmp_lvl3": { "x": 240, "y": 460 },
-      "sel_target_med": { "x": 420, "y": 1080 },
-      "sel_target_temp": { "x": 600, "y": 1140 },
-      "sel_heat_duty_med": { "x": 420, "y": 1320 },
-      "sel_heat_duty_high": { "x": 600, "y": 1380 },
-      "sel_fan_duty_med": { "x": 420, "y": 1640 },
-      "sel_fan_duty_high": { "x": 600, "y": 1700 },
-      "not_cool_mode": { "x": 240, "y": 240 },
-      "gate_heat_selected": { "x": 420, "y": 240 },
-      "gate_heat_allowed": { "x": 1260, "y": 180 },
-      "cmp_temp_satisfied": { "x": 800, "y": 1080 },
-      "gate_heater_active": { "x": 960, "y": 1080 },
-      "timer_soft_start": { "x": 1120, "y": 1080 },
-      "sel_soft_start": { "x": 1280, "y": 1140 },
-      "sel_heater_final": { "x": 1440, "y": 1140 },
-      "out_heater_pwm": { "x": 1620, "y": 1140 },
-      "out_heat_indicator": { "x": 1620, "y": 1020 },
-      "gate_cool_selected": { "x": 420, "y": 320 },
-      "gate_fan_active": { "x": 1260, "y": 300 },
-      "sel_fan_final": { "x": 1440, "y": 1660 },
-      "out_fan_pwm": { "x": 1620, "y": 1660 },
-      "out_cool_indicator": { "x": 1620, "y": 300 }
-    }
+      "cmp_level_on": {
+        "x": 864,
+        "y": 500
+      },
+      "cmp_overtemp": {
+        "x": 598,
+        "y": 293
+      },
+      "cmp_temp_satisfied": {
+        "x": 2488,
+        "y": 713
+      },
+      "gate_cool_selected": {
+        "x": 1980,
+        "y": 427
+      },
+      "gate_fan_active": {
+        "x": 2234,
+        "y": 407
+      },
+      "gate_fault_trip": {
+        "x": 860,
+        "y": 214
+      },
+      "gate_heat_allowed": {
+        "x": 2488,
+        "y": 607
+      },
+      "gate_heat_selected": {
+        "x": 2234,
+        "y": 642
+      },
+      "gate_heater_active": {
+        "x": 2746,
+        "y": 667
+      },
+      "gate_power_enable": {
+        "x": 860,
+        "y": 108
+      },
+      "gate_run_enable": {
+        "x": 1638,
+        "y": 211
+      },
+      "in_cool_mode": {
+        "x": 24,
+        "y": 367
+      },
+      "in_ign": {
+        "x": 24,
+        "y": 232
+      },
+      "in_level": {
+        "x": 264,
+        "y": 367
+      },
+      "in_occ": {
+        "x": 264,
+        "y": 232
+      },
+      "in_temp": {
+        "x": 24,
+        "y": 502
+      },
+      "latch_fault": {
+        "x": 1122,
+        "y": 258
+      },
+      "lut_fan_duty": {
+        "x": 864,
+        "y": 863
+      },
+      "lut_heat_duty": {
+        "x": 864,
+        "y": 742
+      },
+      "lut_target_temp": {
+        "x": 864,
+        "y": 621
+      },
+      "map_level": {
+        "x": 598,
+        "y": 682
+      },
+      "not_cool_mode": {
+        "x": 1980,
+        "y": 642
+      },
+      "not_fault": {
+        "x": 1380,
+        "y": 247
+      },
+      "not_ign": {
+        "x": 860,
+        "y": 320
+      },
+      "out_cool_indicator": {
+        "x": 4078,
+        "y": 504
+      },
+      "out_fan_pwm": {
+        "x": 4078,
+        "y": 369
+      },
+      "out_fault_indicator": {
+        "x": 3838,
+        "y": 639
+      },
+      "out_heat_indicator": {
+        "x": 3838,
+        "y": 504
+      },
+      "out_heater_pwm": {
+        "x": 3838,
+        "y": 369
+      },
+      "rng_sensor": {
+        "x": 598,
+        "y": 167
+      },
+      "sel_fan_final": {
+        "x": 2488,
+        "y": 392
+      },
+      "sel_heater_final": {
+        "x": 3520,
+        "y": 653
+      },
+      "sel_soft_start": {
+        "x": 3262,
+        "y": 688
+      },
+      "timer_ign_timeout": {
+        "x": 598,
+        "y": 46
+      },
+      "timer_soft_start": {
+        "x": 3004,
+        "y": 683
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Inputs",
+        "x": 0,
+        "y": 186,
+        "width": 468,
+        "height": 415,
+        "task": "Main"
+      },
+      {
+        "id": "g2",
+        "label": "Level setting",
+        "x": 574,
+        "y": 454,
+        "width": 494,
+        "height": 528,
+        "task": "Main"
+      },
+      {
+        "id": "g3",
+        "label": "Power enable \u002B fault latch",
+        "x": 574,
+        "y": 0,
+        "width": 1268,
+        "height": 412,
+        "task": "Main"
+      },
+      {
+        "id": "g4",
+        "label": "Heating",
+        "x": 1956,
+        "y": 561,
+        "width": 1768,
+        "height": 271,
+        "task": "Main"
+      },
+      {
+        "id": "g5",
+        "label": "Cooling",
+        "x": 1956,
+        "y": 346,
+        "width": 736,
+        "height": 185,
+        "task": "Main"
+      },
+      {
+        "id": "g6",
+        "label": "Outputs",
+        "x": 3814,
+        "y": 323,
+        "width": 468,
+        "height": 415,
+        "task": "Main"
+      }
+    ]
   }
 }

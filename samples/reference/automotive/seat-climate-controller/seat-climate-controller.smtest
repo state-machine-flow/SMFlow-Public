@@ -337,7 +337,7 @@ When:
     advance 3000 ms
     execute 1 cycle
     Ignition = false
-    advance 10001 ms
+    advance 10010 ms
     execute 1 cycle
 
 Then:

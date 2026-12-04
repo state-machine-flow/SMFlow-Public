@@ -1,5 +1,12 @@
 # Standalone Automotive Power Window Controller Module (WCM)
 
+> **New to this sample?** Start with the minimal [power-window-controller-basic](../power-window-controller-basic/README.md) version, which shows just the core control idea in a handful of nodes. The full version adds:
+> - Express up/down by tap (Tap Detector subflow)
+> - Pinch detection with a 1 s auto-reversal
+> - Stall filtering and an 8 s max-travel watchdog
+> - Retained-accessory power after key-off, cancelled by opening the door
+> - Pinch alarm output
+
 An industry reference implementation of an electronic Power Window Control Module (WCM) for automotive retrofits, classic muscle car restomods, custom truck repowers, and commercial vehicle body electronics.
 
 Designed to replace manual crank windows or crude aftermarket toggle switch kits with modern OEM-grade window automation: momentary manual travel, one-touch express up/down, FMVSS 118 compliant anti-pinch safety reversal, mechanical end-stop stall detection, and ignition-off Retained Accessory Power (RAP) with door cancel.
@@ -61,11 +68,11 @@ The SMFlow **Power Window Controller** addresses these requirements with determi
 
 ## 3. Calibrated Setpoints & Parameters
 
-| Parameter Variable / Timer | Calibrated Value | Function |
+| Parameter / Timer | Calibrated Value | Function |
 | :--- | :---: | :--- |
 | `PinchCurrentThreshold` | **6.5 A** | Current threshold where obstruction detection begins (normal running: 2.5–4.0 A). |
 | `StallCurrentThreshold` | **10.0 A** | Locked-rotor stall threshold indicating mechanical end of travel (top or bottom). |
-| `timer_hold_up` / `down` | **350 ms** | Tap vs hold boundary: < 350 ms = One-Touch Express; >= 350 ms = Manual Momentary. |
+| Tap Detector `hold` (TON) | **350 ms** | Tap vs hold boundary: < 350 ms = One-Touch Express; >= 350 ms = Manual Momentary. |
 | `timer_reversal` | **1,000 ms (1.0s)**| Downward safety reversal drive duration under FMVSS 118 (~100 mm window opening). |
 | `timer_stall_filter` | **100 ms** | De-glitch filter ensuring motor startup inrush (50–80 ms) does not trigger false stall trips. |
 | `timer_max_travel` | **8,000 ms (8.0s)**| Safety watchdog timeout halting drive if regulator binds or current sensor disconnects. |
@@ -143,6 +150,16 @@ In modern automotive architectures, an identical instance of `power-window-contr
 | `MotorUp` | DO | **GP18** | 3.3V logic -> N-MOSFET gate -> Form-C 30A Relay | Motor UP relay coil (+12V) |
 | `MotorDown` | DO | **GP19** | 3.3V logic -> N-MOSFET gate -> Form-C 30A Relay | Motor DOWN relay coil (+12V) |
 | `PinchAlarm` | DO | **GP20** | 3.3V logic -> Low-side driver -> Dash MIL | Cluster anti-pinch fault warning lamp |
+
+---
+
+### SMFlow Graph Notes
+
+The graph is drawn in labelled group boxes, read left to right: **Inputs**, **Power + retained accessory**, **Express up / down (tap)**, **Pinch protection**, **Stall / max travel**, **Motor drive + interlock**. Three signals cross between groups through on-page connectors: `PowerOK` (power group to express and motor groups), `Moving` (motor group to the max-travel timer) and `NoStall` (stall group back to the motor drive).
+
+Thresholds, setpoints and duty cycles are **inline input constants** typed directly onto the Compare and Select inputs that use them (shown as `=value` on the port), so the graph carries no constant variables or Variable Read nodes. The parameter names in this README label those values.
+
+Tap-versus-hold detection is the **Tap Detector** subflow: a release (falling edge) counts as a tap unless the press reached 350 ms (a TON whose result is latched until the next press, because the TON itself resets on the release scan), instantiated once for the Up switch (`tap_up`) and once for the Down switch (`tap_down`). A fix to the tap timing is made once, inside the definition.
 
 ---
 

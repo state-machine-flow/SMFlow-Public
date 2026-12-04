@@ -16,7 +16,7 @@
       "id": "in_ign",
       "type": "digital-input",
       "name": "Ignition",
-      "comment": "Switched +12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
+      "comment": "Switched \u002B12V vehicle ignition RUN/ACC line level-shifted to 3.3V logic. True indicates vehicle ignition is ON."
     },
     {
       "id": "in_park",
@@ -87,11 +87,6 @@
       "comment": "Enables Low-speed stalk input when Low switch is active and ignition is ON."
     },
     {
-      "id": "gate_low_cmd",
-      "type": "and",
-      "comment": "Gates Low-speed switch with High-speed interlock; Low is suppressed whenever High mode is active."
-    },
-    {
       "id": "gate_continuous",
       "type": "or",
       "comment": "Detects continuous wiping demand from either manual Low or High stalk positions."
@@ -113,11 +108,6 @@
         "presetTime": "3000"
       },
       "comment": "Off-delay timer extending wiper operation for 3.0s after washer stalk release for post-wash drip wipe cycles."
-    },
-    {
-      "id": "gate_wash_wipe",
-      "type": "and",
-      "comment": "Drives low-speed wipe during washer spraying and post-wash drip clearing (locked out if High mode active)."
     },
     {
       "id": "gate_int_req",
@@ -190,7 +180,7 @@
     {
       "id": "gate_low_interlocked",
       "type": "and",
-      "comment": "Ensures low-speed motor command is locked out whenever High speed is active."
+      "comment": "Single High-over-Low interlock: every Low-speed source (Low switch, washer drip wipe, intermittent wipe, park run-down) is blocked while High is requested."
     },
     {
       "id": "gate_cmd_any",
@@ -213,7 +203,7 @@
       "properties": {
         "presetTime": "10000"
       },
-      "comment": "Watchdog stall timer detecting motor powered out of park for > 10.0s without reaching park (jammed/frozen blades)."
+      "comment": "Watchdog stall timer detecting motor powered out of park for \u003E 10.0s without reaching park (jammed/frozen blades)."
     },
     {
       "id": "timer_park_stall",
@@ -221,7 +211,7 @@
       "properties": {
         "presetTime": "5000"
       },
-      "comment": "Watchdog stall timer detecting motor powered at park for > 5.0s without leaving park (blades frozen to glass)."
+      "comment": "Watchdog stall timer detecting motor powered at park for \u003E 5.0s without leaving park (blades frozen to glass)."
     },
     {
       "id": "gate_fault_trip",
@@ -276,6 +266,62 @@
       "type": "digital-output",
       "name": "FaultIndicator",
       "comment": "Diagnostic MIL output illuminating instrument cluster wiper fault warning lamp."
+    },
+    {
+      "id": "cin_in_park",
+      "type": "connector",
+      "name": "ParkSwitch",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries ParkSwitch to the other groups."
+    },
+    {
+      "id": "cout_park_int",
+      "type": "connector",
+      "name": "ParkSwitch",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_park"
+      }
+    },
+    {
+      "id": "cout_park_low",
+      "type": "connector",
+      "name": "ParkSwitch",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_park"
+      }
+    },
+    {
+      "id": "cout_park_stall",
+      "type": "connector",
+      "name": "ParkSwitch",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_in_park"
+      }
+    },
+    {
+      "id": "cin_not_parked",
+      "type": "connector",
+      "name": "NotParked",
+      "properties": {
+        "direction": "in",
+        "partner": ""
+      },
+      "comment": "Carries NotParked to the other groups."
+    },
+    {
+      "id": "cout_notparked_stall",
+      "type": "connector",
+      "name": "NotParked",
+      "properties": {
+        "direction": "out",
+        "partner": "cin_not_parked"
+      }
     }
   ],
   "connections": [
@@ -336,46 +382,6 @@
       },
       "to": {
         "node": "gate_washer_req",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_park",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_parked",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "in_park",
-        "port": "value"
-      },
-      "to": {
-        "node": "edge_park_rise",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_park",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_int_timer_en",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_park",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_stall_at_park",
         "port": "b"
       }
     },
@@ -455,27 +461,7 @@
         "port": "out"
       },
       "to": {
-        "node": "gate_low_cmd",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_low_req",
-        "port": "out"
-      },
-      "to": {
         "node": "gate_continuous",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "not_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_low_cmd",
         "port": "b"
       }
     },
@@ -507,26 +493,6 @@
       "to": {
         "node": "gate_washer_pump",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_wash_drip",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_wash_wipe",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_wash_wipe",
-        "port": "b"
       }
     },
     {
@@ -651,7 +617,7 @@
     },
     {
       "from": {
-        "node": "gate_low_cmd",
+        "node": "gate_low_req",
         "port": "out"
       },
       "to": {
@@ -661,8 +627,8 @@
     },
     {
       "from": {
-        "node": "gate_wash_wipe",
-        "port": "out"
+        "node": "timer_wash_drip",
+        "port": "Q"
       },
       "to": {
         "node": "gate_low_wash",
@@ -777,16 +743,6 @@
       "to": {
         "node": "gate_stall_running",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_parked",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_stall_running",
-        "port": "b"
       }
     },
     {
@@ -948,9 +904,78 @@
         "node": "out_washer_pump",
         "port": "value"
       }
+    },
+    {
+      "from": {
+        "node": "in_park",
+        "port": "value"
+      },
+      "to": {
+        "node": "cin_in_park",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_park_int",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_int_timer_en",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_park_low",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_parked",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_park_low",
+        "port": "out"
+      },
+      "to": {
+        "node": "edge_park_rise",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_park_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_stall_at_park",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "not_parked",
+        "port": "out"
+      },
+      "to": {
+        "node": "cin_not_parked",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cout_notparked_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_stall_running",
+        "port": "b"
+      }
     }
   ],
-  "variables": [],
   "hardware": [
     {
       "logical": "Ignition",
@@ -1005,54 +1030,270 @@
   ],
   "ui": {
     "nodes": {
-      "in_ign": { "x": 40, "y": 100 },
-      "in_park": { "x": 40, "y": 300 },
-      "in_low": { "x": 40, "y": 500 },
-      "in_high": { "x": 40, "y": 650 },
-      "in_int": { "x": 40, "y": 800 },
-      "in_washer": { "x": 40, "y": 950 },
-      "not_ign": { "x": 220, "y": 60 },
-      "timer_ign_rundown": { "x": 220, "y": 140 },
-      "not_parked": { "x": 220, "y": 260 },
-      "edge_park_rise": { "x": 220, "y": 340 },
-      "gate_low_req": { "x": 220, "y": 500 },
-      "gate_high_req": { "x": 220, "y": 650 },
-      "gate_int_req": { "x": 220, "y": 800 },
-      "gate_washer_req": { "x": 220, "y": 950 },
-      "gate_low_cmd": { "x": 400, "y": 500 },
-      "not_high": { "x": 400, "y": 600 },
-      "gate_continuous": { "x": 400, "y": 680 },
-      "timer_wash_drip": { "x": 400, "y": 950 },
-      "not_continuous": { "x": 580, "y": 680 },
-      "gate_int_active": { "x": 580, "y": 760 },
-      "gate_wash_wipe": { "x": 580, "y": 880 },
-      "gate_low_wash": { "x": 760, "y": 540 },
-      "edge_int_start": { "x": 760, "y": 720 },
-      "gate_int_timer_en": { "x": 760, "y": 800 },
-      "timer_int_delay": { "x": 940, "y": 800 },
-      "gate_park_rundown": { "x": 1120, "y": 200 },
-      "edge_int_timer": { "x": 1120, "y": 800 },
-      "gate_int_wipe_trig": { "x": 1300, "y": 760 },
-      "latch_int_wipe": { "x": 1480, "y": 760 },
-      "gate_int_wipe_cmd": { "x": 1660, "y": 760 },
-      "gate_low_user": { "x": 1840, "y": 560 },
-      "gate_low_combined": { "x": 2020, "y": 520 },
-      "gate_low_interlocked": { "x": 2200, "y": 520 },
-      "gate_cmd_any": { "x": 2380, "y": 580 },
-      "gate_stall_running": { "x": 2560, "y": 520 },
-      "gate_stall_at_park": { "x": 2560, "y": 640 },
-      "timer_run_stall": { "x": 2740, "y": 520 },
-      "timer_park_stall": { "x": 2740, "y": 640 },
-      "gate_fault_trip": { "x": 2920, "y": 580 },
-      "latch_fault": { "x": 3100, "y": 580 },
-      "not_fault": { "x": 3280, "y": 580 },
-      "out_fault": { "x": 3280, "y": 700 },
-      "gate_motor_low": { "x": 3460, "y": 500 },
-      "gate_motor_high": { "x": 3460, "y": 620 },
-      "gate_washer_pump": { "x": 3460, "y": 950 },
-      "out_motor_low": { "x": 3660, "y": 500 },
-      "out_motor_high": { "x": 3660, "y": 620 },
-      "out_washer_pump": { "x": 3660, "y": 950 }
-    }
+      "cin_in_park": {
+        "x": 278,
+        "y": 316
+      },
+      "cin_not_parked": {
+        "x": 2228,
+        "y": 418
+      },
+      "cout_notparked_stall": {
+        "x": 3332,
+        "y": 165
+      },
+      "cout_park_int": {
+        "x": 3716,
+        "y": 573
+      },
+      "cout_park_low": {
+        "x": 1830,
+        "y": 462
+      },
+      "cout_park_stall": {
+        "x": 3332,
+        "y": 286
+      },
+      "edge_int_start": {
+        "x": 3852,
+        "y": 422
+      },
+      "edge_int_timer": {
+        "x": 4376,
+        "y": 497
+      },
+      "edge_park_rise": {
+        "x": 1962,
+        "y": 483
+      },
+      "gate_cmd_any": {
+        "x": 2994,
+        "y": 247
+      },
+      "gate_continuous": {
+        "x": 1104,
+        "y": 351
+      },
+      "gate_fault_trip": {
+        "x": 3976,
+        "y": 144
+      },
+      "gate_high_req": {
+        "x": 842,
+        "y": 287
+      },
+      "gate_int_active": {
+        "x": 3586,
+        "y": 467
+      },
+      "gate_int_req": {
+        "x": 3332,
+        "y": 467
+      },
+      "gate_int_timer_en": {
+        "x": 3852,
+        "y": 508
+      },
+      "gate_int_wipe_cmd": {
+        "x": 5154,
+        "y": 501
+      },
+      "gate_int_wipe_trig": {
+        "x": 4638,
+        "y": 469
+      },
+      "gate_low_combined": {
+        "x": 2486,
+        "y": 249
+      },
+      "gate_low_interlocked": {
+        "x": 2740,
+        "y": 248
+      },
+      "gate_low_req": {
+        "x": 842,
+        "y": 393
+      },
+      "gate_low_user": {
+        "x": 1962,
+        "y": 170
+      },
+      "gate_low_wash": {
+        "x": 1700,
+        "y": 170
+      },
+      "gate_motor_high": {
+        "x": 5480,
+        "y": 216
+      },
+      "gate_motor_low": {
+        "x": 5480,
+        "y": 61
+      },
+      "gate_park_rundown": {
+        "x": 2228,
+        "y": 312
+      },
+      "gate_stall_at_park": {
+        "x": 3460,
+        "y": 244
+      },
+      "gate_stall_running": {
+        "x": 3460,
+        "y": 123
+      },
+      "gate_washer_pump": {
+        "x": 5480,
+        "y": 371
+      },
+      "gate_washer_req": {
+        "x": 842,
+        "y": 548
+      },
+      "in_high": {
+        "x": 264,
+        "y": 414
+      },
+      "in_ign": {
+        "x": 388,
+        "y": 279
+      },
+      "in_int": {
+        "x": 504,
+        "y": 414
+      },
+      "in_low": {
+        "x": 24,
+        "y": 414
+      },
+      "in_park": {
+        "x": 24,
+        "y": 279
+      },
+      "in_washer": {
+        "x": 24,
+        "y": 549
+      },
+      "latch_fault": {
+        "x": 4234,
+        "y": 197
+      },
+      "latch_int_wipe": {
+        "x": 4896,
+        "y": 482
+      },
+      "not_continuous": {
+        "x": 1358,
+        "y": 351
+      },
+      "not_fault": {
+        "x": 4488,
+        "y": 201
+      },
+      "not_high": {
+        "x": 1104,
+        "y": 265
+      },
+      "not_ign": {
+        "x": 3976,
+        "y": 250
+      },
+      "not_parked": {
+        "x": 1962,
+        "y": 397
+      },
+      "out_fault": {
+        "x": 5974,
+        "y": 356
+      },
+      "out_motor_high": {
+        "x": 5734,
+        "y": 201
+      },
+      "out_motor_low": {
+        "x": 5734,
+        "y": 46
+      },
+      "out_washer_pump": {
+        "x": 5734,
+        "y": 356
+      },
+      "timer_ign_rundown": {
+        "x": 1962,
+        "y": 276
+      },
+      "timer_int_delay": {
+        "x": 4114,
+        "y": 487
+      },
+      "timer_park_stall": {
+        "x": 3718,
+        "y": 217
+      },
+      "timer_run_stall": {
+        "x": 3718,
+        "y": 96
+      },
+      "timer_wash_drip": {
+        "x": 1096,
+        "y": 533
+      }
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Inputs",
+        "x": 0,
+        "y": 233,
+        "width": 708,
+        "height": 415,
+        "task": "Main"
+      },
+      {
+        "id": "g2",
+        "label": "Switch requests",
+        "x": 818,
+        "y": 219,
+        "width": 744,
+        "height": 432,
+        "task": "Main"
+      },
+      {
+        "id": "g3",
+        "label": "Intermittent",
+        "x": 3308,
+        "y": 376,
+        "width": 2050,
+        "height": 249,
+        "task": "Main"
+      },
+      {
+        "id": "g4",
+        "label": "Low speed \u002B park run-down",
+        "x": 1676,
+        "y": 124,
+        "width": 1522,
+        "height": 443,
+        "task": "Main"
+      },
+      {
+        "id": "g5",
+        "label": "Stall fault",
+        "x": 3308,
+        "y": 50,
+        "width": 1384,
+        "height": 298,
+        "task": "Main"
+      },
+      {
+        "id": "g6",
+        "label": "Outputs",
+        "x": 5456,
+        "y": 0,
+        "width": 722,
+        "height": 475,
+        "task": "Main"
+      }
+    ]
   }
 }

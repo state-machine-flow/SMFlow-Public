@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "temperature-controller",
   "targets": [
     "opta",
@@ -17,7 +17,7 @@
       "id": "in_temp",
       "type": "analog-input",
       "name": "ProcessTemperature",
-      "comment": "Process temperature in °C sensed via RTD (PT100/PT1000), thermocouple transmitter, or thermistor interface."
+      "comment": "Process temperature in \u00B0C sensed via RTD (PT100/PT1000), thermocouple transmitter, or thermistor interface."
     },
     {
       "id": "in_enable",
@@ -38,48 +38,6 @@
       "comment": "Operator panel alarm reset pushbutton. True clears latched over-temperature or sensor fault alarms."
     },
     {
-      "id": "rd_heat_on",
-      "type": "variable-read",
-      "name": "HeatOnTemp",
-      "comment": "Heating cut-in threshold (58.0°C). Heater turns ON when temperature falls below this setpoint."
-    },
-    {
-      "id": "rd_heat_off",
-      "type": "variable-read",
-      "name": "HeatOffTemp",
-      "comment": "Heating cut-out threshold (60.0°C). Heater turns OFF when temperature reaches target (2.0°C deadband)."
-    },
-    {
-      "id": "rd_cool_on",
-      "type": "variable-read",
-      "name": "CoolOnTemp",
-      "comment": "Cooling cut-in threshold (65.0°C). Cooler/Fan turns ON when temperature exceeds this setpoint."
-    },
-    {
-      "id": "rd_cool_off",
-      "type": "variable-read",
-      "name": "CoolOffTemp",
-      "comment": "Cooling cut-out threshold (60.0°C). Cooler/Fan turns OFF when temperature reaches target (5.0°C deadband)."
-    },
-    {
-      "id": "rd_over_temp",
-      "type": "variable-read",
-      "name": "OverTempLimit",
-      "comment": "Critical high-temperature alarm limit (90.0°C). Trips safety alarm, kills heater, and forces cooler fan on."
-    },
-    {
-      "id": "rd_sensor_min",
-      "type": "variable-read",
-      "name": "SensorMin",
-      "comment": "Lower sensor plausibility limit (-10.0°C). Readings below indicate shorted sensor wiring."
-    },
-    {
-      "id": "rd_sensor_max",
-      "type": "variable-read",
-      "name": "SensorMax",
-      "comment": "Upper sensor plausibility limit (150.0°C). Readings above indicate open thermocouple / broken lead wire."
-    },
-    {
       "id": "timer_startup",
       "type": "ton",
       "properties": {
@@ -93,38 +51,25 @@
       "comment": "True when EnableSwitch is ON and the 3.0s startup delay window has completed."
     },
     {
-      "id": "cmp_sensor_low",
-      "type": "compare",
-      "properties": {
-        "operator": "<"
-      },
-      "comment": "Checks if ProcessTemperature < SensorMin (-10.0°C) indicating sensor short-circuit fault."
-    },
-    {
-      "id": "cmp_sensor_high",
-      "type": "compare",
-      "properties": {
-        "operator": ">"
-      },
-      "comment": "Checks if ProcessTemperature > SensorMax (150.0°C) indicating broken sensor lead wire."
-    },
-    {
-      "id": "gate_sensor_fault",
-      "type": "or",
-      "comment": "Combines sensor high and low plausibility faults into general sensor failure flag."
-    },
-    {
-      "id": "not_sensor_fault",
-      "type": "not",
-      "comment": "True when temperature sensor reading is valid and plausible."
+      "id": "rng_sensor",
+      "type": "in-range",
+      "name": "SensorPlausible",
+      "comment": "Sensor plausibility: ProcessTemperature must stay within -10.0..150.0 C. outOfRange means an open or shorted probe and trips the alarm.",
+      "inputs": {
+        "high": "150.0",
+        "low": "-10.0"
+      }
     },
     {
       "id": "cmp_over_temp",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Checks if ProcessTemperature >= OverTempLimit (90.0°C) for emergency over-temperature trip."
+      "comment": "Checks if ProcessTemperature \u003E= OverTempLimit (90.0\u00B0C) for emergency over-temperature trip. (OverTempLimit = 90.0)",
+      "inputs": {
+        "b": "90.0"
+      }
     },
     {
       "id": "gate_any_fault",
@@ -137,35 +82,36 @@
       "comment": "Master safety alarm latch: trips on any fault, latches until operator presses AlarmReset."
     },
     {
-      "id": "not_alarm",
-      "type": "not",
-      "comment": "True when no safety alarm is latched."
-    },
-    {
-      "id": "not_any_fault",
-      "type": "not",
-      "comment": "True when no physical fault condition is currently active."
+      "id": "gate_alarm_or_fault",
+      "type": "or",
+      "comment": "Latched alarm or live fault: either one removes the safety permissive."
     },
     {
       "id": "gate_safety_ok",
-      "type": "and",
-      "comment": "Safety permissive: permits heater and normal thermal regulation only when system is healthy."
+      "type": "not",
+      "comment": "Safety permissive: true only when no fault is present and no alarm is latched."
     },
     {
       "id": "cmp_heat_on",
       "type": "compare",
       "properties": {
-        "operator": "<="
+        "operator": "\u003C="
       },
-      "comment": "Heating mode: True when ProcessTemperature <= HeatOnTemp (58.0°C) to set heating demand."
+      "comment": "Heating mode: True when ProcessTemperature \u003C= HeatOnTemp (58.0\u00B0C) to set heating demand. (HeatOnTemp = 58.0)",
+      "inputs": {
+        "b": "58.0"
+      }
     },
     {
       "id": "cmp_heat_off",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Heating mode: True when ProcessTemperature >= HeatOffTemp (60.0°C) to reset heating demand."
+      "comment": "Heating mode: True when ProcessTemperature \u003E= HeatOffTemp (60.0\u00B0C) to reset heating demand. (HeatOffTemp = 60.0)",
+      "inputs": {
+        "b": "60.0"
+      }
     },
     {
       "id": "gate_heat_set",
@@ -180,23 +126,29 @@
     {
       "id": "latch_heat",
       "type": "set-reset",
-      "comment": "Heating hysteresis latch: maintains heater demand throughout 58.0°C–60.0°C deadband without chatter."
+      "comment": "Heating hysteresis latch: maintains heater demand throughout 58.0\u00B0C\u201360.0\u00B0C deadband without chatter."
     },
     {
       "id": "cmp_cool_on",
       "type": "compare",
       "properties": {
-        "operator": ">="
+        "operator": "\u003E="
       },
-      "comment": "Cooling mode: True when ProcessTemperature >= CoolOnTemp (65.0°C) to set cooling demand."
+      "comment": "Cooling mode: True when ProcessTemperature \u003E= CoolOnTemp (65.0\u00B0C) to set cooling demand. (CoolOnTemp = 65.0)",
+      "inputs": {
+        "b": "65.0"
+      }
     },
     {
       "id": "cmp_cool_off",
       "type": "compare",
       "properties": {
-        "operator": "<="
+        "operator": "\u003C="
       },
-      "comment": "Cooling mode: True when ProcessTemperature <= CoolOffTemp (60.0°C) to reset cooling demand."
+      "comment": "Cooling mode: True when ProcessTemperature \u003C= CoolOffTemp (60.0\u00B0C) to reset cooling demand. (CoolOffTemp = 60.0)",
+      "inputs": {
+        "b": "60.0"
+      }
     },
     {
       "id": "gate_cool_set",
@@ -211,7 +163,7 @@
     {
       "id": "latch_cool",
       "type": "set-reset",
-      "comment": "Cooling hysteresis latch: maintains cooling fan demand throughout 65.0°C–60.0°C deadband without chatter."
+      "comment": "Cooling hysteresis latch: maintains cooling fan demand throughout 65.0\u00B0C\u201360.0\u00B0C deadband without chatter."
     },
     {
       "id": "not_cooling_mode",
@@ -304,309 +256,584 @@
       "type": "digital-output",
       "name": "ActiveOutput",
       "comment": "Drives armed / running status indicator lamp (Opta RELAY4 / Pico GP27)."
+    },
+    {
+      "id": "con_temp_in",
+      "type": "connector",
+      "name": "Temperature",
+      "properties": {
+        "direction": "in"
+      }
+    },
+    {
+      "id": "con_temp_out1",
+      "type": "connector",
+      "name": "Temperature",
+      "properties": {
+        "direction": "out",
+        "partner": "con_temp_in"
+      }
+    },
+    {
+      "id": "con_temp_out2",
+      "type": "connector",
+      "name": "Temperature",
+      "properties": {
+        "direction": "out",
+        "partner": "con_temp_in"
+      }
     }
   ],
   "connections": [
     {
-      "from": { "node": "in_enable", "port": "value" },
-      "to": { "node": "timer_startup", "port": "IN" }
-    },
-    {
-      "from": { "node": "in_enable", "port": "value" },
-      "to": { "node": "gate_control_armed", "port": "a" }
-    },
-    {
-      "from": { "node": "timer_startup", "port": "Q" },
-      "to": { "node": "gate_control_armed", "port": "b" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_sensor_low", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_sensor_min", "port": "value" },
-      "to": { "node": "cmp_sensor_low", "port": "b" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_sensor_high", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_sensor_max", "port": "value" },
-      "to": { "node": "cmp_sensor_high", "port": "b" }
-    },
-    {
-      "from": { "node": "cmp_sensor_low", "port": "out" },
-      "to": { "node": "gate_sensor_fault", "port": "a" }
-    },
-    {
-      "from": { "node": "cmp_sensor_high", "port": "out" },
-      "to": { "node": "gate_sensor_fault", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_sensor_fault", "port": "out" },
-      "to": { "node": "not_sensor_fault", "port": "in" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_over_temp", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_over_temp", "port": "value" },
-      "to": { "node": "cmp_over_temp", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_sensor_fault", "port": "out" },
-      "to": { "node": "gate_any_fault", "port": "a" }
-    },
-    {
-      "from": { "node": "cmp_over_temp", "port": "out" },
-      "to": { "node": "gate_any_fault", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "latch_alarm", "port": "S" }
-    },
-    {
-      "from": { "node": "in_reset", "port": "value" },
-      "to": { "node": "latch_alarm", "port": "R" }
-    },
-    {
-      "from": { "node": "latch_alarm", "port": "Q" },
-      "to": { "node": "not_alarm", "port": "in" }
-    },
-    {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "not_any_fault", "port": "in" }
-    },
-    {
-      "from": { "node": "not_alarm", "port": "out" },
-      "to": { "node": "gate_safety_ok", "port": "a" }
-    },
-    {
-      "from": { "node": "not_any_fault", "port": "out" },
-      "to": { "node": "gate_safety_ok", "port": "b" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_heat_on", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_heat_on", "port": "value" },
-      "to": { "node": "cmp_heat_on", "port": "b" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_heat_off", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_heat_off", "port": "value" },
-      "to": { "node": "cmp_heat_off", "port": "b" }
-    },
-    {
-      "from": { "node": "cmp_heat_on", "port": "out" },
-      "to": { "node": "gate_heat_set", "port": "a" }
-    },
-    {
-      "from": { "node": "not_sensor_fault", "port": "out" },
-      "to": { "node": "gate_heat_set", "port": "b" }
-    },
-    {
-      "from": { "node": "cmp_heat_off", "port": "out" },
-      "to": { "node": "gate_heat_reset", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "gate_heat_reset", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heat_set", "port": "out" },
-      "to": { "node": "latch_heat", "port": "S" }
-    },
-    {
-      "from": { "node": "gate_heat_reset", "port": "out" },
-      "to": { "node": "latch_heat", "port": "R" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_cool_on", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_cool_on", "port": "value" },
-      "to": { "node": "cmp_cool_on", "port": "b" }
-    },
-    {
-      "from": { "node": "in_temp", "port": "value" },
-      "to": { "node": "cmp_cool_off", "port": "a" }
-    },
-    {
-      "from": { "node": "rd_cool_off", "port": "value" },
-      "to": { "node": "cmp_cool_off", "port": "b" }
-    },
-    {
-      "from": { "node": "cmp_cool_on", "port": "out" },
-      "to": { "node": "gate_cool_set", "port": "a" }
-    },
-    {
-      "from": { "node": "not_sensor_fault", "port": "out" },
-      "to": { "node": "gate_cool_set", "port": "b" }
-    },
-    {
-      "from": { "node": "cmp_cool_off", "port": "out" },
-      "to": { "node": "gate_cool_reset", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "gate_cool_reset", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_cool_set", "port": "out" },
-      "to": { "node": "latch_cool", "port": "S" }
-    },
-    {
-      "from": { "node": "gate_cool_reset", "port": "out" },
-      "to": { "node": "latch_cool", "port": "R" }
-    },
-    {
-      "from": { "node": "in_cool_mode", "port": "value" },
-      "to": { "node": "not_cooling_mode", "port": "in" }
-    },
-    {
-      "from": { "node": "latch_heat", "port": "Q" },
-      "to": { "node": "gate_heat_mode_demand", "port": "a" }
-    },
-    {
-      "from": { "node": "not_cooling_mode", "port": "out" },
-      "to": { "node": "gate_heat_mode_demand", "port": "b" }
-    },
-    {
-      "from": { "node": "latch_cool", "port": "Q" },
-      "to": { "node": "gate_cool_mode_demand", "port": "a" }
-    },
-    {
-      "from": { "node": "in_cool_mode", "port": "value" },
-      "to": { "node": "gate_cool_mode_demand", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heat_mode_demand", "port": "out" },
-      "to": { "node": "gate_heat_run", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_control_armed", "port": "out" },
-      "to": { "node": "gate_heat_run", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_cool_mode_demand", "port": "out" },
-      "to": { "node": "gate_cool_run", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_control_armed", "port": "out" },
-      "to": { "node": "gate_cool_run", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heat_run", "port": "out" },
-      "to": { "node": "timer_cooldown", "port": "IN" }
-    },
-    {
-      "from": { "node": "gate_heat_run", "port": "out" },
-      "to": { "node": "not_heating", "port": "in" }
-    },
-    {
-      "from": { "node": "timer_cooldown", "port": "Q" },
-      "to": { "node": "gate_cooldown_active", "port": "a" }
-    },
-    {
-      "from": { "node": "not_heating", "port": "out" },
-      "to": { "node": "gate_cooldown_active", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heat_run", "port": "out" },
-      "to": { "node": "gate_heater_final", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_safety_ok", "port": "out" },
-      "to": { "node": "gate_heater_final", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_cool_run", "port": "out" },
-      "to": { "node": "gate_cool_or_cooldown", "port": "a" }
-    },
-    {
-      "from": { "node": "gate_cooldown_active", "port": "out" },
-      "to": { "node": "gate_cool_or_cooldown", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_cool_or_cooldown", "port": "out" },
-      "to": { "node": "gate_cooler_total", "port": "a" }
-    },
-    {
-      "from": { "node": "cmp_over_temp", "port": "out" },
-      "to": { "node": "gate_cooler_total", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heater_final", "port": "out" },
-      "to": { "node": "not_heater", "port": "in" }
-    },
-    {
-      "from": { "node": "gate_cooler_total", "port": "out" },
-      "to": { "node": "gate_cooler_final", "port": "a" }
-    },
-    {
-      "from": { "node": "not_heater", "port": "out" },
-      "to": { "node": "gate_cooler_final", "port": "b" }
-    },
-    {
-      "from": { "node": "gate_heater_final", "port": "out" },
-      "to": { "node": "out_heater", "port": "value" }
-    },
-    {
-      "from": { "node": "gate_cooler_final", "port": "out" },
-      "to": { "node": "out_cooler", "port": "value" }
-    },
-    {
-      "from": { "node": "latch_alarm", "port": "Q" },
-      "to": { "node": "out_alarm", "port": "value" }
-    },
-    {
-      "from": { "node": "gate_control_armed", "port": "out" },
-      "to": { "node": "out_active", "port": "value" }
-    }
-  ],
-  "variables": [
-    {
-      "name": "HeatOnTemp",
-      "type": "float32",
-      "initial": "58.0"
-    },
-    {
-      "name": "HeatOffTemp",
-      "type": "float32",
-      "initial": "60.0"
-    },
-    {
-      "name": "CoolOnTemp",
-      "type": "float32",
-      "initial": "65.0"
-    },
-    {
-      "name": "CoolOffTemp",
-      "type": "float32",
-      "initial": "60.0"
-    },
-    {
-      "name": "OverTempLimit",
-      "type": "float32",
-      "initial": "90.0"
-    },
-    {
-      "name": "SensorMin",
-      "type": "float32",
-      "initial": "-10.0"
-    },
-    {
-      "name": "SensorMax",
-      "type": "float32",
-      "initial": "150.0"
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "rng_sensor",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_enable",
+        "port": "value"
+      },
+      "to": {
+        "node": "timer_startup",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "in_enable",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_control_armed",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_startup",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_control_armed",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_over_temp",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "gate_any_fault",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_over_temp",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_fault",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_alarm",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "in_reset",
+        "port": "value"
+      },
+      "to": {
+        "node": "latch_alarm",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_heat_on",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_set",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "inRange"
+      },
+      "to": {
+        "node": "gate_heat_set",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_heat_off",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_reset",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_reset",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_set",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_heat",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_reset",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_heat",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_cool_on",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_set",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "inRange"
+      },
+      "to": {
+        "node": "gate_cool_set",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_cool_off",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_reset",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_reset",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cool_set",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_cool",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cool_reset",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_cool",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "in_cool_mode",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_cooling_mode",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_heat",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_heat_mode_demand",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_cooling_mode",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_mode_demand",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_cool",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_cool_mode_demand",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_cool_mode",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_cool_mode_demand",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_mode_demand",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_run",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_control_armed",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_run",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cool_mode_demand",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_run",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_control_armed",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_run",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "timer_cooldown",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_heating",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_cooldown",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_cooldown_active",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_heating",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cooldown_active",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heater_final",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_safety_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heater_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cool_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_or_cooldown",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cooldown_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_or_cooldown",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cool_or_cooldown",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cooler_total",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_over_temp",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cooler_total",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heater_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_heater",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cooler_total",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cooler_final",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_heater",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cooler_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heater_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_heater",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cooler_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_cooler",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "out_alarm",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_control_armed",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_active",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_alarm_or_fault",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_alarm_or_fault",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_alarm_or_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_safety_ok",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "con_temp_in",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "con_temp_out1",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_heat_on",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "con_temp_out1",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_heat_off",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "con_temp_out2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_cool_on",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "con_temp_out2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_cool_off",
+        "port": "a"
+      }
     }
   ],
   "hardware": [
@@ -653,56 +880,224 @@
   ],
   "ui": {
     "nodes": {
-      "in_temp": { "x": 40, "y": 40 },
-      "in_enable": { "x": 40, "y": 120 },
-      "in_cool_mode": { "x": 40, "y": 200 },
-      "in_reset": { "x": 40, "y": 280 },
-      "rd_heat_on": { "x": 40, "y": 360 },
-      "rd_heat_off": { "x": 40, "y": 440 },
-      "rd_cool_on": { "x": 40, "y": 520 },
-      "rd_cool_off": { "x": 40, "y": 600 },
-      "rd_over_temp": { "x": 40, "y": 680 },
-      "rd_sensor_min": { "x": 40, "y": 760 },
-      "rd_sensor_max": { "x": 40, "y": 840 },
-      "timer_startup": { "x": 260, "y": 120 },
-      "gate_control_armed": { "x": 480, "y": 120 },
-      "cmp_sensor_low": { "x": 260, "y": 760 },
-      "cmp_sensor_high": { "x": 260, "y": 840 },
-      "gate_sensor_fault": { "x": 480, "y": 800 },
-      "not_sensor_fault": { "x": 700, "y": 800 },
-      "cmp_over_temp": { "x": 260, "y": 680 },
-      "gate_any_fault": { "x": 700, "y": 680 },
-      "latch_alarm": { "x": 920, "y": 680 },
-      "not_alarm": { "x": 1140, "y": 680 },
-      "not_any_fault": { "x": 920, "y": 760 },
-      "gate_safety_ok": { "x": 1360, "y": 720 },
-      "cmp_heat_on": { "x": 260, "y": 360 },
-      "cmp_heat_off": { "x": 260, "y": 440 },
-      "gate_heat_set": { "x": 480, "y": 360 },
-      "gate_heat_reset": { "x": 480, "y": 440 },
-      "latch_heat": { "x": 700, "y": 400 },
-      "cmp_cool_on": { "x": 260, "y": 520 },
-      "cmp_cool_off": { "x": 260, "y": 600 },
-      "gate_cool_set": { "x": 480, "y": 520 },
-      "gate_cool_reset": { "x": 480, "y": 600 },
-      "latch_cool": { "x": 700, "y": 560 },
-      "not_cooling_mode": { "x": 260, "y": 200 },
-      "gate_heat_mode_demand": { "x": 920, "y": 360 },
-      "gate_cool_mode_demand": { "x": 920, "y": 520 },
-      "gate_heat_run": { "x": 1140, "y": 240 },
-      "gate_cool_run": { "x": 1140, "y": 480 },
-      "timer_cooldown": { "x": 1360, "y": 140 },
-      "not_heating": { "x": 1360, "y": 240 },
-      "gate_cooldown_active": { "x": 1580, "y": 180 },
-      "gate_heater_final": { "x": 1580, "y": 320 },
-      "gate_cool_or_cooldown": { "x": 1800, "y": 440 },
-      "gate_cooler_total": { "x": 2020, "y": 480 },
-      "not_heater": { "x": 1800, "y": 320 },
-      "gate_cooler_final": { "x": 2240, "y": 480 },
-      "out_heater": { "x": 2460, "y": 320 },
-      "out_cooler": { "x": 2460, "y": 480 },
-      "out_alarm": { "x": 2460, "y": 680 },
-      "out_active": { "x": 2460, "y": 120 }
-    }
+      "cmp_cool_off": {
+        "x": 1780,
+        "y": 483
+      },
+      "cmp_cool_on": {
+        "x": 1780,
+        "y": 362
+      },
+      "cmp_heat_off": {
+        "x": 1780,
+        "y": 167
+      },
+      "cmp_heat_on": {
+        "x": 1780,
+        "y": 46
+      },
+      "cmp_over_temp": {
+        "x": 290,
+        "y": 434
+      },
+      "con_temp_in": {
+        "x": 290,
+        "y": 254
+      },
+      "con_temp_out1": {
+        "x": 1652,
+        "y": 144
+      },
+      "con_temp_out2": {
+        "x": 1652,
+        "y": 460
+      },
+      "gate_alarm_or_fault": {
+        "x": 1072,
+        "y": 347
+      },
+      "gate_any_fault": {
+        "x": 552,
+        "y": 369
+      },
+      "gate_control_armed": {
+        "x": 2296,
+        "y": 689
+      },
+      "gate_cool_mode_demand": {
+        "x": 2884,
+        "y": 572
+      },
+      "gate_cool_or_cooldown": {
+        "x": 4238,
+        "y": 444
+      },
+      "gate_cool_reset": {
+        "x": 2038,
+        "y": 490
+      },
+      "gate_cool_run": {
+        "x": 3142,
+        "y": 572
+      },
+      "gate_cool_set": {
+        "x": 2038,
+        "y": 384
+      },
+      "gate_cooldown_active": {
+        "x": 3912,
+        "y": 456
+      },
+      "gate_cooler_final": {
+        "x": 4762,
+        "y": 434
+      },
+      "gate_cooler_total": {
+        "x": 4500,
+        "y": 377
+      },
+      "gate_heat_mode_demand": {
+        "x": 3142,
+        "y": 466
+      },
+      "gate_heat_reset": {
+        "x": 2038,
+        "y": 174
+      },
+      "gate_heat_run": {
+        "x": 3396,
+        "y": 466
+      },
+      "gate_heat_set": {
+        "x": 2038,
+        "y": 68
+      },
+      "gate_heater_final": {
+        "x": 4238,
+        "y": 338
+      },
+      "gate_safety_ok": {
+        "x": 1326,
+        "y": 343
+      },
+      "in_cool_mode": {
+        "x": 2626,
+        "y": 524
+      },
+      "in_enable": {
+        "x": 1780,
+        "y": 676
+      },
+      "in_reset": {
+        "x": 24,
+        "y": 492
+      },
+      "in_temp": {
+        "x": 24,
+        "y": 314
+      },
+      "latch_alarm": {
+        "x": 814,
+        "y": 389
+      },
+      "latch_cool": {
+        "x": 2296,
+        "y": 427
+      },
+      "latch_heat": {
+        "x": 2296,
+        "y": 111
+      },
+      "not_cooling_mode": {
+        "x": 2884,
+        "y": 486
+      },
+      "not_heater": {
+        "x": 4500,
+        "y": 483
+      },
+      "not_heating": {
+        "x": 3654,
+        "y": 519
+      },
+      "out_active": {
+        "x": 4478,
+        "y": 603
+      },
+      "out_alarm": {
+        "x": 4238,
+        "y": 603
+      },
+      "out_cooler": {
+        "x": 5020,
+        "y": 429
+      },
+      "out_heater": {
+        "x": 5020,
+        "y": 328
+      },
+      "rng_sensor": {
+        "x": 290,
+        "y": 308
+      },
+      "timer_cooldown": {
+        "x": 3654,
+        "y": 398
+      },
+      "timer_startup": {
+        "x": 2038,
+        "y": 708
+      }
+    },
+    "groups": [
+      {
+        "id": "grp_1",
+        "label": "Enable and startup delay",
+        "x": 1756,
+        "y": 630,
+        "width": 744,
+        "height": 198
+      },
+      {
+        "id": "grp_2",
+        "label": "Sensor check and over-temperature alarm",
+        "x": 0,
+        "y": 208,
+        "width": 1530,
+        "height": 383
+      },
+      {
+        "id": "grp_3",
+        "label": "Heating demand (on 58 / off 60)",
+        "x": 1628,
+        "y": 0,
+        "width": 872,
+        "height": 286
+      },
+      {
+        "id": "grp_4",
+        "label": "Cooling demand (on 65 / off 60)",
+        "x": 1628,
+        "y": 316,
+        "width": 872,
+        "height": 286
+      },
+      {
+        "id": "grp_5",
+        "label": "Heat/cool mode and fan cooldown",
+        "x": 2602,
+        "y": 352,
+        "width": 1514,
+        "height": 324
+      },
+      {
+        "id": "grp_6",
+        "label": "Outputs and heat/cool interlock",
+        "x": 4214,
+        "y": 282,
+        "width": 1010,
+        "height": 420
+      }
+    ]
   }
 }

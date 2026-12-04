@@ -1,5 +1,13 @@
 # Industrial Pump Controller Reference Architecture
 
+> **New to this sample?** Start with [`pump-controller-basic`](../pump-controller-basic/README.md), which shows just the core control idea in a handful of nodes. This full version adds:
+> - Pump-down (sump) mode alongside pump-up, chosen by `PumpDownMode`
+> - Full Hand-Off-Auto selector with contact-conflict detection and manual start
+> - Sensor plausibility check (In Range node) that trips the alarm
+> - Dry-run fault, latched alarm and operator reset
+> - Anti-short-cycle minimum run and minimum rest timers
+> - Running and auto-mode indicator outputs
+
 A production-grade reference implementation of an industrial pump controller designed for deterministic micro-PLCs (**Arduino Opta**) and embedded controllers (**Raspberry Pi Pico**, **SMFlow Simulator**).
 
 This architecture implements closed-loop process regulation using analog pressure, level, or flow transmitters with calibrated hysteresis, anti-short-cycling minimum run and rest timers, dry-run and motor thermal overload interlocks, a 3-position Hand-Off-Auto (HOA) operating mode selector, and latched safety alarms with manual operator reset.
@@ -70,7 +78,9 @@ Industrial fluid handling systems span critical municipal, agricultural, and ind
 
 ## 3. Calibrated Setpoints & Operational Parameters
 
-| Variable Name | Default Value | Engineering Unit | Function & Description |
+The thresholds are inline constants bound directly to the input ports of the Compare and In Range nodes that use them (double-click the port in the editor to change one). `PumpDownMode` is the only shared variable, because it selects the control direction for both the start and stop conditions. The safety permissive is `NOT (AlarmLatched OR AnyFault)`.
+
+| Parameter | Default Value | Engineering Unit | Function & Description |
 | :--- | :---: | :---: | :--- |
 | `StartThreshold` | **35.0** | PSI / % level | Cut-in threshold that initiates pump start demand in automatic mode. |
 | `StopThreshold` | **55.0** | PSI / % level | Cut-out threshold that clears pump start demand, providing a **20.0 unit hysteresis deadband**. |
@@ -203,3 +213,16 @@ smflow build samples/reference/industrial-automation/pump-controller/pump-contro
 # Compile native Linux binary
 smflow build samples/reference/industrial-automation/pump-controller/pump-controller.smflow --target linux-x64 --out ./build/linux
 ```
+
+## Reading the Graph
+
+The canvas is divided into labelled group boxes, read left to right like a block diagram:
+
+1. **Sensor check**: `rng_sensor` (In Range, 0.0..100.0) tests the transmitter; `outOfRange` is a sensor fault, `inRange` arms demand.
+2. **Process demand (start/stop levels)**: start/stop Compares for pump-up and pump-down, picked by `PumpDownMode` through two Selects, latched by `latch_process_demand`.
+3. **Hand-Off-Auto mode**: validates the HOA contacts and merges auto demand with manual start into `gate_demand_active`.
+4. **Faults and alarm latch**: dry-run, overload and sensor faults set `latch_alarm`; `gate_safety_ok` is the run permissive.
+5. **Anti-short-cycle (min rest / min run)**: edge-triggered TOF timers enforce 5 s minimum rest and run.
+6. **Outputs**: `gate_pump_final` and the four digital outputs.
+
+The process-demand latch is not a single Hysteresis node because its Set and Reset also carry the sensor-fault terms, which would change behaviour if moved outside the latch.

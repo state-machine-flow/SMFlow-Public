@@ -1,5 +1,12 @@
 # Automotive Retrofit Climate-Controlled Seat Module (CCSM)
 
+> **New to this sample?** Start with the minimal [seat-climate-controller-basic](../seat-climate-controller-basic/README.md) version, which shows just the core control idea in a handful of nodes. The full version adds:
+> - Cooling mode (ventilation fan) alongside heating
+> - Level dial (Range Map + Lookup Tables) choosing target temperature and duty
+> - 10 s power hold after key-off
+> - Sensor plausibility (In Range 0-80 °C) and 45 °C over-temperature latched fault
+> - Soft-start at 25 % for the first 3 s and the indicator lamps
+
 An industry reference implementation of a standalone **Climate-Controlled Seat Module (CCSM)** for automotive retrofit heated and ventilated seats (e.g. Recaro, Sparco, Katzkin, and OEM luxury seat transplants from Cadillac, Lincoln, Ford F-150 Platinum, and Porsche).
 
 Designed for automotive restomods, overland expedition builds, classic muscle car conversions, and custom vehicle builds that lack factory Body Control Module (BCM) or LIN-bus seat climate networks.
@@ -152,6 +159,16 @@ The controller supports three distinct operating levels plus OFF across both hea
 6. **RETAINED ACCESSORY POWER (TIMEOUT)**:
    - When the ignition key is switched OFF, `timer_ign_timeout` (`tof`, 10.0s) preserves power window.
    - If key remains OFF for > 10.0 seconds, all actuators and lights turn OFF.
+
+---
+
+### SMFlow Graph Notes
+
+The graph is drawn in labelled group boxes, read left to right: **Inputs**, **Level setting**, **Power enable + fault latch**, **Heating**, **Cooling**, **Outputs**. The sensor short/open check is one **In Range** node (0-80 °C, `outOfRange` used).
+
+Thresholds, setpoints and duty cycles are **inline input constants** typed directly onto the Compare and Select inputs that use them (shown as `=value` on the port), so the graph carries no constant variables or Variable Read nodes. The parameter names in this README label those values.
+
+The level dial is classified once by a **Range Map** (`<0.5` OFF=0, `<1.5` LOW=1, `<2.5` MED=2, else HIGH=3). Three **Lookup Tables** keyed by that level code give the target temperature (32/37/42 °C), heater duty (35/65/95%) and fan duty (35/65/100%), replacing the earlier chains of Compare and Select nodes. A single integer Compare (`level >= 1`) enables heating or cooling.
 
 ---
 

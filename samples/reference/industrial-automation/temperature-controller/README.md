@@ -1,5 +1,12 @@
 # Industrial Temperature Controller Reference Architecture
 
+> **New to this sample?** Start with [`temperature-controller-basic`](../temperature-controller-basic/README.md), which shows just the core control idea in a handful of nodes. This full version adds:
+> - Cooling mode with its own on/off band, selected by `CoolingMode`
+> - 3 s startup delay before control is armed
+> - Over-temperature alarm latch with operator reset and emergency fan purge
+> - Post-heat fan cooldown timer
+> - Heater/cooler mutual interlock and an `ActiveOutput` indicator
+
 A production-grade reference implementation of an industrial dual-mode temperature controller designed for deterministic micro-PLCs (**Arduino Opta**) and embedded controllers (**Raspberry Pi Pico**, **SMFlow Simulator**).
 
 This architecture implements closed-loop thermal regulation using analog temperature transmitters (RTD PT100/PT1000, thermocouple transmitter, or precision thermistor), dual-stage deadband hysteresis engines, selectable heating and cooling modes, automated post-heat exhaust cooldown sequences, sensor loop integrity diagnostics, and latched safety alarms with emergency over-temperature purge overrides.
@@ -77,7 +84,9 @@ Thermal management systems are ubiquitous across process industries, manufacturi
 
 ## 3. Calibrated Setpoints & Operational Parameters
 
-| Variable Name | Default Value | Engineering Unit | Function & Description |
+These setpoints are inline constants bound directly to the input ports of the Compare and In Range nodes that use them (double-click the port in the editor to change one); the project declares no shared variables. The safety permissive is `NOT (AlarmLatched OR AnyFault)`.
+
+| Parameter | Default Value | Engineering Unit | Function & Description |
 | :--- | :---: | :---: | :--- |
 | `HeatOnTemp` | **58.0** | °C | Heating cut-in threshold. Heater turns ON when temperature falls below this value. |
 | `HeatOffTemp` | **60.0** | °C | Heating cut-out threshold. Heater turns OFF when temperature reaches target ($2.0^\circ\text{C}$ deadband). |
@@ -210,3 +219,16 @@ smflow simulate samples/reference/industrial-automation/temperature-controller/t
 - **Emergency Over-Temperature**: Verifies instant heater cutoff, alarm trip, and forced cooler fan purge at $92.0^\circ\text{C}$.
 - **Diagnostic Plausibility**: Verifies sensor short ($-15.0^\circ\text{C}$) and sensor open ($160.0^\circ\text{C}$) faults immediately trip alarms and lock out thermal outputs.
 - **Set-Dominant Alarm Behavior**: Verifies that pressing the reset button while a fault condition persists will not clear the alarm.
+
+## Reading the Graph
+
+The canvas is divided into labelled group boxes, read left to right like a block diagram:
+
+1. **Enable and startup delay**: `EnableSwitch` and a 3 s TON produce `gate_control_armed`.
+2. **Sensor check and over-temperature alarm**: `rng_sensor` (In Range, -10..150 C) and the 90 C over-temperature Compare feed the alarm latch and the `gate_safety_ok` permissive.
+3. **Heating demand (on 58 / off 60)**: Compare pair plus Set/Reset latch for heat demand.
+4. **Cooling demand (on 65 / off 60)**: Compare pair plus Set/Reset latch for cool demand.
+5. **Heat/cool mode and fan cooldown**: picks heating or cooling demand from `CoolingMode`, arms it, and runs the 5 s cooldown TOF.
+6. **Outputs and heat/cool interlock**: final heater/cooler gating, emergency purge, and the four outputs.
+
+The temperature signal reaches the two demand groups through an on-page connector pair labelled **Temperature** rather than long wires. The heat and cool latches are not Hysteresis nodes because their Set/Reset also carry sensor-fault and alarm terms.

@@ -1,5 +1,11 @@
 # GM 2020 Duramax Alternator ECU Replacement (Part # 84143541 / 23298275)
 
+> **New to this sample?** Start with the minimal [alternator-regulator-basic](../alternator-regulator-basic/README.md) version, which shows just the core control idea in a handful of nodes. The full version adds:
+> - A 2 s crank/start-up delay before the field is energised
+> - Thermal derate to 40 % field above 105 °C
+> - A latched fault (over-voltage > 15.6 V or over-temperature > 130 °C) cleared by a key cycle
+> - Charge-warning and fault lamps
+
 An industry reference implementation of an electronic voltage regulator for modern automotive alternators, specifically designed as a standalone **Engine Control Unit (ECU) replacement for the 2020 GM Duramax (L5P 6.6L Turbo-Diesel) alternator (GM Part Numbers 84143541 / 23298275)**.
 
 This application is intended for Duramax engine swaps, classic truck restomods (e.g. C10 / K5 conversions), marine repowers, standalone pulling trucks, and custom vehicles running aftermarket engine management (e.g. Haltech, MoTeC, Holley EFI) that lack native GM Regulated Voltage Control (RVC) alternator logic.
@@ -168,6 +174,14 @@ The controller implements the following control logic:
    - Field PWM is immediately forced to **0.00% (FIELD OFF)**.
    - Both warning and fault indicators illuminate.
    - The fault remains latched until the ignition key is cycled OFF.
+
+---
+
+### SMFlow Graph Notes
+
+The graph is drawn in labelled group boxes, read left to right: **Inputs**, **Start-up delay**, **Voltage regulation + thermal derate**, **Fault latch**, **Outputs**. The voltage regulator keeps its Compare/Compare/Set-Reset form: it sets on `< 14.15 V` and resets on `> 14.25 V` (strict comparisons), which is not the `<=`/`>` shape of a falling **Hysteresis** node, so replacing it would move the switch point.
+
+Thresholds, setpoints and duty cycles are **inline input constants** typed directly onto the Compare and Select inputs that use them (shown as `=value` on the port), so the graph carries no constant variables or Variable Read nodes. The parameter names in this README label those values.
 
 ---
 

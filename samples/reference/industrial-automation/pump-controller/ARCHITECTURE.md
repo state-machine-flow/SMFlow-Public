@@ -131,7 +131,7 @@ The controller implements a dedicated hardwired **Dry-Run Fault Input** coupled 
 - **Plausibility Detection**:
   - $PV < 0.0$: Sensed loop current $< 4\text{ mA}$ (typically $< 3.6\text{ mA}$ indicating broken field wiring or disconnected transmitter).
   - $PV > 100.0$: Over-range or shorted transmitter power rail.
-  - In either condition, `gate_sensor_fault` trips and locks out automatic pump operation.
+  - In either condition, `rng_sensor.outOfRange` (In Range node, low 0.0 / high 100.0) trips and locks out automatic pump operation.
 
 ### 2.2 Relay Snubber Suppression
 Motor contactor coils present significant inductive reactance ($L$). Breaking contactor current induces a high-voltage back-EMF arc:
@@ -239,11 +239,11 @@ In SMFlow, programs compile ahead-of-time into native C++ through a strict topol
 The node execution pipeline for the pump controller evaluates deterministically in a single 10ms scan:
 
 ```
-[Inputs & Variables] ──► [Comparators & Diagnostics] ──► [Multiplexers & Gates] ──► [Latches & Timers] ──► [Output Gating] ──► [Hardware Outputs]
+[Inputs & PumpDownMode] ──► [Comparators & Diagnostics] ──► [Multiplexers & Gates] ──► [Latches & Timers] ──► [Output Gating] ──► [Hardware Outputs]
 ```
 
 1. **Scan Header (0–1ms)**: Samples physical hardware terminals `I1` through `I7` into task input buffers.
-2. **Plausibility & Comparator Evaluation**: Evaluates all analog thresholds against calibrated float32 setpoints.
+2. **Plausibility & Comparator Evaluation**: Evaluates all analog thresholds against float32 setpoints bound as inline constants on the Compare inputs; the safety permissive is `NOT (latch_alarm OR gate_any_fault)`.
 3. **HOA Resolution**: Resolves Hand-Off-Auto selector state and verifies switch contact consistency.
 4. **Hysteresis Latch Update**: Updates `latch_process_demand` state slot.
 5. **Fault Evaluation**: Evaluates overload and dry-run trips, latching `latch_alarm`.
@@ -268,3 +268,7 @@ The node execution pipeline for the pump controller evaluates deterministically 
 
 ### 5.3 SMFlow Simulator (`simulator`)
 - **Virtual IO**: Fully interactive cycle-accurate simulation environment allowing programmatic injection of analog pressure ramps, contact faults, and operator switch transitions via `.smtest` suites.
+
+## Graph Organisation
+
+The nodes are arranged in labelled functional groups; see "Reading the Graph" in the [README](README.md). A minimal version lives in [`pump-controller-basic`](../pump-controller-basic/README.md).

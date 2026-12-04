@@ -155,7 +155,9 @@ If the process temperature surges to or above the safety ceiling (`OverTempLimit
 
 ## 3. Calibrated Setpoints & Operational Parameters
 
-| Variable Name | Default Value | Data Type | Engineering Unit | Function & Rationale |
+Setpoints are inline constants on the Compare and In Range nodes' input ports (ADR 0081); the project declares no shared variables.
+
+| Parameter | Default Value | Data Type | Engineering Unit | Function & Rationale |
 | :--- | :---: | :---: | :---: | :--- |
 | `HeatOnTemp` | **58.0** | `float32` | °C | Heating cut-in threshold. Heater turns ON when $T \le 58.0^\circ\text{C}$. |
 | `HeatOffTemp` | **60.0** | `float32` | °C | Heating cut-out threshold. Heater turns OFF when $T \ge 60.0^\circ\text{C}$ ($2.0^\circ\text{C}$ hysteresis). |
@@ -181,19 +183,15 @@ The SMFlow controller graph consists of 50 discrete nodes arranged in a strict D
 | | `in_enable` | `digital-input` | Master enable switch input. |
 | | `in_cool_mode` | `digital-input` | Mode selector: 0 = Heating, 1 = Cooling. |
 | | `in_reset` | `digital-input` | Operator alarm reset pushbutton. |
-| | `rd_heat_on` ... `rd_sensor_max` | `variable-read` (7 nodes) | Reads calibrated setpoints and thresholds. |
 | **Startup & Arming** | `timer_startup` | `ton` | 3.0s startup delay timer. |
 | | `gate_control_armed` | `and` | Armed permissive: `EnableSwitch AND timer_startup.Q`. |
-| **Plausibility & Alarms** | `cmp_sensor_low` | `compare` (`<`) | Detects $T < -10.0^\circ\text{C}$ (shorted sensor). |
-| | `cmp_sensor_high` | `compare` (`>`) | Detects $T > 150.0^\circ\text{C}$ (open sensor). |
-| | `gate_sensor_fault` | `or` | Consolidates sensor plausibility errors. |
-| | `not_sensor_fault` | `not` | Inverts sensor fault for latch arming. |
+| **Plausibility & Alarms** | `rng_sensor` | `in-range` (low -10.0, high 150.0) | `outOfRange` flags a shorted ($T < -10$) or open ($T > 150$) sensor; `inRange` arms the demand latches. |
+| | `con_temp_in` / `con_temp_out1..2` | `connector` | On-page connector carrying `ProcessTemperature` to the heating and cooling groups. |
 | | `cmp_over_temp` | `compare` (`>=`) | Detects $T \ge 90.0^\circ\text{C}$ (emergency over-temp). |
 | | `gate_any_fault` | `or` | Consolidates sensor faults and over-temp trip. |
 | | `latch_alarm` | `set-reset` | Latches safety alarm ($S$ = fault, $R$ = reset). |
-| | `not_alarm` | `not` | True when alarm latch is clear. |
-| | `not_any_fault` | `not` | True when no physical fault currently exists. |
-| | `gate_safety_ok` | `and` | Safety permissive: `not_alarm AND not_any_fault`. |
+| | `gate_alarm_or_fault` | `or` | `latch_alarm OR gate_any_fault`. |
+| | `gate_safety_ok` | `not` | Safety permissive: `NOT (latch_alarm OR gate_any_fault)`. |
 | **Heating Engine** | `cmp_heat_on` | `compare` (`<=`) | True when $T \le 58.0^\circ\text{C}$ (cut-in). |
 | | `cmp_heat_off` | `compare` (`>=`) | True when $T \ge 60.0^\circ\text{C}$ (cut-out). |
 | | `gate_heat_set` | `and` | Sets heating latch when cut-in met & sensor healthy. |
@@ -230,8 +228,8 @@ The SMFlow controller graph consists of 50 discrete nodes arranged in a strict D
 
 | Failure Mode | Physical Cause | Controller Detection Mechanism | System Action & Fail-Safe State |
 | :--- | :--- | :--- | :--- |
-| **Thermocouple Open Circuit** | Vibration breaks lead wire; screw terminal loosens. | Transmitter pulls high; `cmp_sensor_high` trips ($T > 150.0^\circ\text{C}$). | Heater drops instantly; alarm latches; fan initiates emergency purge. |
-| **RTD Short Circuit** | Conduit water ingress; pinched cable to ground. | Measured voltage drops; `cmp_sensor_low` trips ($T < -10.0^\circ\text{C}$). | Heater inhibited; alarm latches; prevents thermal runaway. |
+| **Thermocouple Open Circuit** | Vibration breaks lead wire; screw terminal loosens. | Transmitter pulls high; `rng_sensor.outOfRange` trips ($T > 150.0^\circ\text{C}$). | Heater drops instantly; alarm latches; fan initiates emergency purge. |
+| **RTD Short Circuit** | Conduit water ingress; pinched cable to ground. | Measured voltage drops; `rng_sensor.outOfRange` trips ($T < -10.0^\circ\text{C}$). | Heater inhibited; alarm latches; prevents thermal runaway. |
 | **Heater SSR Shorted Closed** | SSR internal triac breakdown / thermal punch-through. | Temperature surges past target; `cmp_over_temp` trips ($T \ge 90.0^\circ\text{C}$). | `AlarmOutput` latches; `CoolerOutput` forces continuous exhaust purge. |
 | **Rapid Power Cycling** | Supply brownout; contact bounce on master switch. | `timer_startup` (TON 3.0s) resets to zero on power drop. | Thermal outputs held off for full 3.0s window before re-energizing. |
 | **Heater Element Heat Soak** | Heater turns off at $60^\circ\text{C}$ with stagnant air. | Falling edge on `gate_heat_run` triggers `timer_cooldown` (TOF 5.0s). | Exhaust fan runs for 5.0 seconds post-cutoff, removing residual core heat. |
@@ -283,3 +281,7 @@ smflow build samples/reference/industrial-automation/temperature-controller/temp
 # Build C++ firmware for Raspberry Pi Pico
 smflow build samples/reference/industrial-automation/temperature-controller/temperature-controller.smflow --target rp2040-pico
 ```
+
+## Graph Organisation
+
+The nodes are arranged in labelled functional groups; see "Reading the Graph" in the [README](README.md). A minimal version lives in [`temperature-controller-basic`](../temperature-controller-basic/README.md).

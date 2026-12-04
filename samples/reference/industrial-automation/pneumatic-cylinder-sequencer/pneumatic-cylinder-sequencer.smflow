@@ -163,19 +163,14 @@
       "comment": "Master safety fault latch: trips on any fault, latches until operator presses ResetButton."
     },
     {
-      "id": "not_alarm",
-      "type": "not",
-      "comment": "Inverts alarm latch state; true when sequencer is free of latched faults."
-    },
-    {
-      "id": "not_any_fault",
-      "type": "not",
-      "comment": "Inverts active fault state; true when no physical fault condition is currently asserted."
+      "id": "gate_alarm_or_fault",
+      "type": "or",
+      "comment": "Latched alarm or live fault: either one removes the safety permissive."
     },
     {
       "id": "gate_safety_ok",
-      "type": "and",
-      "comment": "Safety permissive: permits pneumatic valve motion only when alarms are clear and no faults are present."
+      "type": "not",
+      "comment": "Safety permissive: true only when no fault is present and no alarm is latched."
     },
     {
       "id": "not_retract_latch",
@@ -244,240 +239,584 @@
   ],
   "connections": [
     {
-      "from": { "node": "in_extended", "port": "value" },
-      "to": { "node": "not_extended", "port": "in" }
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_extended",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "in_retracted", "port": "value" },
-      "to": { "node": "gate_at_home", "port": "a" }
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_at_home",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_extended", "port": "out" },
-      "to": { "node": "gate_at_home", "port": "b" }
+      "from": {
+        "node": "not_extended",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_at_home",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "in_start", "port": "value" },
-      "to": { "node": "gate_start_trig", "port": "a" }
+      "from": {
+        "node": "in_start",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_start_trig",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_at_home", "port": "out" },
-      "to": { "node": "gate_start_trig", "port": "b" }
+      "from": {
+        "node": "gate_at_home",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_start_trig",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "in_stop", "port": "value" },
-      "to": { "node": "gate_reset_or_stop", "port": "a" }
+      "from": {
+        "node": "in_stop",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_reset_or_stop",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "in_reset", "port": "value" },
-      "to": { "node": "gate_reset_or_stop", "port": "b" }
+      "from": {
+        "node": "in_reset",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_reset_or_stop",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_reset_or_stop", "port": "out" },
-      "to": { "node": "not_abort", "port": "in" }
+      "from": {
+        "node": "gate_reset_or_stop",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_abort",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "in_extended", "port": "value" },
-      "to": { "node": "gate_reset_extend", "port": "a" }
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_reset_extend",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_reset_or_stop", "port": "out" },
-      "to": { "node": "gate_reset_extend", "port": "b" }
+      "from": {
+        "node": "gate_reset_or_stop",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_extend",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_start_trig", "port": "out" },
-      "to": { "node": "latch_extend", "port": "S" }
+      "from": {
+        "node": "gate_start_trig",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_extend",
+        "port": "S"
+      }
     },
     {
-      "from": { "node": "gate_reset_extend", "port": "out" },
-      "to": { "node": "latch_extend", "port": "R" }
+      "from": {
+        "node": "gate_reset_extend",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_extend",
+        "port": "R"
+      }
     },
     {
-      "from": { "node": "latch_extend", "port": "Q" },
-      "to": { "node": "timer_extend_timeout", "port": "IN" }
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "timer_extend_timeout",
+        "port": "IN"
+      }
     },
     {
-      "from": { "node": "in_retracted", "port": "value" },
-      "to": { "node": "not_retracted", "port": "in" }
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_retracted",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "in_extended", "port": "value" },
-      "to": { "node": "gate_dwell_in", "port": "a" }
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_dwell_in",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_retracted", "port": "out" },
-      "to": { "node": "gate_dwell_in", "port": "b" }
+      "from": {
+        "node": "not_retracted",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_dwell_in",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_dwell_in", "port": "out" },
-      "to": { "node": "timer_dwell", "port": "IN" }
+      "from": {
+        "node": "gate_dwell_in",
+        "port": "out"
+      },
+      "to": {
+        "node": "timer_dwell",
+        "port": "IN"
+      }
     },
     {
-      "from": { "node": "timer_dwell", "port": "Q" },
-      "to": { "node": "not_dwelled", "port": "in" }
+      "from": {
+        "node": "timer_dwell",
+        "port": "Q"
+      },
+      "to": {
+        "node": "not_dwelled",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "in_extended", "port": "value" },
-      "to": { "node": "gate_dwell_raw", "port": "a" }
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_dwell_raw",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_dwelled", "port": "out" },
-      "to": { "node": "gate_dwell_raw", "port": "b" }
+      "from": {
+        "node": "not_dwelled",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_dwell_raw",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_dwell_raw", "port": "out" },
-      "to": { "node": "gate_is_dwelling", "port": "a" }
+      "from": {
+        "node": "gate_dwell_raw",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_is_dwelling",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_abort", "port": "out" },
-      "to": { "node": "gate_is_dwelling", "port": "b" }
+      "from": {
+        "node": "not_abort",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_is_dwelling",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "latch_extend", "port": "Q" },
-      "to": { "node": "gate_extend_raw", "port": "a" }
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_extend_raw",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_is_dwelling", "port": "out" },
-      "to": { "node": "gate_extend_raw", "port": "b" }
+      "from": {
+        "node": "gate_is_dwelling",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_raw",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "in_retracted", "port": "value" },
-      "to": { "node": "gate_reset_retract", "port": "a" }
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_reset_retract",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_reset_or_stop", "port": "out" },
-      "to": { "node": "gate_reset_retract", "port": "b" }
+      "from": {
+        "node": "gate_reset_or_stop",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_retract",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "timer_dwell", "port": "Q" },
-      "to": { "node": "latch_retract", "port": "S" }
+      "from": {
+        "node": "timer_dwell",
+        "port": "Q"
+      },
+      "to": {
+        "node": "latch_retract",
+        "port": "S"
+      }
     },
     {
-      "from": { "node": "gate_reset_retract", "port": "out" },
-      "to": { "node": "latch_retract", "port": "R" }
+      "from": {
+        "node": "gate_reset_retract",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_retract",
+        "port": "R"
+      }
     },
     {
-      "from": { "node": "latch_retract", "port": "Q" },
-      "to": { "node": "timer_retract_timeout", "port": "IN" }
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "timer_retract_timeout",
+        "port": "IN"
+      }
     },
     {
-      "from": { "node": "in_retracted", "port": "value" },
-      "to": { "node": "cmp_sensor_conflict", "port": "a" }
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_sensor_conflict",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "in_extended", "port": "value" },
-      "to": { "node": "cmp_sensor_conflict", "port": "b" }
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_sensor_conflict",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "timer_extend_timeout", "port": "Q" },
-      "to": { "node": "gate_any_jam", "port": "a" }
+      "from": {
+        "node": "timer_extend_timeout",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_any_jam",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "timer_retract_timeout", "port": "Q" },
-      "to": { "node": "gate_any_jam", "port": "b" }
+      "from": {
+        "node": "timer_retract_timeout",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_any_jam",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_any_jam", "port": "out" },
-      "to": { "node": "gate_any_fault", "port": "a" }
+      "from": {
+        "node": "gate_any_jam",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_fault",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "cmp_sensor_conflict", "port": "out" },
-      "to": { "node": "gate_any_fault", "port": "b" }
+      "from": {
+        "node": "cmp_sensor_conflict",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_fault",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "latch_alarm", "port": "S" }
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_alarm",
+        "port": "S"
+      }
     },
     {
-      "from": { "node": "in_reset", "port": "value" },
-      "to": { "node": "latch_alarm", "port": "R" }
+      "from": {
+        "node": "in_reset",
+        "port": "value"
+      },
+      "to": {
+        "node": "latch_alarm",
+        "port": "R"
+      }
     },
     {
-      "from": { "node": "latch_alarm", "port": "Q" },
-      "to": { "node": "not_alarm", "port": "in" }
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "not_retract_latch",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "gate_any_fault", "port": "out" },
-      "to": { "node": "not_any_fault", "port": "in" }
+      "from": {
+        "node": "gate_extend_raw",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_extend_cmd",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "not_alarm", "port": "out" },
-      "to": { "node": "gate_safety_ok", "port": "a" }
+      "from": {
+        "node": "gate_extend_raw",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_interlocked",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_any_fault", "port": "out" },
-      "to": { "node": "gate_safety_ok", "port": "b" }
+      "from": {
+        "node": "not_retract_latch",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_interlocked",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "latch_retract", "port": "Q" },
-      "to": { "node": "not_retract_latch", "port": "in" }
+      "from": {
+        "node": "gate_extend_interlocked",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_final",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_extend_raw", "port": "out" },
-      "to": { "node": "not_extend_cmd", "port": "in" }
+      "from": {
+        "node": "gate_safety_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_final",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_extend_raw", "port": "out" },
-      "to": { "node": "gate_extend_interlocked", "port": "a" }
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_retract_interlocked",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_retract_latch", "port": "out" },
-      "to": { "node": "gate_extend_interlocked", "port": "b" }
+      "from": {
+        "node": "not_extend_cmd",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_retract_interlocked",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_extend_interlocked", "port": "out" },
-      "to": { "node": "gate_extend_final", "port": "a" }
+      "from": {
+        "node": "gate_retract_interlocked",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_retract_final",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_safety_ok", "port": "out" },
-      "to": { "node": "gate_extend_final", "port": "b" }
+      "from": {
+        "node": "gate_safety_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_retract_final",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "latch_retract", "port": "Q" },
-      "to": { "node": "gate_retract_interlocked", "port": "a" }
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_cycle_partial",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "not_extend_cmd", "port": "out" },
-      "to": { "node": "gate_retract_interlocked", "port": "b" }
+      "from": {
+        "node": "gate_is_dwelling",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cycle_partial",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_retract_interlocked", "port": "out" },
-      "to": { "node": "gate_retract_final", "port": "a" }
+      "from": {
+        "node": "gate_cycle_partial",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_in_cycle",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_safety_ok", "port": "out" },
-      "to": { "node": "gate_retract_final", "port": "b" }
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_in_cycle",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "latch_extend", "port": "Q" },
-      "to": { "node": "gate_cycle_partial", "port": "a" }
+      "from": {
+        "node": "gate_extend_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_extend",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "gate_is_dwelling", "port": "out" },
-      "to": { "node": "gate_cycle_partial", "port": "b" }
+      "from": {
+        "node": "gate_retract_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_retract",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "gate_cycle_partial", "port": "out" },
-      "to": { "node": "gate_in_cycle", "port": "a" }
+      "from": {
+        "node": "gate_in_cycle",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_in_cycle",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "latch_retract", "port": "Q" },
-      "to": { "node": "gate_in_cycle", "port": "b" }
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "out_alarm",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "gate_extend_final", "port": "out" },
-      "to": { "node": "out_extend", "port": "value" }
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "gate_alarm_or_fault",
+        "port": "a"
+      }
     },
     {
-      "from": { "node": "gate_retract_final", "port": "out" },
-      "to": { "node": "out_retract", "port": "value" }
+      "from": {
+        "node": "gate_any_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_alarm_or_fault",
+        "port": "b"
+      }
     },
     {
-      "from": { "node": "gate_in_cycle", "port": "out" },
-      "to": { "node": "out_in_cycle", "port": "value" }
-    },
-    {
-      "from": { "node": "latch_alarm", "port": "Q" },
-      "to": { "node": "out_alarm", "port": "value" }
+      "from": {
+        "node": "gate_alarm_or_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_safety_ok",
+        "port": "in"
+      }
     }
   ],
   "hardware": [
@@ -529,48 +868,220 @@
   ],
   "ui": {
     "nodes": {
-      "in_start": { "x": 40, "y": 40 },
-      "in_stop": { "x": 40, "y": 120 },
-      "in_reset": { "x": 40, "y": 200 },
-      "in_retracted": { "x": 40, "y": 280 },
-      "in_extended": { "x": 40, "y": 360 },
-      "not_extended": { "x": 260, "y": 360 },
-      "not_retracted": { "x": 260, "y": 280 },
-      "gate_at_home": { "x": 480, "y": 280 },
-      "gate_start_trig": { "x": 700, "y": 120 },
-      "gate_reset_or_stop": { "x": 260, "y": 160 },
-      "not_abort": { "x": 480, "y": 160 },
-      "gate_reset_extend": { "x": 480, "y": 220 },
-      "latch_extend": { "x": 920, "y": 120 },
-      "timer_extend_timeout": { "x": 1140, "y": 120 },
-      "gate_dwell_in": { "x": 480, "y": 440 },
-      "timer_dwell": { "x": 700, "y": 440 },
-      "not_dwelled": { "x": 920, "y": 440 },
-      "gate_dwell_raw": { "x": 1140, "y": 440 },
-      "gate_is_dwelling": { "x": 1360, "y": 440 },
-      "gate_extend_raw": { "x": 1580, "y": 240 },
-      "gate_reset_retract": { "x": 480, "y": 560 },
-      "latch_retract": { "x": 920, "y": 560 },
-      "timer_retract_timeout": { "x": 1140, "y": 560 },
-      "cmp_sensor_conflict": { "x": 480, "y": 680 },
-      "gate_any_jam": { "x": 1360, "y": 560 },
-      "gate_any_fault": { "x": 1580, "y": 640 },
-      "latch_alarm": { "x": 1800, "y": 640 },
-      "not_alarm": { "x": 2020, "y": 640 },
-      "not_any_fault": { "x": 1800, "y": 720 },
-      "gate_safety_ok": { "x": 2240, "y": 680 },
-      "not_retract_latch": { "x": 1360, "y": 640 },
-      "not_extend_cmd": { "x": 1580, "y": 360 },
-      "gate_extend_interlocked": { "x": 1800, "y": 240 },
-      "gate_extend_final": { "x": 2460, "y": 240 },
-      "gate_retract_interlocked": { "x": 1800, "y": 480 },
-      "gate_retract_final": { "x": 2460, "y": 480 },
-      "gate_cycle_partial": { "x": 1800, "y": 120 },
-      "gate_in_cycle": { "x": 2020, "y": 120 },
-      "out_extend": { "x": 2680, "y": 240 },
-      "out_retract": { "x": 2680, "y": 480 },
-      "out_in_cycle": { "x": 2680, "y": 120 },
-      "out_alarm": { "x": 2680, "y": 640 }
-    }
+      "cmp_sensor_conflict": {
+        "x": 4726,
+        "y": 438
+      },
+      "gate_alarm_or_fault": {
+        "x": 5500,
+        "y": 368
+      },
+      "gate_any_fault": {
+        "x": 4984,
+        "y": 375
+      },
+      "gate_any_jam": {
+        "x": 4726,
+        "y": 332
+      },
+      "gate_at_home": {
+        "x": 548,
+        "y": 178
+      },
+      "gate_cycle_partial": {
+        "x": 6092,
+        "y": 398
+      },
+      "gate_dwell_in": {
+        "x": 2260,
+        "y": 273
+      },
+      "gate_dwell_raw": {
+        "x": 3022,
+        "y": 253
+      },
+      "gate_extend_final": {
+        "x": 6600,
+        "y": 88
+      },
+      "gate_extend_interlocked": {
+        "x": 6346,
+        "y": 88
+      },
+      "gate_extend_raw": {
+        "x": 3530,
+        "y": 233
+      },
+      "gate_in_cycle": {
+        "x": 6346,
+        "y": 398
+      },
+      "gate_is_dwelling": {
+        "x": 3276,
+        "y": 253
+      },
+      "gate_reset_extend": {
+        "x": 1152,
+        "y": 352
+      },
+      "gate_reset_or_stop": {
+        "x": 282,
+        "y": 438
+      },
+      "gate_reset_retract": {
+        "x": 3872,
+        "y": 319
+      },
+      "gate_retract_final": {
+        "x": 6600,
+        "y": 243
+      },
+      "gate_retract_interlocked": {
+        "x": 6346,
+        "y": 243
+      },
+      "gate_safety_ok": {
+        "x": 5754,
+        "y": 365
+      },
+      "gate_start_trig": {
+        "x": 806,
+        "y": 134
+      },
+      "in_extended": {
+        "x": 24,
+        "y": 248
+      },
+      "in_reset": {
+        "x": 24,
+        "y": 484
+      },
+      "in_retracted": {
+        "x": 24,
+        "y": 147
+      },
+      "in_start": {
+        "x": 24,
+        "y": 46
+      },
+      "in_stop": {
+        "x": 24,
+        "y": 383
+      },
+      "latch_alarm": {
+        "x": 5242,
+        "y": 355
+      },
+      "latch_extend": {
+        "x": 1406,
+        "y": 332
+      },
+      "latch_retract": {
+        "x": 4126,
+        "y": 299
+      },
+      "not_abort": {
+        "x": 536,
+        "y": 438
+      },
+      "not_dwelled": {
+        "x": 2768,
+        "y": 273
+      },
+      "not_extend_cmd": {
+        "x": 6092,
+        "y": 263
+      },
+      "not_extended": {
+        "x": 286,
+        "y": 231
+      },
+      "not_retract_latch": {
+        "x": 6092,
+        "y": 108
+      },
+      "not_retracted": {
+        "x": 2006,
+        "y": 293
+      },
+      "out_alarm": {
+        "x": 6840,
+        "y": 383
+      },
+      "out_extend": {
+        "x": 6854,
+        "y": 73
+      },
+      "out_in_cycle": {
+        "x": 6600,
+        "y": 383
+      },
+      "out_retract": {
+        "x": 6854,
+        "y": 228
+      },
+      "timer_dwell": {
+        "x": 2514,
+        "y": 258
+      },
+      "timer_extend_timeout": {
+        "x": 1660,
+        "y": 317
+      },
+      "timer_retract_timeout": {
+        "x": 4380,
+        "y": 284
+      }
+    },
+    "groups": [
+      {
+        "id": "grp_1",
+        "label": "Inputs and start/stop",
+        "x": 0,
+        "y": 0,
+        "width": 1010,
+        "height": 583
+      },
+      {
+        "id": "grp_2",
+        "label": "Step 1: extend",
+        "x": 1128,
+        "y": 271,
+        "width": 736,
+        "height": 185
+      },
+      {
+        "id": "grp_3",
+        "label": "Step 2: dwell at end of stroke",
+        "x": 1982,
+        "y": 187,
+        "width": 1752,
+        "height": 190
+      },
+      {
+        "id": "grp_4",
+        "label": "Step 3: retract",
+        "x": 3848,
+        "y": 238,
+        "width": 736,
+        "height": 185
+      },
+      {
+        "id": "grp_5",
+        "label": "Faults and alarm latch",
+        "x": 4702,
+        "y": 286,
+        "width": 1256,
+        "height": 256
+      },
+      {
+        "id": "grp_6",
+        "label": "Solenoid interlock and outputs",
+        "x": 6068,
+        "y": 27,
+        "width": 990,
+        "height": 475
+      }
+    ]
   }
 }
