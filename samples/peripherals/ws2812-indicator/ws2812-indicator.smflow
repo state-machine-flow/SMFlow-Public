@@ -3,8 +3,8 @@
   "name": "ws2812-indicator",
   "target": "rp2040-pico",
   "targets": [
-    "rp2040-pico",
     "esp32-s3",
+    "rp2040-pico",
     "simulator"
   ],
   "tasks": [
@@ -36,9 +36,9 @@
       "type": "ws2812-fill",
       "name": "StatusStrip",
       "properties": {
-        "red": "0",
+        "blue": "0",
         "green": "255",
-        "blue": "0"
+        "red": "0"
       },
       "comment": "Fills all WS2812 LEDs with green during normal operation."
     },
@@ -47,9 +47,9 @@
       "type": "ws2812-fill",
       "name": "StatusStrip",
       "properties": {
-        "red": "255",
+        "blue": "0",
         "green": "0",
-        "blue": "0"
+        "red": "255"
       },
       "comment": "Fills all WS2812 LEDs with red when an alert condition is triggered."
     }
@@ -111,36 +111,30 @@
   "peripherals": [
     {
       "name": "StatusStrip",
-      "type": "worldsemi:ws2812",
-      "config": {
-        "ledCount": "8",
-        "colorOrder": "GRB",
-        "autoShow": "true",
-        "brightness": "128"
-      }
+      "type": "worldsemi:ws2812"
     }
   ],
   "ui": {
     "nodes": {
       "btn_alert": {
-        "x": 60,
-        "y": 140
+        "x": 0,
+        "y": 181
       },
       "inv_alert": {
-        "x": 240,
-        "y": 80
+        "x": 262,
+        "y": 135
       },
       "out_relay": {
-        "x": 240,
-        "y": 240
-      },
-      "strip_normal": {
-        "x": 440,
-        "y": 80
+        "x": 524,
+        "y": 161
       },
       "strip_alert": {
-        "x": 440,
-        "y": 180
+        "x": 524,
+        "y": 262
+      },
+      "strip_normal": {
+        "x": 524,
+        "y": 0
       }
     }
   }

@@ -2,9 +2,9 @@
   "formatVersion": 4,
   "name": "single-counter",
   "targets": [
+    "linux-x64",
     "opta",
     "rp2040-pico",
-    "linux-x64",
     "simulator"
   ],
   "tasks": [
@@ -92,21 +92,21 @@
   ],
   "ui": {
     "nodes": {
+      "cnt": {
+        "x": 258,
+        "y": 40
+      },
       "in_count": {
-        "x": 60,
-        "y": 60
+        "x": 0,
+        "y": 0
       },
       "in_reset": {
-        "x": 60,
-        "y": 180
-      },
-      "cnt": {
-        "x": 300,
-        "y": 120
+        "x": 0,
+        "y": 101
       },
       "out_done": {
-        "x": 540,
-        "y": 120
+        "x": 512,
+        "y": 40
       }
     }
   }

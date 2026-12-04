@@ -3,20 +3,23 @@
   "project": "opta-2-bit-counter",
   "bindings": {
     "linux-x64": {
-      "UserButton": "gpio17",
-      "ResetButton": "gpio18",
       "Relay1": "gpio22",
       "Relay2": "gpio23",
       "Relay3": "gpio24",
-      "Relay4": "gpio25"
+      "Relay4": "gpio25",
+      "ResetButton": "gpio18",
+      "UserButton": "gpio17"
     },
     "opta": {
-      "UserButton": { "pin": "BTN_USER", "resistor": "pullUp" },
-      "ResetButton": "I1",
       "Relay1": "RELAY1",
       "Relay2": "RELAY2",
       "Relay3": "RELAY3",
-      "Relay4": "RELAY4"
+      "Relay4": "RELAY4",
+      "ResetButton": "I1",
+      "UserButton": {
+        "pin": "BTN_USER",
+        "resistor": "pullUp"
+      }
     }
   }
 }

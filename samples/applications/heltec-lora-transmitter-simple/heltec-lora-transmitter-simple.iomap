@@ -16,17 +16,17 @@
       }
     },
     "heltec-lora32-v3": {
+      "Busy": "GPIO35",
       "Button": {
         "pin": "GPIO7",
         "resistor": "pullDown"
       },
+      "Done": "GPIO2",
+      "Error": "GPIO3",
       "Input1": {
         "pin": "GPIO19",
         "resistor": "pullDown"
-      },
-      "Busy": "GPIO35",
-      "Done": "GPIO2",
-      "Error": "GPIO3"
+      }
     }
   },
   "peripherals": {
