@@ -10,6 +10,36 @@ All notable changes to SMFlow are recorded here. The format follows
 ### Changed
 ### Fixed
 
+## [1.5.0] - 2026-12-04
+
+### Added
+
+- **Hysteresis node.** One node for a switch with a dead band, such as "fan on at 96, off below
+  91". Choose rising or falling. It replaces the two Compares and a Set/Reset this used to take.
+- **In Range node.** Checks that a value is between a low and a high limit, with an output for
+  "in range" and one for "out of range". Handy for operating windows and for spotting a faulty
+  sensor.
+- **Tidy Layout** (Edit menu, Ctrl+Shift+L). Arranges the page neatly left to right, with inputs
+  on the left, outputs on the right and group boxes redrawn around their nodes. Wires between
+  groups are replaced with on-page connectors, so no lines run between boxes. One Ctrl+Z puts
+  everything back.
+- **`smflow layout`** tidies a project from the command line, with `--connectors` to add the
+  connectors between groups.
+- **Serial monitor: Pause, Copy all and Log to file.** Pause the view to select and copy text
+  while output keeps arriving, copy everything at once, or save everything received to a file.
+- **Basic versions of the reference samples.** Each automotive and industrial sample now has a
+  small `-basic` version showing only the core idea, and the full samples use the new nodes,
+  labelled groups and connectors.
+
+### Changed
+
+- **On-page connectors can have real names**, like `CoolantTemp`, instead of a single letter. The
+  connector widens to fit, and renaming one end renames its partner.
+
+### Fixed
+
+- **Fast serial output no longer freezes the editor**, and bytes that aren't text show as `.`.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
