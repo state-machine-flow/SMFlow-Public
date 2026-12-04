@@ -370,6 +370,204 @@
         "direction": "out",
         "partner": "cin_in_ign"
       }
+    },
+    {
+      "id": "cn1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "cn2"
+      }
+    },
+    {
+      "id": "cn2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "cn1"
+      }
+    },
+    {
+      "id": "cn3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "cn4"
+      }
+    },
+    {
+      "id": "cn4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "cn3"
+      }
+    },
+    {
+      "id": "cn5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "cn6"
+      }
+    },
+    {
+      "id": "cn6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "cn5"
+      }
+    },
+    {
+      "id": "cn7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "cn8"
+      }
+    },
+    {
+      "id": "cn8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "cn7"
+      }
+    },
+    {
+      "id": "cn9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "cn10"
+      }
+    },
+    {
+      "id": "cn10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "cn9"
+      }
+    },
+    {
+      "id": "cn11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "cn12"
+      }
+    },
+    {
+      "id": "cn12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "cn11"
+      }
+    },
+    {
+      "id": "cn13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "cn14"
+      }
+    },
+    {
+      "id": "cn14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "cn13"
+      }
+    },
+    {
+      "id": "cn15",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "in",
+        "partner": "cn16"
+      }
+    },
+    {
+      "id": "cn16",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "out",
+        "partner": "cn15"
+      }
+    },
+    {
+      "id": "cn17",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "in",
+        "partner": "cn18"
+      }
+    },
+    {
+      "id": "cn18",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "out",
+        "partner": "cn17"
+      }
+    },
+    {
+      "id": "cn19",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "cn20"
+      }
+    },
+    {
+      "id": "cn20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "cn19"
+      }
+    },
+    {
+      "id": "cn21",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "in",
+        "partner": "cn22"
+      }
+    },
+    {
+      "id": "cn22",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "out",
+        "partner": "cn21"
+      }
     }
   ],
   "connections": [
@@ -390,36 +588,6 @@
       },
       "to": {
         "node": "gate_emerg_active",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_speed",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_speed_high",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_eng",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_engine_running",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ac",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_s1_or_ac",
         "port": "b"
       }
     },
@@ -525,16 +693,6 @@
     },
     {
       "from": {
-        "node": "gate_run_stage2",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan_fail_trip",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "cmp_crit",
         "port": "out"
       },
@@ -555,62 +713,12 @@
     },
     {
       "from": {
-        "node": "not_ign",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_fan_fail",
-        "port": "R"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_emerg_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan2_demand",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_run_stage2",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan2_demand",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_fan2_demand",
         "port": "out"
       },
       "to": {
         "node": "out_fan2_relay",
         "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_run_stage1",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan1_low",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_after_run_cool",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan1_low",
-        "port": "b"
       }
     },
     {
@@ -675,32 +783,12 @@
     },
     {
       "from": {
-        "node": "in_eng",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_eng",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
         "node": "not_eng",
         "port": "out"
       },
       "to": {
         "node": "gate_bulb_check",
         "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_emerg_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_warn_or_fault",
-        "port": "a"
       }
     },
     {
@@ -922,6 +1010,226 @@
         "node": "gate_bulb_check",
         "port": "a"
       }
+    },
+    {
+      "from": {
+        "node": "in_speed",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_speed_high",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_eng",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn4",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_engine_running",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ac",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_s1_or_ac",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_stage2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn8",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan_fail_trip",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_ign",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_fan_fail",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_emerg_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan2_demand",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_stage2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn14",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan2_demand",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_stage1",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn16",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan1_low",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_after_run_cool",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn18",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan1_low",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_eng",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn20",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_eng",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_emerg_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn21",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn22",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_warn_or_fault",
+        "port": "a"
+      }
     }
   ],
   "hardware": [
@@ -970,255 +1278,343 @@
   "ui": {
     "nodes": {
       "cin_in_ign": {
-        "x": 278,
-        "y": 584
+        "x": 1632,
+        "y": 479
       },
       "cin_in_temp": {
-        "x": 642,
-        "y": 584
+        "x": 1996,
+        "y": 479
       },
       "cmp_after_run_temp": {
-        "x": 962,
-        "y": 940
+        "x": 160,
+        "y": 1616
       },
       "cmp_crit": {
-        "x": 2602,
-        "y": 755
+        "x": 152,
+        "y": 1303
       },
       "cmp_emerg": {
-        "x": 1494,
+        "x": 152,
         "y": 172
       },
       "cmp_speed_high": {
-        "x": 1224,
-        "y": 657
+        "x": 164,
+        "y": 884
       },
       "cmp_still_hot": {
-        "x": 962,
-        "y": 1061
+        "x": 160,
+        "y": 1737
       },
-      "cout_ign_afterrun": {
-        "x": 826,
-        "y": 893
+      "cn1": {
+        "x": 1632,
+        "y": 766
       },
-      "cout_ign_fault": {
-        "x": 1882,
-        "y": 72
+      "cn10": {
+        "x": 548,
+        "y": 1342
       },
-      "cout_ign_stage": {
-        "x": 826,
-        "y": 389
+      "cn11": {
+        "x": 926,
+        "y": 59
       },
-      "cout_ign_warn": {
-        "x": 2470,
-        "y": 643
+      "cn12": {
+        "x": 1084,
+        "y": 100
       },
-      "cout_temp_afterrun": {
-        "x": 826,
-        "y": 1038
+      "cn13": {
+        "x": 708,
+        "y": 591
       },
-      "cout_temp_fault": {
-        "x": 1366,
-        "y": 138
+      "cn14": {
+        "x": 1084,
+        "y": 154
       },
-      "cout_temp_stage": {
-        "x": 826,
-        "y": 580
+      "cn15": {
+        "x": 1220,
+        "y": 635
       },
-      "cout_temp_warn": {
-        "x": 2470,
-        "y": 792
+      "cn16": {
+        "x": 1084,
+        "y": 208
       },
-      "gate_after_run_active": {
-        "x": 1752,
-        "y": 908
+      "cn17": {
+        "x": 1466,
+        "y": 1649
       },
-      "gate_after_run_cool": {
-        "x": 2010,
-        "y": 941
+      "cn18": {
+        "x": 1084,
+        "y": 262
       },
-      "gate_after_run_in": {
-        "x": 1228,
-        "y": 920
+      "cn19": {
+        "x": 1636,
+        "y": 641
       },
-      "gate_bulb_check": {
-        "x": 2602,
-        "y": 649
+      "cn2": {
+        "x": 24,
+        "y": 921
       },
-      "gate_emerg_active": {
-        "x": 2010,
-        "y": 72
+      "cn20": {
+        "x": 24,
+        "y": 1185
       },
-      "gate_emergency": {
-        "x": 1752,
-        "y": 126
+      "cn21": {
+        "x": 926,
+        "y": 113
       },
-      "gate_engine_running": {
-        "x": 958,
-        "y": 367
+      "cn22": {
+        "x": 810,
+        "y": 1218
       },
-      "gate_fan1_low": {
-        "x": 2340,
-        "y": 397
+      "cn3": {
+        "x": 1636,
+        "y": 587
       },
-      "gate_fan1_run": {
-        "x": 2606,
-        "y": 322
+      "cn4": {
+        "x": 24,
+        "y": 501
       },
-      "gate_fan2_demand": {
-        "x": 2340,
-        "y": 291
-      },
-      "gate_fan_fail_trip": {
-        "x": 2860,
-        "y": 743
-      },
-      "gate_run_stage1": {
-        "x": 1744,
-        "y": 520
-      },
-      "gate_run_stage2": {
-        "x": 1224,
-        "y": 438
-      },
-      "gate_s1_or_ac": {
-        "x": 1224,
-        "y": 551
-      },
-      "gate_stage1_ram_gated": {
-        "x": 1486,
-        "y": 590
-      },
-      "gate_warn_final": {
-        "x": 3634,
-        "y": 675
-      },
-      "gate_warn_or_fault": {
-        "x": 3376,
-        "y": 709
-      },
-      "hyst_stage1": {
-        "x": 958,
+      "cn5": {
+        "x": 2000,
         "y": 614
       },
+      "cn6": {
+        "x": 294,
+        "y": 830
+      },
+      "cn7": {
+        "x": 708,
+        "y": 537
+      },
+      "cn8": {
+        "x": 282,
+        "y": 1249
+      },
+      "cn9": {
+        "x": 430,
+        "y": 1555
+      },
+      "cout_ign_afterrun": {
+        "x": 24,
+        "y": 1569
+      },
+      "cout_ign_fault": {
+        "x": 540,
+        "y": 70
+      },
+      "cout_ign_stage": {
+        "x": 24,
+        "y": 447
+      },
+      "cout_ign_warn": {
+        "x": 282,
+        "y": 1109
+      },
+      "cout_temp_afterrun": {
+        "x": 24,
+        "y": 1714
+      },
+      "cout_temp_fault": {
+        "x": 24,
+        "y": 139
+      },
+      "cout_temp_stage": {
+        "x": 24,
+        "y": 656
+      },
+      "cout_temp_warn": {
+        "x": 24,
+        "y": 1340
+      },
+      "gate_after_run_active": {
+        "x": 954,
+        "y": 1588
+      },
+      "gate_after_run_cool": {
+        "x": 1212,
+        "y": 1625
+      },
+      "gate_after_run_in": {
+        "x": 430,
+        "y": 1609
+      },
+      "gate_bulb_check": {
+        "x": 418,
+        "y": 1122
+      },
+      "gate_emerg_active": {
+        "x": 668,
+        "y": 67
+      },
+      "gate_emergency": {
+        "x": 410,
+        "y": 124
+      },
+      "gate_engine_running": {
+        "x": 164,
+        "y": 442
+      },
+      "gate_fan1_low": {
+        "x": 1220,
+        "y": 202
+      },
+      "gate_fan1_run": {
+        "x": 1486,
+        "y": 91
+      },
+      "gate_fan2_demand": {
+        "x": 1220,
+        "y": 96
+      },
+      "gate_fan_fail_trip": {
+        "x": 418,
+        "y": 1236
+      },
+      "gate_run_stage1": {
+        "x": 966,
+        "y": 607
+      },
+      "gate_run_stage2": {
+        "x": 438,
+        "y": 523
+      },
+      "gate_s1_or_ac": {
+        "x": 438,
+        "y": 749
+      },
+      "gate_stage1_ram_gated": {
+        "x": 708,
+        "y": 734
+      },
+      "gate_warn_final": {
+        "x": 1200,
+        "y": 1172
+      },
+      "gate_warn_or_fault": {
+        "x": 942,
+        "y": 1213
+      },
+      "hyst_stage1": {
+        "x": 164,
+        "y": 689
+      },
       "hyst_stage2": {
-        "x": 958,
-        "y": 473
+        "x": 164,
+        "y": 548
       },
       "in_ac": {
-        "x": 264,
-        "y": 682
+        "x": 1746,
+        "y": 577
       },
       "in_eng": {
-        "x": 24,
-        "y": 682
+        "x": 1378,
+        "y": 577
       },
       "in_ign": {
-        "x": 24,
-        "y": 547
+        "x": 1378,
+        "y": 442
       },
       "in_speed": {
-        "x": 504,
-        "y": 682
+        "x": 1378,
+        "y": 729
       },
       "in_temp": {
-        "x": 388,
-        "y": 547
+        "x": 1742,
+        "y": 442
       },
       "latch_fan_fail": {
-        "x": 3118,
-        "y": 737
+        "x": 680,
+        "y": 1272
       },
       "not_eng": {
-        "x": 2340,
-        "y": 697
+        "x": 152,
+        "y": 1163
       },
       "not_ign": {
-        "x": 962,
-        "y": 852
+        "x": 160,
+        "y": 1528
       },
       "out_fan1_pwm": {
-        "x": 3126,
-        "y": 397
+        "x": 2006,
+        "y": 147
       },
       "out_fan2_relay": {
-        "x": 3126,
-        "y": 296
+        "x": 2006,
+        "y": 46
       },
       "out_warn": {
-        "x": 3888,
-        "y": 660
+        "x": 1454,
+        "y": 1157
       },
       "rng_sensor": {
-        "x": 1494,
+        "x": 152,
         "y": 46
       },
       "sel_fan1_final": {
-        "x": 2868,
-        "y": 381
+        "x": 1748,
+        "y": 139
       },
       "sel_speed": {
-        "x": 2606,
-        "y": 428
+        "x": 1486,
+        "y": 197
       },
       "timer_after_run": {
-        "x": 1490,
-        "y": 917
+        "x": 692,
+        "y": 1595
       }
     },
     "groups": [
       {
         "id": "g1",
         "label": "Inputs",
-        "x": 0,
-        "y": 501,
-        "width": 716,
-        "height": 280,
+        "x": 1354,
+        "y": 396,
+        "width": 720,
+        "height": 432,
         "task": "Main"
       },
       {
         "id": "g2",
         "label": "Sensor fault / overheat emergency",
-        "x": 1342,
+        "x": 0,
         "y": 0,
-        "width": 872,
+        "width": 1000,
         "height": 291,
         "task": "Main"
       },
       {
         "id": "g3",
         "label": "Stage 1 / Stage 2 demand",
-        "x": 802,
-        "y": 321,
-        "width": 1146,
-        "height": 455,
+        "x": 0,
+        "y": 396,
+        "width": 1294,
+        "height": 607,
         "task": "Main"
       },
       {
         "id": "g4",
         "label": "After-run cooldown",
-        "x": 802,
-        "y": 806,
-        "width": 1412,
+        "x": 0,
+        "y": 1482,
+        "width": 1540,
         "height": 374,
         "task": "Main"
       },
       {
         "id": "g5",
         "label": "Fan outputs",
-        "x": 2316,
-        "y": 245,
-        "width": 1014,
-        "height": 322,
+        "x": 1060,
+        "y": 0,
+        "width": 1150,
+        "height": 336,
         "task": "Main"
       },
       {
         "id": "g6",
         "label": "Warning lamp",
-        "x": 2316,
-        "y": 597,
-        "width": 1776,
-        "height": 277,
+        "x": 0,
+        "y": 1063,
+        "width": 1658,
+        "height": 359,
         "task": "Main"
       }
     ]

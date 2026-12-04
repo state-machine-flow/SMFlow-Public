@@ -235,6 +235,384 @@
       "type": "digital-output",
       "name": "AlarmOutput",
       "comment": "Safety alarm annunciator strobe / horn for jam or sensor failure (Opta RELAY4 / Pico GP27)."
+    },
+    {
+      "id": "cn1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "cn2"
+      }
+    },
+    {
+      "id": "cn2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "cn1"
+      }
+    },
+    {
+      "id": "cn3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "cn4"
+      }
+    },
+    {
+      "id": "cn4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "cn3"
+      }
+    },
+    {
+      "id": "cn5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "cn6"
+      }
+    },
+    {
+      "id": "cn6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "cn5"
+      }
+    },
+    {
+      "id": "cn7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "cn8"
+      }
+    },
+    {
+      "id": "cn8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "cn7"
+      }
+    },
+    {
+      "id": "cn9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "cn10"
+      }
+    },
+    {
+      "id": "cn10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "cn9"
+      }
+    },
+    {
+      "id": "cn11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "cn12"
+      }
+    },
+    {
+      "id": "cn12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "cn11"
+      }
+    },
+    {
+      "id": "cn13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "cn14"
+      }
+    },
+    {
+      "id": "cn14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "cn13"
+      }
+    },
+    {
+      "id": "cn15",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "in",
+        "partner": "cn16"
+      }
+    },
+    {
+      "id": "cn16",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "out",
+        "partner": "cn15"
+      }
+    },
+    {
+      "id": "cn17",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "in",
+        "partner": "cn18"
+      }
+    },
+    {
+      "id": "cn18",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "out",
+        "partner": "cn17"
+      }
+    },
+    {
+      "id": "cn19",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "cn20"
+      }
+    },
+    {
+      "id": "cn20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "cn19"
+      }
+    },
+    {
+      "id": "cn21",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "in",
+        "partner": "cn22"
+      }
+    },
+    {
+      "id": "cn22",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "out",
+        "partner": "cn21"
+      }
+    },
+    {
+      "id": "cn23",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "in",
+        "partner": "cn24"
+      }
+    },
+    {
+      "id": "cn24",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "out",
+        "partner": "cn23"
+      }
+    },
+    {
+      "id": "cn25",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "in",
+        "partner": "cn26"
+      }
+    },
+    {
+      "id": "cn26",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "out",
+        "partner": "cn25"
+      }
+    },
+    {
+      "id": "cn27",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "in",
+        "partner": "cn28"
+      }
+    },
+    {
+      "id": "cn28",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "out",
+        "partner": "cn27"
+      }
+    },
+    {
+      "id": "cn29",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "in",
+        "partner": "cn30"
+      }
+    },
+    {
+      "id": "cn30",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "out",
+        "partner": "cn29"
+      }
+    },
+    {
+      "id": "cn31",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "in",
+        "partner": "cn32"
+      }
+    },
+    {
+      "id": "cn32",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "out",
+        "partner": "cn31"
+      }
+    },
+    {
+      "id": "cn33",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "in",
+        "partner": "cn34"
+      }
+    },
+    {
+      "id": "cn34",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "out",
+        "partner": "cn33"
+      }
+    },
+    {
+      "id": "cn35",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "in",
+        "partner": "cn36"
+      }
+    },
+    {
+      "id": "cn36",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "out",
+        "partner": "cn35"
+      }
+    },
+    {
+      "id": "cn37",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "in",
+        "partner": "cn38"
+      }
+    },
+    {
+      "id": "cn38",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "out",
+        "partner": "cn37"
+      }
+    },
+    {
+      "id": "cn39",
+      "type": "connector",
+      "name": "T",
+      "properties": {
+        "direction": "in",
+        "partner": "cn40"
+      }
+    },
+    {
+      "id": "cn40",
+      "type": "connector",
+      "name": "T",
+      "properties": {
+        "direction": "out",
+        "partner": "cn39"
+      }
+    },
+    {
+      "id": "cn41",
+      "type": "connector",
+      "name": "U",
+      "properties": {
+        "direction": "in",
+        "partner": "cn42"
+      }
+    },
+    {
+      "id": "cn42",
+      "type": "connector",
+      "name": "U",
+      "properties": {
+        "direction": "out",
+        "partner": "cn41"
+      }
     }
   ],
   "connections": [
@@ -320,36 +698,6 @@
     },
     {
       "from": {
-        "node": "in_extended",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_reset_extend",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_reset_or_stop",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_reset_extend",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_start_trig",
-        "port": "out"
-      },
-      "to": {
-        "node": "latch_extend",
-        "port": "S"
-      }
-    },
-    {
-      "from": {
         "node": "gate_reset_extend",
         "port": "out"
       },
@@ -366,26 +714,6 @@
       "to": {
         "node": "timer_extend_timeout",
         "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_retracted",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_retracted",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "in_extended",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_dwell_in",
-        "port": "a"
       }
     },
     {
@@ -420,16 +748,6 @@
     },
     {
       "from": {
-        "node": "in_extended",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_dwell_raw",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "not_dwelled",
         "port": "out"
       },
@@ -450,62 +768,12 @@
     },
     {
       "from": {
-        "node": "not_abort",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_is_dwelling",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_extend",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_extend_raw",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "gate_is_dwelling",
         "port": "out"
       },
       "to": {
         "node": "gate_extend_raw",
         "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_retracted",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_reset_retract",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_reset_or_stop",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_reset_retract",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_dwell",
-        "port": "Q"
-      },
-      "to": {
-        "node": "latch_retract",
-        "port": "S"
       }
     },
     {
@@ -530,46 +798,6 @@
     },
     {
       "from": {
-        "node": "in_retracted",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_conflict",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_extended",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sensor_conflict",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_extend_timeout",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_any_jam",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_retract_timeout",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_any_jam",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_any_jam",
         "port": "out"
       },
@@ -600,46 +828,6 @@
     },
     {
       "from": {
-        "node": "in_reset",
-        "port": "value"
-      },
-      "to": {
-        "node": "latch_alarm",
-        "port": "R"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_retract",
-        "port": "Q"
-      },
-      "to": {
-        "node": "not_retract_latch",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_extend_raw",
-        "port": "out"
-      },
-      "to": {
-        "node": "not_extend_cmd",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_extend_raw",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_extend_interlocked",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "not_retract_latch",
         "port": "out"
       },
@@ -655,26 +843,6 @@
       },
       "to": {
         "node": "gate_extend_final",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_safety_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_extend_final",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_retract",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_retract_interlocked",
         "port": "a"
       }
     },
@@ -700,52 +868,12 @@
     },
     {
       "from": {
-        "node": "gate_safety_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_retract_final",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_extend",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_cycle_partial",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_is_dwelling",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_cycle_partial",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_cycle_partial",
         "port": "out"
       },
       "to": {
         "node": "gate_in_cycle",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_retract",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_in_cycle",
-        "port": "b"
       }
     },
     {
@@ -784,16 +912,6 @@
         "port": "Q"
       },
       "to": {
-        "node": "out_alarm",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_alarm",
-        "port": "Q"
-      },
-      "to": {
         "node": "gate_alarm_or_fault",
         "port": "a"
       }
@@ -816,6 +934,476 @@
       "to": {
         "node": "gate_safety_ok",
         "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_extend",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_reset_or_stop",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn4",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_extend",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_start_trig",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_extend",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn8",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_retracted",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_dwell_in",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_dwell_raw",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_abort",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_is_dwelling",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn14",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_raw",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn16",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_retract",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_reset_or_stop",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn18",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_reset_retract",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_dwell",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn20",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_retract",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn21",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn22",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_sensor_conflict",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn23",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn24",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_sensor_conflict",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_extend_timeout",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn25",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn26",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_jam",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_retract_timeout",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn27",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn28",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_jam",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_reset",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn29",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn30",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_alarm",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn31",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn32",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_retract_latch",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn32",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_retract_interlocked",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn32",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_in_cycle",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_extend_raw",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn33",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn34",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_extend_cmd",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn34",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_interlocked",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_safety_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn35",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn36",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_extend_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cn36",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_retract_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn37",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn38",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cycle_partial",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_is_dwelling",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn39",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn40",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cycle_partial",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn41",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn42",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_alarm",
+        "port": "value"
       }
     }
   ],
@@ -869,92 +1457,260 @@
   "ui": {
     "nodes": {
       "cmp_sensor_conflict": {
-        "x": 4726,
-        "y": 438
+        "x": 1220,
+        "y": 1375
+      },
+      "cn1": {
+        "x": 310,
+        "y": 386
+      },
+      "cn10": {
+        "x": 278,
+        "y": 990
+      },
+      "cn11": {
+        "x": 802,
+        "y": 605
+      },
+      "cn12": {
+        "x": 1318,
+        "y": 1039
+      },
+      "cn13": {
+        "x": 672,
+        "y": 1390
+      },
+      "cn14": {
+        "x": 1576,
+        "y": 929
+      },
+      "cn15": {
+        "x": 310,
+        "y": 192
+      },
+      "cn16": {
+        "x": 2120,
+        "y": 1057
+      },
+      "cn17": {
+        "x": 548,
+        "y": 722
+      },
+      "cn18": {
+        "x": 2120,
+        "y": 1111
+      },
+      "cn19": {
+        "x": 930,
+        "y": 1049
+      },
+      "cn2": {
+        "x": 24,
+        "y": 1440
+      },
+      "cn20": {
+        "x": 2378,
+        "y": 998
+      },
+      "cn21": {
+        "x": 310,
+        "y": 246
+      },
+      "cn22": {
+        "x": 1084,
+        "y": 1381
+      },
+      "cn23": {
+        "x": 310,
+        "y": 494
+      },
+      "cn24": {
+        "x": 1084,
+        "y": 1435
+      },
+      "cn25": {
+        "x": 926,
+        "y": 1307
+      },
+      "cn26": {
+        "x": 1084,
+        "y": 1273
+      },
+      "cn27": {
+        "x": 3018,
+        "y": 956
+      },
+      "cn28": {
+        "x": 1084,
+        "y": 1327
+      },
+      "cn29": {
+        "x": 286,
+        "y": 759
+      },
+      "cn3": {
+        "x": 548,
+        "y": 668
+      },
+      "cn30": {
+        "x": 1608,
+        "y": 1293
+      },
+      "cn31": {
+        "x": 2764,
+        "y": 1040
+      },
+      "cn32": {
+        "x": 1242,
+        "y": 212
+      },
+      "cn33": {
+        "x": 1962,
+        "y": 943
+      },
+      "cn34": {
+        "x": 1242,
+        "y": 158
+      },
+      "cn35": {
+        "x": 2510,
+        "y": 1331
+      },
+      "cn36": {
+        "x": 1794,
+        "y": 152
+      },
+      "cn37": {
+        "x": 672,
+        "y": 1444
+      },
+      "cn38": {
+        "x": 1242,
+        "y": 325
+      },
+      "cn39": {
+        "x": 1708,
+        "y": 1025
+      },
+      "cn4": {
+        "x": 24,
+        "y": 1494
+      },
+      "cn40": {
+        "x": 1242,
+        "y": 379
+      },
+      "cn41": {
+        "x": 2002,
+        "y": 1276
+      },
+      "cn42": {
+        "x": 1242,
+        "y": 504
+      },
+      "cn5": {
+        "x": 1084,
+        "y": 165
+      },
+      "cn6": {
+        "x": 282,
+        "y": 1381
+      },
+      "cn7": {
+        "x": 310,
+        "y": 138
+      },
+      "cn8": {
+        "x": 24,
+        "y": 1066
+      },
+      "cn9": {
+        "x": 310,
+        "y": 440
       },
       "gate_alarm_or_fault": {
-        "x": 5500,
-        "y": 368
+        "x": 2002,
+        "y": 1330
       },
       "gate_any_fault": {
-        "x": 4984,
-        "y": 375
+        "x": 1478,
+        "y": 1347
       },
       "gate_any_jam": {
-        "x": 4726,
-        "y": 332
+        "x": 1220,
+        "y": 1269
       },
       "gate_at_home": {
-        "x": 548,
-        "y": 178
+        "x": 572,
+        "y": 176
       },
       "gate_cycle_partial": {
-        "x": 6092,
-        "y": 398
+        "x": 1390,
+        "y": 320
       },
       "gate_dwell_in": {
-        "x": 2260,
-        "y": 273
+        "x": 410,
+        "y": 1001
       },
       "gate_dwell_raw": {
-        "x": 3022,
-        "y": 253
+        "x": 1188,
+        "y": 933
       },
       "gate_extend_final": {
-        "x": 6600,
-        "y": 88
+        "x": 1934,
+        "y": 68
       },
       "gate_extend_interlocked": {
-        "x": 6346,
-        "y": 88
+        "x": 1664,
+        "y": 46
       },
       "gate_extend_raw": {
-        "x": 3530,
-        "y": 233
+        "x": 1708,
+        "y": 919
       },
       "gate_in_cycle": {
-        "x": 6346,
-        "y": 398
+        "x": 1664,
+        "y": 312
       },
       "gate_is_dwelling": {
-        "x": 3276,
-        "y": 253
+        "x": 1446,
+        "y": 983
       },
       "gate_reset_extend": {
-        "x": 1152,
-        "y": 352
+        "x": 152,
+        "y": 1435
       },
       "gate_reset_or_stop": {
-        "x": 282,
-        "y": 438
+        "x": 286,
+        "y": 653
       },
       "gate_reset_retract": {
-        "x": 3872,
-        "y": 319
+        "x": 2248,
+        "y": 1052
       },
       "gate_retract_final": {
-        "x": 6600,
-        "y": 243
+        "x": 1934,
+        "y": 174
       },
       "gate_retract_interlocked": {
-        "x": 6346,
-        "y": 243
+        "x": 1664,
+        "y": 206
       },
       "gate_safety_ok": {
-        "x": 5754,
-        "y": 365
+        "x": 2256,
+        "y": 1318
       },
       "gate_start_trig": {
-        "x": 806,
-        "y": 134
+        "x": 830,
+        "y": 139
       },
       "in_extended": {
         "x": 24,
-        "y": 248
+        "y": 373
       },
       "in_reset": {
         "x": 24,
-        "y": 484
+        "y": 714
       },
       "in_retracted": {
         "x": 24,
@@ -966,71 +1722,71 @@
       },
       "in_stop": {
         "x": 24,
-        "y": 383
+        "y": 613
       },
       "latch_alarm": {
-        "x": 5242,
-        "y": 355
+        "x": 1740,
+        "y": 1287
       },
       "latch_extend": {
-        "x": 1406,
-        "y": 332
+        "x": 410,
+        "y": 1371
       },
       "latch_retract": {
-        "x": 4126,
-        "y": 299
+        "x": 2506,
+        "y": 990
       },
       "not_abort": {
-        "x": 536,
-        "y": 438
+        "x": 548,
+        "y": 582
       },
       "not_dwelled": {
-        "x": 2768,
-        "y": 273
+        "x": 930,
+        "y": 963
       },
       "not_extend_cmd": {
-        "x": 6092,
-        "y": 263
+        "x": 1390,
+        "y": 212
       },
       "not_extended": {
-        "x": 286,
-        "y": 231
+        "x": 310,
+        "y": 300
       },
       "not_retract_latch": {
-        "x": 6092,
-        "y": 108
+        "x": 1390,
+        "y": 124
       },
       "not_retracted": {
-        "x": 2006,
-        "y": 293
+        "x": 148,
+        "y": 1044
       },
       "out_alarm": {
-        "x": 6840,
-        "y": 383
+        "x": 1366,
+        "y": 467
       },
       "out_extend": {
-        "x": 6854,
-        "y": 73
+        "x": 2196,
+        "y": 54
       },
       "out_in_cycle": {
-        "x": 6600,
-        "y": 383
+        "x": 2196,
+        "y": 303
       },
       "out_retract": {
-        "x": 6854,
-        "y": 228
+        "x": 2196,
+        "y": 160
       },
       "timer_dwell": {
-        "x": 2514,
-        "y": 258
+        "x": 668,
+        "y": 983
       },
       "timer_extend_timeout": {
-        "x": 1660,
-        "y": 317
+        "x": 672,
+        "y": 1269
       },
       "timer_retract_timeout": {
-        "x": 4380,
-        "y": 284
+        "x": 2764,
+        "y": 919
       }
     },
     "groups": [
@@ -1039,48 +1795,48 @@
         "label": "Inputs and start/stop",
         "x": 0,
         "y": 0,
-        "width": 1010,
-        "height": 583
+        "width": 1158,
+        "height": 813
       },
       {
         "id": "grp_2",
         "label": "Step 1: extend",
-        "x": 1128,
-        "y": 271,
-        "width": 736,
-        "height": 185
+        "x": 0,
+        "y": 1223,
+        "width": 1000,
+        "height": 322
       },
       {
         "id": "grp_3",
         "label": "Step 2: dwell at end of stroke",
-        "x": 1982,
-        "y": 187,
-        "width": 1752,
-        "height": 190
+        "x": 0,
+        "y": 873,
+        "width": 2036,
+        "height": 255
       },
       {
         "id": "grp_4",
         "label": "Step 3: retract",
-        "x": 3848,
-        "y": 238,
-        "width": 736,
-        "height": 185
+        "x": 2096,
+        "y": 873,
+        "width": 996,
+        "height": 290
       },
       {
         "id": "grp_5",
         "label": "Faults and alarm latch",
-        "x": 4702,
-        "y": 286,
-        "width": 1256,
-        "height": 256
+        "x": 1060,
+        "y": 1223,
+        "width": 1524,
+        "height": 264
       },
       {
         "id": "grp_6",
         "label": "Solenoid interlock and outputs",
-        "x": 6068,
-        "y": 27,
-        "width": 990,
-        "height": 475
+        "x": 1218,
+        "y": 0,
+        "width": 1182,
+        "height": 566
       }
     ]
   }

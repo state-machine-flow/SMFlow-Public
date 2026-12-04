@@ -266,29 +266,351 @@
         "high": "80.0",
         "low": "0.0"
       }
+    },
+    {
+      "id": "cn1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "cn2"
+      }
+    },
+    {
+      "id": "cn2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "cn1"
+      }
+    },
+    {
+      "id": "cn3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "cn4"
+      }
+    },
+    {
+      "id": "cn4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "cn3"
+      }
+    },
+    {
+      "id": "cn5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "cn6"
+      }
+    },
+    {
+      "id": "cn6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "cn5"
+      }
+    },
+    {
+      "id": "cn7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "cn8"
+      }
+    },
+    {
+      "id": "cn8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "cn7"
+      }
+    },
+    {
+      "id": "cn9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "cn10"
+      }
+    },
+    {
+      "id": "cn10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "cn9"
+      }
+    },
+    {
+      "id": "cn11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "cn12"
+      }
+    },
+    {
+      "id": "cn12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "cn11"
+      }
+    },
+    {
+      "id": "cn13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "cn14"
+      }
+    },
+    {
+      "id": "cn14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "cn13"
+      }
+    },
+    {
+      "id": "cn15",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "in",
+        "partner": "cn16"
+      }
+    },
+    {
+      "id": "cn16",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "out",
+        "partner": "cn15"
+      }
+    },
+    {
+      "id": "cn17",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "in",
+        "partner": "cn18"
+      }
+    },
+    {
+      "id": "cn18",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "out",
+        "partner": "cn17"
+      }
+    },
+    {
+      "id": "cn19",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "cn20"
+      }
+    },
+    {
+      "id": "cn20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "cn19"
+      }
+    },
+    {
+      "id": "cn21",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "in",
+        "partner": "cn22"
+      }
+    },
+    {
+      "id": "cn22",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "out",
+        "partner": "cn21"
+      }
+    },
+    {
+      "id": "cn23",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "in",
+        "partner": "cn24"
+      }
+    },
+    {
+      "id": "cn24",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "out",
+        "partner": "cn23"
+      }
+    },
+    {
+      "id": "cn25",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "in",
+        "partner": "cn26"
+      }
+    },
+    {
+      "id": "cn26",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "out",
+        "partner": "cn25"
+      }
+    },
+    {
+      "id": "cn27",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "in",
+        "partner": "cn28"
+      }
+    },
+    {
+      "id": "cn28",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "out",
+        "partner": "cn27"
+      }
+    },
+    {
+      "id": "cn29",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "in",
+        "partner": "cn30"
+      }
+    },
+    {
+      "id": "cn30",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "out",
+        "partner": "cn29"
+      }
+    },
+    {
+      "id": "cn31",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "in",
+        "partner": "cn32"
+      }
+    },
+    {
+      "id": "cn32",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "out",
+        "partner": "cn31"
+      }
+    },
+    {
+      "id": "cn33",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "in",
+        "partner": "cn34"
+      }
+    },
+    {
+      "id": "cn34",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "out",
+        "partner": "cn33"
+      }
+    },
+    {
+      "id": "cn35",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "in",
+        "partner": "cn36"
+      }
+    },
+    {
+      "id": "cn36",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "out",
+        "partner": "cn35"
+      }
+    },
+    {
+      "id": "cn37",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "in",
+        "partner": "cn38"
+      }
+    },
+    {
+      "id": "cn38",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "out",
+        "partner": "cn37"
+      }
     }
   ],
   "connections": [
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "timer_ign_timeout",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_ign",
-        "port": "in"
-      }
-    },
     {
       "from": {
         "node": "timer_ign_timeout",
@@ -296,26 +618,6 @@
       },
       "to": {
         "node": "gate_power_enable",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_occ",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_power_enable",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_overtemp",
         "port": "a"
       }
     },
@@ -361,16 +663,6 @@
     },
     {
       "from": {
-        "node": "latch_fault",
-        "port": "Q"
-      },
-      "to": {
-        "node": "out_fault_indicator",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
         "node": "gate_power_enable",
         "port": "out"
       },
@@ -391,16 +683,6 @@
     },
     {
       "from": {
-        "node": "in_cool_mode",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_cool_mode",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
         "node": "not_cool_mode",
         "port": "out"
       },
@@ -411,41 +693,11 @@
     },
     {
       "from": {
-        "node": "gate_run_enable",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_heat_allowed",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "gate_heat_selected",
         "port": "out"
       },
       "to": {
         "node": "gate_heat_allowed",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_temp_satisfied",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "lut_target_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_temp_satisfied",
         "port": "b"
       }
     },
@@ -491,16 +743,6 @@
     },
     {
       "from": {
-        "node": "lut_heat_duty",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_soft_start",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
         "node": "gate_heater_active",
         "port": "out"
       },
@@ -517,46 +759,6 @@
       "to": {
         "node": "sel_heater_final",
         "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "sel_heater_final",
-        "port": "out"
-      },
-      "to": {
-        "node": "out_heater_pwm",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_heater_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "out_heat_indicator",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "in_cool_mode",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_cool_selected",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_run_enable",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_fan_active",
-        "port": "a"
       }
     },
     {
@@ -577,46 +779,6 @@
       "to": {
         "node": "sel_fan_final",
         "port": "cond"
-      }
-    },
-    {
-      "from": {
-        "node": "lut_fan_duty",
-        "port": "value"
-      },
-      "to": {
-        "node": "sel_fan_final",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "sel_fan_final",
-        "port": "out"
-      },
-      "to": {
-        "node": "out_fan_pwm",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_fan_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "out_cool_indicator",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "in_level",
-        "port": "value"
-      },
-      "to": {
-        "node": "map_level",
-        "port": "in"
       }
     },
     {
@@ -661,7 +823,387 @@
     },
     {
       "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "gate_fault_trip",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "timer_ign_timeout",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_ign",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_occ",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn4",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_power_enable",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_overtemp",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "rng_sensor",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_fault",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn8",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_fault_indicator",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "in_cool_mode",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_cool_mode",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_enable",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat_allowed",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn14",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_temp_satisfied",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "lut_target_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn16",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_temp_satisfied",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "lut_heat_duty",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn18",
+        "port": "out"
+      },
+      "to": {
+        "node": "sel_soft_start",
+        "port": "whenTrue"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_heater_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn20",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_heater_pwm",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heater_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn21",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn22",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_heat_indicator",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "in_cool_mode",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn23",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn24",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cool_selected",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_enable",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn25",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn26",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan_active",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "lut_fan_duty",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn27",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn28",
+        "port": "out"
+      },
+      "to": {
+        "node": "sel_fan_final",
+        "port": "whenTrue"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_fan_final",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn29",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn30",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_fan_pwm",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_fan_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn31",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn32",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_cool_indicator",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "in_level",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn33",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn34",
+        "port": "out"
+      },
+      "to": {
+        "node": "map_level",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
         "node": "cmp_level_on",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn35",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn36",
         "port": "out"
       },
       "to": {
@@ -675,28 +1217,18 @@
         "port": "out"
       },
       "to": {
-        "node": "gate_cool_selected",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_temp",
-        "port": "value"
-      },
-      "to": {
-        "node": "rng_sensor",
+        "node": "cn37",
         "port": "in"
       }
     },
     {
       "from": {
-        "node": "rng_sensor",
-        "port": "outOfRange"
+        "node": "cn38",
+        "port": "out"
       },
       "to": {
-        "node": "gate_fault_trip",
-        "port": "a"
+        "node": "gate_cool_selected",
+        "port": "b"
       }
     }
   ],
@@ -757,198 +1289,350 @@
   "ui": {
     "nodes": {
       "cmp_level_on": {
-        "x": 864,
-        "y": 500
+        "x": 2250,
+        "y": 658
       },
       "cmp_overtemp": {
-        "x": 598,
-        "y": 293
+        "x": 160,
+        "y": 347
       },
       "cmp_temp_satisfied": {
-        "x": 2488,
-        "y": 713
+        "x": 156,
+        "y": 1432
       },
-      "gate_cool_selected": {
-        "x": 1980,
-        "y": 427
+      "cn1": {
+        "x": 1882,
+        "y": 83
       },
-      "gate_fan_active": {
-        "x": 2234,
-        "y": 407
-      },
-      "gate_fault_trip": {
-        "x": 860,
-        "y": 214
-      },
-      "gate_heat_allowed": {
-        "x": 2488,
-        "y": 607
-      },
-      "gate_heat_selected": {
-        "x": 2234,
-        "y": 642
-      },
-      "gate_heater_active": {
-        "x": 2746,
-        "y": 667
-      },
-      "gate_power_enable": {
-        "x": 860,
-        "y": 108
-      },
-      "gate_run_enable": {
-        "x": 1638,
-        "y": 211
-      },
-      "in_cool_mode": {
+      "cn10": {
         "x": 24,
-        "y": 367
+        "y": 1314
       },
-      "in_ign": {
+      "cn11": {
+        "x": 1470,
+        "y": 218
+      },
+      "cn12": {
+        "x": 548,
+        "y": 1279
+      },
+      "cn13": {
+        "x": 1886,
+        "y": 397
+      },
+      "cn14": {
         "x": 24,
-        "y": 232
+        "y": 1452
       },
-      "in_level": {
-        "x": 264,
-        "y": 367
+      "cn15": {
+        "x": 2520,
+        "y": 821
       },
-      "in_occ": {
-        "x": 264,
-        "y": 232
-      },
-      "in_temp": {
+      "cn16": {
         "x": 24,
-        "y": 502
+        "y": 1506
       },
-      "latch_fault": {
-        "x": 1122,
-        "y": 258
+      "cn17": {
+        "x": 2520,
+        "y": 942
       },
-      "lut_fan_duty": {
-        "x": 864,
-        "y": 863
+      "cn18": {
+        "x": 1330,
+        "y": 1421
       },
-      "lut_heat_duty": {
-        "x": 864,
-        "y": 742
+      "cn19": {
+        "x": 1974,
+        "y": 1295
       },
-      "lut_target_temp": {
-        "x": 864,
-        "y": 621
+      "cn2": {
+        "x": 24,
+        "y": 273
       },
-      "map_level": {
-        "x": 598,
-        "y": 682
+      "cn20": {
+        "x": 24,
+        "y": 695
       },
-      "not_cool_mode": {
-        "x": 1980,
-        "y": 642
+      "cn21": {
+        "x": 1200,
+        "y": 1246
       },
-      "not_fault": {
-        "x": 1380,
-        "y": 247
+      "cn22": {
+        "x": 24,
+        "y": 830
       },
-      "not_ign": {
-        "x": 860,
-        "y": 320
+      "cn23": {
+        "x": 1886,
+        "y": 245
       },
-      "out_cool_indicator": {
-        "x": 4078,
-        "y": 504
+      "cn24": {
+        "x": 800,
+        "y": 823
       },
-      "out_fan_pwm": {
-        "x": 4078,
-        "y": 369
+      "cn25": {
+        "x": 1470,
+        "y": 272
       },
-      "out_fault_indicator": {
-        "x": 3838,
-        "y": 639
+      "cn26": {
+        "x": 1058,
+        "y": 764
       },
-      "out_heat_indicator": {
-        "x": 3838,
-        "y": 504
+      "cn27": {
+        "x": 2520,
+        "y": 1063
       },
-      "out_heater_pwm": {
-        "x": 3838,
-        "y": 369
+      "cn28": {
+        "x": 1316,
+        "y": 704
       },
-      "rng_sensor": {
-        "x": 598,
+      "cn29": {
+        "x": 1702,
+        "y": 694
+      },
+      "cn3": {
+        "x": 2246,
+        "y": 83
+      },
+      "cn30": {
+        "x": 388,
+        "y": 695
+      },
+      "cn31": {
+        "x": 1448,
+        "y": 799
+      },
+      "cn32": {
+        "x": 388,
+        "y": 830
+      },
+      "cn33": {
+        "x": 2250,
+        "y": 218
+      },
+      "cn34": {
+        "x": 1860,
+        "y": 879
+      },
+      "cn35": {
+        "x": 2520,
+        "y": 673
+      },
+      "cn36": {
+        "x": 286,
+        "y": 1378
+      },
+      "cn37": {
+        "x": 2520,
+        "y": 727
+      },
+      "cn38": {
+        "x": 800,
+        "y": 877
+      },
+      "cn4": {
+        "x": 290,
         "y": 167
       },
+      "cn5": {
+        "x": 1886,
+        "y": 343
+      },
+      "cn6": {
+        "x": 24,
+        "y": 327
+      },
+      "cn7": {
+        "x": 954,
+        "y": 360
+      },
+      "cn8": {
+        "x": 24,
+        "y": 965
+      },
+      "cn9": {
+        "x": 1886,
+        "y": 191
+      },
+      "gate_cool_selected": {
+        "x": 928,
+        "y": 818
+      },
+      "gate_fan_active": {
+        "x": 1186,
+        "y": 758
+      },
+      "gate_fault_trip": {
+        "x": 430,
+        "y": 304
+      },
+      "gate_heat_allowed": {
+        "x": 680,
+        "y": 1279
+      },
+      "gate_heat_selected": {
+        "x": 418,
+        "y": 1333
+      },
+      "gate_heater_active": {
+        "x": 938,
+        "y": 1267
+      },
+      "gate_power_enable": {
+        "x": 430,
+        "y": 113
+      },
+      "gate_run_enable": {
+        "x": 1212,
+        "y": 222
+      },
+      "in_cool_mode": {
+        "x": 1628,
+        "y": 181
+      },
+      "in_ign": {
+        "x": 1628,
+        "y": 46
+      },
+      "in_level": {
+        "x": 1996,
+        "y": 181
+      },
+      "in_occ": {
+        "x": 1992,
+        "y": 46
+      },
+      "in_temp": {
+        "x": 1628,
+        "y": 333
+      },
+      "latch_fault": {
+        "x": 692,
+        "y": 326
+      },
+      "lut_fan_duty": {
+        "x": 2250,
+        "y": 1021
+      },
+      "lut_heat_duty": {
+        "x": 2250,
+        "y": 900
+      },
+      "lut_target_temp": {
+        "x": 2250,
+        "y": 779
+      },
+      "map_level": {
+        "x": 1984,
+        "y": 842
+      },
+      "not_cool_mode": {
+        "x": 156,
+        "y": 1292
+      },
+      "not_fault": {
+        "x": 954,
+        "y": 274
+      },
+      "not_ign": {
+        "x": 160,
+        "y": 468
+      },
+      "out_cool_indicator": {
+        "x": 512,
+        "y": 793
+      },
+      "out_fan_pwm": {
+        "x": 512,
+        "y": 658
+      },
+      "out_fault_indicator": {
+        "x": 148,
+        "y": 928
+      },
+      "out_heat_indicator": {
+        "x": 148,
+        "y": 793
+      },
+      "out_heater_pwm": {
+        "x": 148,
+        "y": 658
+      },
+      "rng_sensor": {
+        "x": 160,
+        "y": 221
+      },
       "sel_fan_final": {
-        "x": 2488,
-        "y": 392
+        "x": 1448,
+        "y": 658
       },
       "sel_heater_final": {
-        "x": 3520,
-        "y": 653
+        "x": 1720,
+        "y": 1258
       },
       "sel_soft_start": {
-        "x": 3262,
-        "y": 688
+        "x": 1462,
+        "y": 1314
       },
       "timer_ign_timeout": {
-        "x": 598,
+        "x": 160,
         "y": 46
       },
       "timer_soft_start": {
-        "x": 3004,
-        "y": 683
+        "x": 1200,
+        "y": 1300
       }
     },
     "groups": [
       {
         "id": "g1",
         "label": "Inputs",
-        "x": 0,
-        "y": 186,
-        "width": 468,
-        "height": 415,
+        "x": 1604,
+        "y": 0,
+        "width": 720,
+        "height": 449,
         "task": "Main"
       },
       {
         "id": "g2",
         "label": "Level setting",
-        "x": 574,
-        "y": 454,
-        "width": 494,
+        "x": 1836,
+        "y": 612,
+        "width": 758,
         "height": 528,
         "task": "Main"
       },
       {
         "id": "g3",
         "label": "Power enable \u002B fault latch",
-        "x": 574,
+        "x": 0,
         "y": 0,
-        "width": 1268,
-        "height": 412,
+        "width": 1544,
+        "height": 552,
         "task": "Main"
       },
       {
         "id": "g4",
         "label": "Heating",
-        "x": 1956,
-        "y": 561,
-        "width": 1768,
-        "height": 271,
+        "x": 0,
+        "y": 1200,
+        "width": 2048,
+        "height": 358,
         "task": "Main"
       },
       {
         "id": "g5",
         "label": "Cooling",
-        "x": 1956,
-        "y": 346,
-        "width": 736,
-        "height": 185,
+        "x": 776,
+        "y": 612,
+        "width": 1000,
+        "height": 317,
         "task": "Main"
       },
       {
         "id": "g6",
         "label": "Outputs",
-        "x": 3814,
-        "y": 323,
-        "width": 468,
+        "x": 0,
+        "y": 612,
+        "width": 716,
         "height": 415,
         "task": "Main"
       }

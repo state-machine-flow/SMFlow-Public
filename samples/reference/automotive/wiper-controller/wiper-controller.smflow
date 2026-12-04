@@ -322,109 +322,387 @@
         "direction": "out",
         "partner": "cin_not_parked"
       }
+    },
+    {
+      "id": "cn1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "cn2"
+      }
+    },
+    {
+      "id": "cn2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "cn1"
+      }
+    },
+    {
+      "id": "cn3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "cn4"
+      }
+    },
+    {
+      "id": "cn4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "cn3"
+      }
+    },
+    {
+      "id": "cn5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "cn6"
+      }
+    },
+    {
+      "id": "cn6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "cn5"
+      }
+    },
+    {
+      "id": "cn7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "cn8"
+      }
+    },
+    {
+      "id": "cn8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "cn7"
+      }
+    },
+    {
+      "id": "cn9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "cn10"
+      }
+    },
+    {
+      "id": "cn10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "cn9"
+      }
+    },
+    {
+      "id": "cn11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "cn12"
+      }
+    },
+    {
+      "id": "cn12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "cn11"
+      }
+    },
+    {
+      "id": "cn13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "cn14"
+      }
+    },
+    {
+      "id": "cn14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "cn13"
+      }
+    },
+    {
+      "id": "cn15",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "in",
+        "partner": "cn16"
+      }
+    },
+    {
+      "id": "cn16",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "out",
+        "partner": "cn15"
+      }
+    },
+    {
+      "id": "cn17",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "in",
+        "partner": "cn18"
+      }
+    },
+    {
+      "id": "cn18",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "out",
+        "partner": "cn17"
+      }
+    },
+    {
+      "id": "cn19",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "cn20"
+      }
+    },
+    {
+      "id": "cn20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "cn19"
+      }
+    },
+    {
+      "id": "cn21",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "in",
+        "partner": "cn22"
+      }
+    },
+    {
+      "id": "cn22",
+      "type": "connector",
+      "name": "K",
+      "properties": {
+        "direction": "out",
+        "partner": "cn21"
+      }
+    },
+    {
+      "id": "cn23",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "in",
+        "partner": "cn24"
+      }
+    },
+    {
+      "id": "cn24",
+      "type": "connector",
+      "name": "L",
+      "properties": {
+        "direction": "out",
+        "partner": "cn23"
+      }
+    },
+    {
+      "id": "cn25",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "in",
+        "partner": "cn26"
+      }
+    },
+    {
+      "id": "cn26",
+      "type": "connector",
+      "name": "M",
+      "properties": {
+        "direction": "out",
+        "partner": "cn25"
+      }
+    },
+    {
+      "id": "cn27",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "in",
+        "partner": "cn28"
+      }
+    },
+    {
+      "id": "cn28",
+      "type": "connector",
+      "name": "N",
+      "properties": {
+        "direction": "out",
+        "partner": "cn27"
+      }
+    },
+    {
+      "id": "cn29",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "in",
+        "partner": "cn30"
+      }
+    },
+    {
+      "id": "cn30",
+      "type": "connector",
+      "name": "O",
+      "properties": {
+        "direction": "out",
+        "partner": "cn29"
+      }
+    },
+    {
+      "id": "cn31",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "in",
+        "partner": "cn32"
+      }
+    },
+    {
+      "id": "cn32",
+      "type": "connector",
+      "name": "P",
+      "properties": {
+        "direction": "out",
+        "partner": "cn31"
+      }
+    },
+    {
+      "id": "cn33",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "in",
+        "partner": "cn34"
+      }
+    },
+    {
+      "id": "cn34",
+      "type": "connector",
+      "name": "Q",
+      "properties": {
+        "direction": "out",
+        "partner": "cn33"
+      }
+    },
+    {
+      "id": "cn35",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "in",
+        "partner": "cn36"
+      }
+    },
+    {
+      "id": "cn36",
+      "type": "connector",
+      "name": "R",
+      "properties": {
+        "direction": "out",
+        "partner": "cn35"
+      }
+    },
+    {
+      "id": "cn37",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "in",
+        "partner": "cn38"
+      }
+    },
+    {
+      "id": "cn38",
+      "type": "connector",
+      "name": "S",
+      "properties": {
+        "direction": "out",
+        "partner": "cn37"
+      }
+    },
+    {
+      "id": "cn39",
+      "type": "connector",
+      "name": "T",
+      "properties": {
+        "direction": "in",
+        "partner": "cn40"
+      }
+    },
+    {
+      "id": "cn40",
+      "type": "connector",
+      "name": "T",
+      "properties": {
+        "direction": "out",
+        "partner": "cn39"
+      }
+    },
+    {
+      "id": "cn41",
+      "type": "connector",
+      "name": "U",
+      "properties": {
+        "direction": "in",
+        "partner": "cn42"
+      }
+    },
+    {
+      "id": "cn42",
+      "type": "connector",
+      "name": "U",
+      "properties": {
+        "direction": "out",
+        "partner": "cn41"
+      }
     }
   ],
   "connections": [
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "not_ign",
-        "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "timer_ign_rundown",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_high_req",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_low_req",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_int_req",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_ign",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_washer_req",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "in_high",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_high_req",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_low",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_low_req",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_int",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_int_req",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_washer",
-        "port": "value"
-      },
-      "to": {
-        "node": "gate_washer_req",
-        "port": "a"
-      }
-    },
     {
       "from": {
         "node": "gate_high_req",
@@ -442,16 +720,6 @@
       },
       "to": {
         "node": "gate_continuous",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_high_req",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_motor_high",
         "port": "a"
       }
     },
@@ -487,32 +755,12 @@
     },
     {
       "from": {
-        "node": "gate_washer_req",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_washer_pump",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "gate_int_req",
         "port": "out"
       },
       "to": {
         "node": "gate_int_active",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_continuous",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_int_active",
-        "port": "b"
       }
     },
     {
@@ -597,16 +845,6 @@
     },
     {
       "from": {
-        "node": "edge_park_rise",
-        "port": "Q"
-      },
-      "to": {
-        "node": "latch_int_wipe",
-        "port": "R"
-      }
-    },
-    {
-      "from": {
         "node": "latch_int_wipe",
         "port": "Q"
       },
@@ -617,42 +855,12 @@
     },
     {
       "from": {
-        "node": "gate_low_req",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_low_wash",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "timer_wash_drip",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_low_wash",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_low_wash",
         "port": "out"
       },
       "to": {
         "node": "gate_low_user",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_int_wipe_cmd",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_low_user",
-        "port": "b"
       }
     },
     {
@@ -707,51 +915,11 @@
     },
     {
       "from": {
-        "node": "not_high",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_low_interlocked",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_low_interlocked",
         "port": "out"
       },
       "to": {
         "node": "gate_cmd_any",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_high_req",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_cmd_any",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_cmd_any",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_stall_running",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_cmd_any",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_stall_at_park",
         "port": "a"
       }
     },
@@ -823,56 +991,6 @@
       "to": {
         "node": "not_fault",
         "port": "in"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_fault",
-        "port": "Q"
-      },
-      "to": {
-        "node": "out_fault",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_low_interlocked",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_motor_low",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "not_fault",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_motor_low",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "not_fault",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_motor_high",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
-        "node": "not_fault",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_washer_pump",
-        "port": "b"
       }
     },
     {
@@ -974,6 +1092,476 @@
         "node": "gate_stall_running",
         "port": "b"
       }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_ign",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn4",
+        "port": "out"
+      },
+      "to": {
+        "node": "timer_ign_rundown",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_high_req",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_req",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_washer_req",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn8",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_int_req",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_high",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_high_req",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_low",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_req",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_int",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn14",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_int_req",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_washer",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn16",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_washer_req",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_high_req",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn18",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_motor_high",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_washer_req",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn20",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_washer_pump",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_continuous",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn21",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn22",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_int_active",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "edge_park_rise",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn23",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn24",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_int_wipe",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_low_req",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn25",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn26",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_wash",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_wash_drip",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn27",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn28",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_wash",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_int_wipe_cmd",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn29",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn30",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_user",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "not_high",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn31",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn32",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_low_interlocked",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_high_req",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn33",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn34",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_cmd_any",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_cmd_any",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn35",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn36",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_stall_running",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn36",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_stall_at_park",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_fault",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn37",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn38",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_fault",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_low_interlocked",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn39",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn40",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_motor_low",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_fault",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn41",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn42",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_motor_low",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cn42",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_motor_high",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "cn42",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_washer_pump",
+        "port": "b"
+      }
     }
   ],
   "hardware": [
@@ -1032,211 +1620,379 @@
     "nodes": {
       "cin_in_park": {
         "x": 278,
-        "y": 316
+        "y": 1290
       },
       "cin_not_parked": {
-        "x": 2228,
-        "y": 418
+        "x": 438,
+        "y": 924
+      },
+      "cn1": {
+        "x": 654,
+        "y": 1253
+      },
+      "cn10": {
+        "x": 1628,
+        "y": 769
+      },
+      "cn11": {
+        "x": 278,
+        "y": 1540
+      },
+      "cn12": {
+        "x": 1628,
+        "y": 870
+      },
+      "cn13": {
+        "x": 278,
+        "y": 1675
+      },
+      "cn14": {
+        "x": 812,
+        "y": 1258
+      },
+      "cn15": {
+        "x": 642,
+        "y": 1675
+      },
+      "cn16": {
+        "x": 1628,
+        "y": 1003
+      },
+      "cn17": {
+        "x": 2054,
+        "y": 706
+      },
+      "cn18": {
+        "x": 24,
+        "y": 174
+      },
+      "cn19": {
+        "x": 2054,
+        "y": 1095
+      },
+      "cn2": {
+        "x": 718,
+        "y": 291
+      },
+      "cn20": {
+        "x": 24,
+        "y": 297
+      },
+      "cn21": {
+        "x": 2570,
+        "y": 836
+      },
+      "cn22": {
+        "x": 1070,
+        "y": 1359
+      },
+      "cn23": {
+        "x": 438,
+        "y": 1010
+      },
+      "cn24": {
+        "x": 2380,
+        "y": 1394
+      },
+      "cn25": {
+        "x": 2054,
+        "y": 920
+      },
+      "cn26": {
+        "x": 24,
+        "y": 625
+      },
+      "cn27": {
+        "x": 2316,
+        "y": 1011
+      },
+      "cn28": {
+        "x": 24,
+        "y": 679
+      },
+      "cn29": {
+        "x": 3024,
+        "y": 1381
+      },
+      "cn3": {
+        "x": 654,
+        "y": 1307
+      },
+      "cn30": {
+        "x": 294,
+        "y": 726
+      },
+      "cn31": {
+        "x": 2316,
+        "y": 642
+      },
+      "cn32": {
+        "x": 826,
+        "y": 837
+      },
+      "cn33": {
+        "x": 2054,
+        "y": 760
+      },
+      "cn34": {
+        "x": 1084,
+        "y": 883
+      },
+      "cn35": {
+        "x": 1470,
+        "y": 859
+      },
+      "cn36": {
+        "x": 718,
+        "y": 143
+      },
+      "cn37": {
+        "x": 1898,
+        "y": 189
+      },
+      "cn38": {
+        "x": 24,
+        "y": 452
+      },
+      "cn39": {
+        "x": 1216,
+        "y": 783
+      },
+      "cn4": {
+        "x": 24,
+        "y": 817
+      },
+      "cn40": {
+        "x": 24,
+        "y": 85
+      },
+      "cn41": {
+        "x": 2152,
+        "y": 125
+      },
+      "cn42": {
+        "x": 24,
+        "y": 228
+      },
+      "cn5": {
+        "x": 654,
+        "y": 1361
+      },
+      "cn6": {
+        "x": 1628,
+        "y": 924
+      },
+      "cn7": {
+        "x": 654,
+        "y": 1415
+      },
+      "cn8": {
+        "x": 812,
+        "y": 1312
+      },
+      "cn9": {
+        "x": 642,
+        "y": 1540
       },
       "cout_notparked_stall": {
-        "x": 3332,
-        "y": 165
+        "x": 718,
+        "y": 89
       },
       "cout_park_int": {
-        "x": 3716,
-        "y": 573
+        "x": 1328,
+        "y": 1404
       },
       "cout_park_low": {
-        "x": 1830,
-        "y": 462
+        "x": 24,
+        "y": 966
       },
       "cout_park_stall": {
-        "x": 3332,
-        "y": 286
+        "x": 718,
+        "y": 205
       },
       "edge_int_start": {
-        "x": 3852,
-        "y": 422
+        "x": 1464,
+        "y": 1257
       },
       "edge_int_timer": {
-        "x": 4376,
-        "y": 497
+        "x": 1988,
+        "y": 1325
       },
       "edge_park_rise": {
-        "x": 1962,
-        "y": 483
+        "x": 164,
+        "y": 987
       },
       "gate_cmd_any": {
-        "x": 2994,
-        "y": 247
+        "x": 1216,
+        "y": 837
       },
       "gate_continuous": {
-        "x": 1104,
-        "y": 351
+        "x": 2054,
+        "y": 814
       },
       "gate_fault_trip": {
-        "x": 3976,
-        "y": 144
-      },
-      "gate_high_req": {
-        "x": 842,
-        "y": 287
-      },
-      "gate_int_active": {
-        "x": 3586,
-        "y": 467
-      },
-      "gate_int_req": {
-        "x": 3332,
-        "y": 467
-      },
-      "gate_int_timer_en": {
-        "x": 3852,
-        "y": 508
-      },
-      "gate_int_wipe_cmd": {
-        "x": 5154,
-        "y": 501
-      },
-      "gate_int_wipe_trig": {
-        "x": 4638,
-        "y": 469
-      },
-      "gate_low_combined": {
-        "x": 2486,
-        "y": 249
-      },
-      "gate_low_interlocked": {
-        "x": 2740,
-        "y": 248
-      },
-      "gate_low_req": {
-        "x": 842,
-        "y": 393
-      },
-      "gate_low_user": {
-        "x": 1962,
-        "y": 170
-      },
-      "gate_low_wash": {
-        "x": 1700,
-        "y": 170
-      },
-      "gate_motor_high": {
-        "x": 5480,
-        "y": 216
-      },
-      "gate_motor_low": {
-        "x": 5480,
-        "y": 61
-      },
-      "gate_park_rundown": {
-        "x": 2228,
-        "y": 312
-      },
-      "gate_stall_at_park": {
-        "x": 3460,
-        "y": 244
-      },
-      "gate_stall_running": {
-        "x": 3460,
+        "x": 1382,
         "y": 123
       },
+      "gate_high_req": {
+        "x": 1772,
+        "y": 747
+      },
+      "gate_int_active": {
+        "x": 1198,
+        "y": 1298
+      },
+      "gate_int_req": {
+        "x": 940,
+        "y": 1253
+      },
+      "gate_int_timer_en": {
+        "x": 1464,
+        "y": 1343
+      },
+      "gate_int_wipe_cmd": {
+        "x": 2770,
+        "y": 1357
+      },
+      "gate_int_wipe_trig": {
+        "x": 2250,
+        "y": 1288
+      },
+      "gate_low_combined": {
+        "x": 696,
+        "y": 731
+      },
+      "gate_low_interlocked": {
+        "x": 954,
+        "y": 777
+      },
+      "gate_low_req": {
+        "x": 1772,
+        "y": 866
+      },
+      "gate_low_user": {
+        "x": 438,
+        "y": 679
+      },
+      "gate_low_wash": {
+        "x": 164,
+        "y": 620
+      },
+      "gate_motor_high": {
+        "x": 168,
+        "y": 169
+      },
+      "gate_motor_low": {
+        "x": 168,
+        "y": 63
+      },
+      "gate_park_rundown": {
+        "x": 438,
+        "y": 810
+      },
+      "gate_stall_at_park": {
+        "x": 858,
+        "y": 163
+      },
+      "gate_stall_running": {
+        "x": 858,
+        "y": 57
+      },
       "gate_washer_pump": {
-        "x": 5480,
-        "y": 371
+        "x": 168,
+        "y": 275
       },
       "gate_washer_req": {
-        "x": 842,
-        "y": 548
+        "x": 1772,
+        "y": 981
       },
       "in_high": {
-        "x": 264,
-        "y": 414
+        "x": 388,
+        "y": 1503
       },
       "in_ign": {
         "x": 388,
-        "y": 279
+        "y": 1297
       },
       "in_int": {
-        "x": 504,
-        "y": 414
+        "x": 24,
+        "y": 1638
       },
       "in_low": {
         "x": 24,
-        "y": 414
+        "y": 1503
       },
       "in_park": {
         "x": 24,
-        "y": 279
+        "y": 1253
       },
       "in_washer": {
-        "x": 24,
-        "y": 549
+        "x": 388,
+        "y": 1638
       },
       "latch_fault": {
-        "x": 4234,
-        "y": 197
+        "x": 1640,
+        "y": 144
       },
       "latch_int_wipe": {
-        "x": 4896,
-        "y": 482
+        "x": 2512,
+        "y": 1334
       },
       "not_continuous": {
-        "x": 1358,
-        "y": 351
+        "x": 2316,
+        "y": 814
       },
       "not_fault": {
-        "x": 4488,
-        "y": 201
+        "x": 1898,
+        "y": 103
       },
       "not_high": {
-        "x": 1104,
-        "y": 265
+        "x": 2054,
+        "y": 620
       },
       "not_ign": {
-        "x": 3976,
-        "y": 250
+        "x": 858,
+        "y": 269
       },
       "not_parked": {
-        "x": 1962,
-        "y": 397
+        "x": 164,
+        "y": 901
       },
       "out_fault": {
-        "x": 5974,
-        "y": 356
+        "x": 148,
+        "y": 415
       },
       "out_motor_high": {
-        "x": 5734,
-        "y": 201
+        "x": 430,
+        "y": 152
       },
       "out_motor_low": {
-        "x": 5734,
+        "x": 430,
         "y": 46
       },
       "out_washer_pump": {
-        "x": 5734,
-        "y": 356
+        "x": 430,
+        "y": 258
       },
       "timer_ign_rundown": {
-        "x": 1962,
-        "y": 276
+        "x": 164,
+        "y": 780
       },
       "timer_int_delay": {
-        "x": 4114,
-        "y": 487
+        "x": 1726,
+        "y": 1321
       },
       "timer_park_stall": {
-        "x": 3718,
-        "y": 217
+        "x": 1120,
+        "y": 167
       },
       "timer_run_stall": {
-        "x": 3718,
-        "y": 96
+        "x": 1120,
+        "y": 46
       },
       "timer_wash_drip": {
-        "x": 1096,
-        "y": 533
+        "x": 2054,
+        "y": 974
       }
     },
     "groups": [
@@ -1244,54 +2000,54 @@
         "id": "g1",
         "label": "Inputs",
         "x": 0,
-        "y": 233,
-        "width": 708,
-        "height": 415,
+        "y": 1207,
+        "width": 728,
+        "height": 530,
         "task": "Main"
       },
       {
         "id": "g2",
         "label": "Switch requests",
-        "x": 818,
-        "y": 219,
-        "width": 744,
-        "height": 432,
+        "x": 1604,
+        "y": 574,
+        "width": 1040,
+        "height": 573,
         "task": "Main"
       },
       {
         "id": "g3",
         "label": "Intermittent",
-        "x": 3308,
-        "y": 376,
-        "width": 2050,
-        "height": 249,
+        "x": 788,
+        "y": 1207,
+        "width": 2310,
+        "height": 254,
         "task": "Main"
       },
       {
         "id": "g4",
         "label": "Low speed \u002B park run-down",
-        "x": 1676,
-        "y": 124,
-        "width": 1522,
-        "height": 443,
+        "x": 0,
+        "y": 574,
+        "width": 1544,
+        "height": 497,
         "task": "Main"
       },
       {
         "id": "g5",
         "label": "Stall fault",
-        "x": 3308,
-        "y": 50,
-        "width": 1384,
-        "height": 298,
+        "x": 694,
+        "y": 0,
+        "width": 1532,
+        "height": 353,
         "task": "Main"
       },
       {
         "id": "g6",
         "label": "Outputs",
-        "x": 5456,
+        "x": 0,
         "y": 0,
-        "width": 722,
-        "height": 475,
+        "width": 634,
+        "height": 514,
         "task": "Main"
       }
     ]

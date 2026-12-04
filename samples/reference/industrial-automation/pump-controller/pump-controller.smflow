@@ -275,6 +275,186 @@
       "type": "digital-output",
       "name": "AutoModeOutput",
       "comment": "Drives automatic mode indicator lamp / telemetry (Opta RELAY4 / Pico GP27)."
+    },
+    {
+      "id": "cn1",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "in",
+        "partner": "cn2"
+      }
+    },
+    {
+      "id": "cn2",
+      "type": "connector",
+      "name": "A",
+      "properties": {
+        "direction": "out",
+        "partner": "cn1"
+      }
+    },
+    {
+      "id": "cn3",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "in",
+        "partner": "cn4"
+      }
+    },
+    {
+      "id": "cn4",
+      "type": "connector",
+      "name": "B",
+      "properties": {
+        "direction": "out",
+        "partner": "cn3"
+      }
+    },
+    {
+      "id": "cn5",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "in",
+        "partner": "cn6"
+      }
+    },
+    {
+      "id": "cn6",
+      "type": "connector",
+      "name": "C",
+      "properties": {
+        "direction": "out",
+        "partner": "cn5"
+      }
+    },
+    {
+      "id": "cn7",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "in",
+        "partner": "cn8"
+      }
+    },
+    {
+      "id": "cn8",
+      "type": "connector",
+      "name": "D",
+      "properties": {
+        "direction": "out",
+        "partner": "cn7"
+      }
+    },
+    {
+      "id": "cn9",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "in",
+        "partner": "cn10"
+      }
+    },
+    {
+      "id": "cn10",
+      "type": "connector",
+      "name": "E",
+      "properties": {
+        "direction": "out",
+        "partner": "cn9"
+      }
+    },
+    {
+      "id": "cn11",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "in",
+        "partner": "cn12"
+      }
+    },
+    {
+      "id": "cn12",
+      "type": "connector",
+      "name": "F",
+      "properties": {
+        "direction": "out",
+        "partner": "cn11"
+      }
+    },
+    {
+      "id": "cn13",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "in",
+        "partner": "cn14"
+      }
+    },
+    {
+      "id": "cn14",
+      "type": "connector",
+      "name": "G",
+      "properties": {
+        "direction": "out",
+        "partner": "cn13"
+      }
+    },
+    {
+      "id": "cn15",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "in",
+        "partner": "cn16"
+      }
+    },
+    {
+      "id": "cn16",
+      "type": "connector",
+      "name": "H",
+      "properties": {
+        "direction": "out",
+        "partner": "cn15"
+      }
+    },
+    {
+      "id": "cn17",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "in",
+        "partner": "cn18"
+      }
+    },
+    {
+      "id": "cn18",
+      "type": "connector",
+      "name": "I",
+      "properties": {
+        "direction": "out",
+        "partner": "cn17"
+      }
+    },
+    {
+      "id": "cn19",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "in",
+        "partner": "cn20"
+      }
+    },
+    {
+      "id": "cn20",
+      "type": "connector",
+      "name": "J",
+      "properties": {
+        "direction": "out",
+        "partner": "cn19"
+      }
     }
   ],
   "connections": [
@@ -290,46 +470,6 @@
     },
     {
       "from": {
-        "node": "in_pv",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_press_start",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_pv",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_press_stop",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_pv",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sump_start",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "in_pv",
-        "port": "value"
-      },
-      "to": {
-        "node": "cmp_sump_stop",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "rd_mode_down",
         "port": "value"
       },
@@ -400,32 +540,12 @@
     },
     {
       "from": {
-        "node": "rng_sensor",
-        "port": "inRange"
-      },
-      "to": {
-        "node": "gate_demand_set",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "sel_stop_cond",
         "port": "out"
       },
       "to": {
         "node": "gate_demand_reset",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "rng_sensor",
-        "port": "outOfRange"
-      },
-      "to": {
-        "node": "gate_demand_reset",
-        "port": "b"
       }
     },
     {
@@ -526,16 +646,6 @@
       "to": {
         "node": "gate_auto_demand",
         "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "latch_process_demand",
-        "port": "Q"
-      },
-      "to": {
-        "node": "gate_auto_demand",
-        "port": "b"
       }
     },
     {
@@ -610,16 +720,6 @@
     },
     {
       "from": {
-        "node": "rng_sensor",
-        "port": "outOfRange"
-      },
-      "to": {
-        "node": "gate_any_fault",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_any_fault",
         "port": "out"
       },
@@ -640,16 +740,6 @@
     },
     {
       "from": {
-        "node": "gate_demand_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "edge_demand_fall",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
         "node": "edge_demand_fall",
         "port": "Q"
       },
@@ -670,16 +760,6 @@
     },
     {
       "from": {
-        "node": "gate_demand_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_demand_permitted",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
         "node": "not_resting",
         "port": "out"
       },
@@ -730,26 +810,6 @@
     },
     {
       "from": {
-        "node": "gate_run_active",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_pump_final",
-        "port": "a"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_safety_ok",
-        "port": "out"
-      },
-      "to": {
-        "node": "gate_pump_final",
-        "port": "b"
-      }
-    },
-    {
-      "from": {
         "node": "gate_pump_final",
         "port": "out"
       },
@@ -760,31 +820,11 @@
     },
     {
       "from": {
-        "node": "latch_alarm",
-        "port": "Q"
-      },
-      "to": {
-        "node": "out_alarm",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
         "node": "gate_pump_final",
         "port": "out"
       },
       "to": {
         "node": "out_running",
-        "port": "value"
-      }
-    },
-    {
-      "from": {
-        "node": "gate_auto_valid",
-        "port": "out"
-      },
-      "to": {
-        "node": "out_auto",
         "port": "value"
       }
     },
@@ -816,6 +856,246 @@
       "to": {
         "node": "gate_safety_ok",
         "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_pv",
+        "port": "value"
+      },
+      "to": {
+        "node": "cn1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_press_start",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_press_stop",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_sump_start",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cn2",
+        "port": "out"
+      },
+      "to": {
+        "node": "cmp_sump_stop",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "inRange"
+      },
+      "to": {
+        "node": "cn3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn4",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_demand_set",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "cn5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn6",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_demand_reset",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_process_demand",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn8",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_auto_demand",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "cn9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn10",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_any_fault",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_demand_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "edge_demand_fall",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "cn12",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_demand_permitted",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run_active",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn14",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_pump_final",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_safety_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn16",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_pump_final",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_alarm",
+        "port": "Q"
+      },
+      "to": {
+        "node": "cn17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn18",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_alarm",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_auto_valid",
+        "port": "out"
+      },
+      "to": {
+        "node": "cn19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "cn20",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_auto",
+        "port": "value"
       }
     }
   ],
@@ -886,221 +1166,301 @@
   "ui": {
     "nodes": {
       "cmp_mode_conflict": {
-        "x": 2478,
-        "y": 834
+        "x": 294,
+        "y": 1257
       },
       "cmp_press_start": {
-        "x": 604,
+        "x": 160,
         "y": 167
       },
       "cmp_press_stop": {
-        "x": 604,
+        "x": 160,
         "y": 510
       },
       "cmp_sump_start": {
-        "x": 604,
+        "x": 160,
         "y": 46
       },
       "cmp_sump_stop": {
-        "x": 604,
+        "x": 160,
         "y": 389
       },
-      "edge_demand_fall": {
-        "x": 3852,
-        "y": 941
+      "cn1": {
+        "x": 1628,
+        "y": 46
       },
-      "edge_demand_rise": {
-        "x": 4872,
-        "y": 919
-      },
-      "gate_alarm_or_fault": {
-        "x": 1644,
-        "y": 789
-      },
-      "gate_any_fault": {
-        "x": 1124,
-        "y": 789
-      },
-      "gate_auto_demand": {
-        "x": 3276,
-        "y": 807
-      },
-      "gate_auto_valid": {
-        "x": 3014,
-        "y": 790
-      },
-      "gate_demand_active": {
-        "x": 3534,
-        "y": 849
-      },
-      "gate_demand_permitted": {
-        "x": 4614,
+      "cn10": {
+        "x": 416,
         "y": 902
       },
+      "cn11": {
+        "x": 1612,
+        "y": 1304
+      },
+      "cn12": {
+        "x": 24,
+        "y": 1647
+      },
+      "cn13": {
+        "x": 1954,
+        "y": 1627
+      },
+      "cn14": {
+        "x": 1738,
+        "y": 805
+      },
+      "cn15": {
+        "x": 1580,
+        "y": 849
+      },
+      "cn16": {
+        "x": 1738,
+        "y": 859
+      },
+      "cn17": {
+        "x": 1072,
+        "y": 922
+      },
+      "cn18": {
+        "x": 1738,
+        "y": 1008
+      },
+      "cn19": {
+        "x": 1100,
+        "y": 1185
+      },
+      "cn2": {
+        "x": 24,
+        "y": 315
+      },
+      "cn20": {
+        "x": 2102,
+        "y": 1008
+      },
+      "cn3": {
+        "x": 1890,
+        "y": 74
+      },
+      "cn4": {
+        "x": 564,
+        "y": 295
+      },
+      "cn5": {
+        "x": 1890,
+        "y": 128
+      },
+      "cn6": {
+        "x": 564,
+        "y": 490
+      },
+      "cn7": {
+        "x": 1212,
+        "y": 346
+      },
+      "cn8": {
+        "x": 960,
+        "y": 1282
+      },
+      "cn9": {
+        "x": 1890,
+        "y": 182
+      },
+      "edge_demand_fall": {
+        "x": 152,
+        "y": 1650
+      },
+      "edge_demand_rise": {
+        "x": 1184,
+        "y": 1633
+      },
+      "gate_alarm_or_fault": {
+        "x": 1072,
+        "y": 816
+      },
+      "gate_any_fault": {
+        "x": 548,
+        "y": 842
+      },
+      "gate_auto_demand": {
+        "x": 1100,
+        "y": 1239
+      },
+      "gate_auto_valid": {
+        "x": 830,
+        "y": 1176
+      },
+      "gate_demand_active": {
+        "x": 1358,
+        "y": 1282
+      },
+      "gate_demand_permitted": {
+        "x": 926,
+        "y": 1614
+      },
       "gate_demand_reset": {
-        "x": 1136,
-        "y": 323
+        "x": 700,
+        "y": 390
       },
       "gate_demand_set": {
-        "x": 1136,
-        "y": 213
+        "x": 700,
+        "y": 253
       },
       "gate_manual_run_cmd": {
-        "x": 3276,
-        "y": 913
+        "x": 1100,
+        "y": 1345
       },
       "gate_manual_valid": {
-        "x": 3014,
-        "y": 896
+        "x": 830,
+        "y": 1336
       },
       "gate_pump_final": {
-        "x": 5702,
-        "y": 785
+        "x": 1866,
+        "y": 800
       },
       "gate_raw_faults": {
-        "x": 866,
-        "y": 772
+        "x": 286,
+        "y": 796
       },
       "gate_run_active": {
-        "x": 5388,
-        "y": 883
+        "x": 1700,
+        "y": 1602
       },
       "gate_safety_ok": {
-        "x": 1898,
-        "y": 790
-      },
-      "in_auto": {
-        "x": 2208,
-        "y": 770
-      },
-      "in_dry_run": {
-        "x": 604,
-        "y": 705
-      },
-      "in_manual": {
-        "x": 2208,
-        "y": 871
-      },
-      "in_manual_start": {
-        "x": 2208,
-        "y": 972
-      },
-      "in_overload": {
-        "x": 604,
-        "y": 806
-      },
-      "in_pv": {
-        "x": 24,
-        "y": 345
-      },
-      "in_reset": {
-        "x": 604,
-        "y": 907
-      },
-      "latch_alarm": {
-        "x": 1386,
+        "x": 1326,
         "y": 822
       },
+      "in_auto": {
+        "x": 24,
+        "y": 1195
+      },
+      "in_dry_run": {
+        "x": 24,
+        "y": 735
+      },
+      "in_manual": {
+        "x": 24,
+        "y": 1296
+      },
+      "in_manual_start": {
+        "x": 24,
+        "y": 1397
+      },
+      "in_overload": {
+        "x": 24,
+        "y": 836
+      },
+      "in_pv": {
+        "x": 1370,
+        "y": 47
+      },
+      "in_reset": {
+        "x": 24,
+        "y": 937
+      },
+      "latch_alarm": {
+        "x": 810,
+        "y": 874
+      },
       "latch_process_demand": {
-        "x": 1394,
-        "y": 256
+        "x": 958,
+        "y": 319
       },
       "not_mode_conflict": {
-        "x": 2744,
-        "y": 853
+        "x": 560,
+        "y": 1270
       },
       "not_resting": {
-        "x": 4360,
-        "y": 933
+        "x": 668,
+        "y": 1649
       },
       "out_alarm": {
-        "x": 6200,
-        "y": 720
+        "x": 1862,
+        "y": 971
       },
       "out_auto": {
-        "x": 5702,
-        "y": 956
+        "x": 2226,
+        "y": 971
       },
       "out_pump": {
-        "x": 5960,
-        "y": 720
+        "x": 2124,
+        "y": 735
       },
       "out_running": {
-        "x": 5960,
-        "y": 821
+        "x": 2124,
+        "y": 836
       },
       "rd_mode_down": {
-        "x": 604,
+        "x": 160,
         "y": 288
       },
       "rng_sensor": {
-        "x": 278,
-        "y": 360
+        "x": 1628,
+        "y": 100
       },
       "sel_start_cond": {
-        "x": 878,
-        "y": 157
+        "x": 434,
+        "y": 154
       },
       "sel_stop_cond": {
-        "x": 878,
-        "y": 355
+        "x": 434,
+        "y": 349
       },
       "timer_min_rest": {
-        "x": 4106,
-        "y": 926
+        "x": 410,
+        "y": 1641
       },
       "timer_min_run": {
-        "x": 5130,
-        "y": 907
+        "x": 1442,
+        "y": 1623
       }
     },
     "groups": [
       {
         "id": "grp_1",
         "label": "Sensor check",
-        "x": 0,
-        "y": 299,
-        "width": 482,
-        "height": 185
+        "x": 1346,
+        "y": 0,
+        "width": 618,
+        "height": 234
       },
       {
         "id": "grp_2",
         "label": "Process demand (start/stop levels)",
-        "x": 580,
+        "x": 0,
         "y": 0,
-        "width": 1018,
+        "width": 1286,
         "height": 629
       },
       {
         "id": "grp_3",
         "label": "Hand-Off-Auto mode",
-        "x": 2184,
-        "y": 724,
-        "width": 1554,
-        "height": 347
+        "x": 0,
+        "y": 1130,
+        "width": 1686,
+        "height": 366
       },
       {
         "id": "grp_4",
         "label": "Faults and alarm latch",
-        "x": 580,
-        "y": 659,
-        "width": 1522,
+        "x": 0,
+        "y": 689,
+        "width": 1654,
         "height": 347
       },
       {
         "id": "grp_5",
         "label": "Anti-short-cycle (min rest / min run)",
-        "x": 3828,
-        "y": 837,
-        "width": 1764,
-        "height": 208
+        "x": 0,
+        "y": 1556,
+        "width": 2028,
+        "height": 204
       },
       {
         "id": "grp_6",
         "label": "Outputs",
-        "x": 5678,
-        "y": 674,
-        "width": 726,
+        "x": 1714,
+        "y": 689,
+        "width": 716,
         "height": 381
       }
     ]
