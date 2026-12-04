@@ -1,6 +1,9 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "piezo-double-beep",
+  "targets": [
+    "atmega2560-mega"
+  ],
   "tasks": [
     {
       "name": "Main",
@@ -9,15 +12,13 @@
   ],
   "nodes": [
     {
-      "id": "always",
-      "type": "variable-read",
-      "name": "Always"
-    },
-    {
       "id": "window",
       "type": "ton",
       "properties": {
         "presetTime": "300"
+      },
+      "inputs": {
+        "IN": "true"
       }
     },
     {
@@ -30,6 +31,9 @@
       "properties": {
         "timeHigh": "100",
         "timeLow": "100"
+      },
+      "inputs": {
+        "IN": "true"
       }
     },
     {
@@ -37,20 +41,14 @@
       "type": "and"
     },
     {
-      "id": "hzOn",
-      "type": "variable-read",
-      "name": "AlarmHz"
-    },
-    {
-      "id": "hzOff",
-      "type": "variable-read",
-      "name": "Silent"
-    },
-    {
       "id": "pick",
       "type": "select",
       "properties": {
         "type": "float32"
+      },
+      "inputs": {
+        "whenFalse": "0",
+        "whenTrue": "2700"
       }
     },
     {
@@ -64,6 +62,9 @@
       "properties": {
         "timeHigh": "500",
         "timeLow": "500"
+      },
+      "inputs": {
+        "IN": "true"
       }
     },
     {
@@ -73,36 +74,6 @@
     }
   ],
   "connections": [
-    {
-      "from": {
-        "node": "always",
-        "port": "value"
-      },
-      "to": {
-        "node": "window",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "always",
-        "port": "value"
-      },
-      "to": {
-        "node": "pulses",
-        "port": "IN"
-      }
-    },
-    {
-      "from": {
-        "node": "always",
-        "port": "value"
-      },
-      "to": {
-        "node": "heartbeat",
-        "port": "IN"
-      }
-    },
     {
       "from": {
         "node": "window",
@@ -145,26 +116,6 @@
     },
     {
       "from": {
-        "node": "hzOn",
-        "port": "value"
-      },
-      "to": {
-        "node": "pick",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "hzOff",
-        "port": "value"
-      },
-      "to": {
-        "node": "pick",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
         "node": "pick",
         "port": "out"
       },
@@ -184,23 +135,6 @@
       }
     }
   ],
-  "variables": [
-    {
-      "name": "Always",
-      "type": "bool",
-      "initial": "true"
-    },
-    {
-      "name": "AlarmHz",
-      "type": "float32",
-      "initial": "2700"
-    },
-    {
-      "name": "Silent",
-      "type": "float32",
-      "initial": "0"
-    }
-  ],
   "hardware": [
     {
       "logical": "Buzzer",
@@ -216,49 +150,37 @@
   ],
   "ui": {
     "nodes": {
-      "always": {
-        "x": 40,
-        "y": 120
-      },
       "buzzer": {
-        "x": 1000,
-        "y": 200
+        "x": 1020,
+        "y": 63
       },
       "gate": {
-        "x": 620,
-        "y": 120
+        "x": 512,
+        "y": 66
       },
       "heartbeat": {
-        "x": 240,
-        "y": 460
-      },
-      "hzOff": {
-        "x": 620,
-        "y": 340
-      },
-      "hzOn": {
-        "x": 620,
-        "y": 260
+        "x": 0,
+        "y": 256
       },
       "led": {
-        "x": 460,
-        "y": 460
+        "x": 254,
+        "y": 256
       },
       "notDone": {
-        "x": 440,
-        "y": 40
+        "x": 254,
+        "y": 15
       },
       "pick": {
-        "x": 820,
-        "y": 200
+        "x": 766,
+        "y": 58
       },
       "pulses": {
-        "x": 240,
-        "y": 200
+        "x": 254,
+        "y": 101
       },
       "window": {
-        "x": 240,
-        "y": 40
+        "x": 0,
+        "y": 0
       }
     }
   }

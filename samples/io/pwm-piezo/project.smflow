@@ -1,6 +1,9 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "pwm-piezo",
+  "targets": [
+    "atmega2560-mega"
+  ],
   "tasks": [
     {
       "name": "Main",
@@ -19,14 +22,12 @@
       "name": "Drive"
     },
     {
-      "id": "pitch",
-      "type": "variable-read",
-      "name": "AlarmHz"
-    },
-    {
       "id": "buzzer",
       "type": "tone-output",
-      "name": "Buzzer"
+      "name": "Buzzer",
+      "inputs": {
+        "value": "2700"
+      }
     }
   ],
   "connections": [
@@ -39,23 +40,6 @@
         "node": "drive",
         "port": "value"
       }
-    },
-    {
-      "from": {
-        "node": "pitch",
-        "port": "value"
-      },
-      "to": {
-        "node": "buzzer",
-        "port": "value"
-      }
-    }
-  ],
-  "variables": [
-    {
-      "name": "AlarmHz",
-      "type": "float32",
-      "initial": "2700"
     }
   ],
   "hardware": [
@@ -80,20 +64,16 @@
   "ui": {
     "nodes": {
       "buzzer": {
-        "x": 320,
-        "y": 200
+        "x": 0,
+        "y": 135
       },
       "drive": {
-        "x": 320,
-        "y": 60
-      },
-      "pitch": {
-        "x": 60,
-        "y": 200
+        "x": 254,
+        "y": 0
       },
       "speed": {
-        "x": 60,
-        "y": 60
+        "x": 0,
+        "y": 0
       }
     }
   }

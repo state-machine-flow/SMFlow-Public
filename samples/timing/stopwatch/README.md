@@ -16,7 +16,7 @@ guarantee.
 
 - **Toggle** turns a press into a state. Its `CLK` sees the raw button, and it flips on the
   false-to-true edge, so holding the button does nothing extra.
-- **Select** turns that state into a number: `OneTenth` (1) while running, `Zero` while stopped. It
+- **Select** turns that state into a number: 1 while running, 0 while stopped. It
   feeds an **Update Variable** set to *add*, which is the only way to accumulate into a variable
   atomically.
 - **Clear** does two things at once. It is wired to the Toggle's `R`, which is reset-dominant — `Q`
@@ -25,8 +25,8 @@ guarantee.
   exactly zero. Subtracting what was just read is how a graph zeroes a variable without a second
   writer racing the first.
 
-There is no constant node, so the two literals the Selects need come from declared variables:
-`OneTenth` (1) and `Zero` (0).
+The literals the Selects need (1 and 0) are typed straight onto their `whenTrue` / `whenFalse`
+inputs as inline constants, so no wire or extra node is needed for them.
 
 `Running` mirrors the Toggle's state so it can be asserted in a test or watched in the simulator.
 

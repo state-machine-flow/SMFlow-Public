@@ -5,10 +5,11 @@ on D8 driving a passive piezo.
 
 ```
 Speed (analog-input, A0) ──────────────► Drive  (pwm-output,  D6)
-AlarmHz (variable, 2700) ──────────────► Buzzer (tone-output, D8)
+                      2700 (inline) ──► Buzzer (tone-output, D8)
 ```
 
-Four nodes, which builds on the free tier.
+Three nodes, which builds on the free tier. The 2700 Hz pitch is an inline constant typed onto the
+Buzzer's `value` input.
 
 ## Wiring
 

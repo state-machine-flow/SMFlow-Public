@@ -1,5 +1,5 @@
 {
-  "formatVersion": 6,
+  "formatVersion": 7,
   "name": "heltec-lora-transmitter-ack",
   "target": "heltec-lora32-v3",
   "targets": [
@@ -37,20 +37,14 @@
       "comment": "Converts the debounced button press into a single-scan pulse, so a held button registers exactly once."
     },
     {
-      "id": "read_one",
-      "type": "variable-read",
-      "name": "One"
-    },
-    {
-      "id": "read_zero",
-      "type": "variable-read",
-      "name": "Zero"
-    },
-    {
       "id": "inc",
       "type": "select",
       "properties": {
         "type": "int32"
+      },
+      "inputs": {
+        "whenFalse": "0",
+        "whenTrue": "1"
       }
     },
     {
@@ -109,15 +103,13 @@
       }
     },
     {
-      "id": "rxen",
-      "type": "variable-read",
-      "name": "RadioEnable"
-    },
-    {
       "id": "rx",
       "type": "sx1262-rx",
       "name": "Radio",
-      "comment": "Receives the ack on the SAME \u0027Radio\u0027 peripheral that tx sends on - the SX1262 is half-duplex, so it listens after the send rather than at the same time. \u0027payload\u0027 is the ack bytes; \u0027rssi\u0027 is the ack\u0027s signal strength, shown so you can judge the return link quality."
+      "comment": "Receives the ack on the SAME \u0027Radio\u0027 peripheral that tx sends on - the SX1262 is half-duplex, so it listens after the send rather than at the same time. \u0027payload\u0027 is the ack bytes; \u0027rssi\u0027 is the ack\u0027s signal strength, shown so you can judge the return link quality.",
+      "inputs": {
+        "enable": "true"
+      }
     },
     {
       "id": "ackunp",
@@ -210,26 +202,6 @@
     },
     {
       "from": {
-        "node": "read_one",
-        "port": "value"
-      },
-      "to": {
-        "node": "inc",
-        "port": "whenTrue"
-      }
-    },
-    {
-      "from": {
-        "node": "read_zero",
-        "port": "value"
-      },
-      "to": {
-        "node": "inc",
-        "port": "whenFalse"
-      }
-    },
-    {
-      "from": {
         "node": "inc",
         "port": "out"
       },
@@ -310,16 +282,6 @@
     },
     {
       "from": {
-        "node": "rxen",
-        "port": "value"
-      },
-      "to": {
-        "node": "rx",
-        "port": "enable"
-      }
-    },
-    {
-      "from": {
         "node": "rx",
         "port": "payload"
       },
@@ -375,21 +337,6 @@
       "type": "int32",
       "initial": "0",
       "persistence": "retained"
-    },
-    {
-      "name": "One",
-      "type": "int32",
-      "initial": "1"
-    },
-    {
-      "name": "Zero",
-      "type": "int32",
-      "initial": "0"
-    },
-    {
-      "name": "RadioEnable",
-      "type": "bool",
-      "initial": "true"
     }
   ],
   "hardware": [
@@ -423,115 +370,103 @@
   "ui": {
     "nodes": {
       "accumulate": {
-        "x": 618.6292159999997,
-        "y": 178.34538399999994
+        "x": 1080,
+        "y": 294
       },
       "ackfmt": {
-        "x": 796.7879199999999,
-        "y": 688.8730480000003
+        "x": 540,
+        "y": 779
       },
       "ackoled": {
-        "x": 1053.6173119999992,
-        "y": 673.439256
+        "x": 798,
+        "y": 769
       },
       "ackunp": {
-        "x": 564.2119199999997,
-        "y": 659.5050480000002
+        "x": 282,
+        "y": 769
       },
       "btn": {
-        "x": 40,
-        "y": 60
+        "x": 24,
+        "y": 261
       },
       "btn_edge": {
-        "x": 488.4319999999995,
-        "y": 41.60799999999998
+        "x": 548,
+        "y": 303
       },
       "builder": {
-        "x": 563.3508479999999,
-        "y": 304.47975199999985
+        "x": 286,
+        "y": 382
       },
       "debounce": {
-        "x": 266.15199999999993,
-        "y": 41.60800000000005
+        "x": 286,
+        "y": 261
       },
       "doc_overview": {
-        "x": 1.1707902399998034,
-        "y": -128.7252601599996
+        "x": 0,
+        "y": 0
       },
       "fmt": {
-        "x": 567.8134800000012,
-        "y": 445.56021599999997
+        "x": 286,
+        "y": 483
       },
       "inc": {
-        "x": 322.87934399999966,
-        "y": 216.72464799999983
+        "x": 818,
+        "y": 301
       },
       "led": {
-        "x": 1137.2159999999994,
-        "y": 17.135999999999996
+        "x": 1080,
+        "y": 423
       },
       "n1": {
-        "x": 22.799999999999983,
-        "y": 132.79999999999998
+        "x": 0,
+        "y": 0
       },
       "oled": {
-        "x": 1068.0032800000006,
-        "y": 427.86787200000015
+        "x": 1080,
+        "y": 524
       },
       "read_count": {
-        "x": 260,
-        "y": 380
-      },
-      "read_one": {
-        "x": 40,
-        "y": 200
-      },
-      "read_zero": {
-        "x": 40,
-        "y": 320
+        "x": 24,
+        "y": 432
       },
       "rssifmt": {
-        "x": 817.1159199999997,
-        "y": 834.3610480000002
+        "x": 282,
+        "y": 890
       },
       "rssioled": {
-        "x": 1055.1854719999997,
-        "y": 839.8892960000001
+        "x": 798,
+        "y": 910
       },
       "rx": {
-        "x": 287.11591999999973,
-        "y": 704.3610480000002
-      },
-      "rxen": {
-        "x": 27.115919999999733,
-        "y": 724.3610480000002
+        "x": 24,
+        "y": 810
       },
       "save": {
-        "x": 893.3198079999988,
-        "y": 15.187103999999977
+        "x": 818,
+        "y": 160
       },
       "tx": {
-        "x": 899.5430959999991,
-        "y": 146.89053600000003
+        "x": 818,
+        "y": 442
       }
     },
     "groups": [
       {
         "id": "g1",
         "label": "Receive ACK",
-        "x": 3.1159199999997327,
-        "y": 621.5050480000002,
-        "width": 1332.7276639999998,
-        "height": 380.05534399999976,
+        "x": 0,
+        "y": 723,
+        "width": 1002,
+        "height": 326,
         "task": "Main"
       },
       {
         "id": "g2",
         "label": "Send Count",
-        "x": 2.799999999999983,
-        "y": -22.799999999999997,
-        "width": 1334.5454720000002,
-        "height": 632.6081279999997,
+        "x": 0,
+        "y": 114,
+        "width": 1284,
+        "height": 549,
         "task": "Main"
       }
     ]

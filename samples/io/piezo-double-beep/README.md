@@ -4,18 +4,19 @@ Two short beeps at power-up, then silence. The kind of confirmation chime a pane
 comes up healthy.
 
 ```
-                 ┌─► TON 300ms ─► NOT ──┐
-Always (true) ───┤                      ├─► AND ─► cond ┐
-                 └─► Blink 100/100 ─────┘               │
-                                                        ▼
-                          AlarmHz (2700) ─► whenTrue  ┌────────┐
-                          Silent  (0)    ─► whenFalse │ Select │─► Buzzer (tone-output, D6)
-                                                      └────────┘
+true ─► TON 300ms ─► NOT ──┐
+                           ├─► AND ─► cond ┐
+true ─► Blink 100/100 ─────┘               │
+                                           ▼
+                        whenTrue  = 2700 ┌────────┐
+                        whenFalse = 0    │ Select │─► Buzzer (tone-output, D6)
+                                         └────────┘
 
-Always (true) ─────────► Blink 500/500 ───────────────────────► Heartbeat (D13, onboard LED)
+true ─► Blink 500/500 ───────────────────────────► Heartbeat (D13, onboard LED)
 ```
 
-Eleven nodes, which builds on the free tier.
+Eight nodes, which builds on the free tier. The `true` enables and the two frequencies are inline
+constants typed onto the node inputs, so no variables or extra nodes are needed to supply them.
 
 ## Wiring
 

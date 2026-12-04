@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "heltec-lora-receiver-ack",
   "target": "heltec-lora32-v3",
   "targets": [
@@ -20,7 +20,10 @@
     {
       "id": "n1",
       "type": "sx1262-rx",
-      "name": "lora"
+      "name": "lora",
+      "inputs": {
+        "enable": "true"
+      }
     },
     {
       "id": "n3",
@@ -28,11 +31,6 @@
       "properties": {
         "schema": "pressCount:int32:be"
       }
-    },
-    {
-      "id": "en",
-      "type": "variable-read",
-      "name": "RadioEnable"
     },
     {
       "id": "fmt",
@@ -94,6 +92,9 @@
       "type": "counter",
       "properties": {
         "presetCount": "1000"
+      },
+      "inputs": {
+        "R": "false"
       }
     },
     {
@@ -114,11 +115,6 @@
       }
     },
     {
-      "id": "ackrst",
-      "type": "variable-read",
-      "name": "AckReset"
-    },
-    {
       "id": "doc_overview",
       "type": "comment",
       "name": "What this shows",
@@ -134,16 +130,6 @@
       "to": {
         "node": "n3",
         "port": "payload"
-      }
-    },
-    {
-      "from": {
-        "node": "en",
-        "port": "value"
-      },
-      "to": {
-        "node": "n1",
-        "port": "enable"
       }
     },
     {
@@ -245,28 +231,6 @@
         "node": "ackoled",
         "port": "text"
       }
-    },
-    {
-      "from": {
-        "node": "ackrst",
-        "port": "value"
-      },
-      "to": {
-        "node": "ackcnt",
-        "port": "R"
-      }
-    }
-  ],
-  "variables": [
-    {
-      "name": "RadioEnable",
-      "type": "bool",
-      "initial": "true"
-    },
-    {
-      "name": "AckReset",
-      "type": "bool",
-      "initial": "false"
     }
   ],
   "hardware": [],
@@ -283,64 +247,56 @@
   "ui": {
     "nodes": {
       "ackbuild": {
-        "x": 564.6851200000001,
-        "y": 342.14191999999986
+        "x": 528,
+        "y": 252
       },
       "ackcnt": {
-        "x": 1169.01728,
-        "y": 319.88759999999974
+        "x": 1056,
+        "y": 234
       },
       "ackfmt": {
-        "x": 1409.01728,
-        "y": 319.88759999999974
+        "x": 1318,
+        "y": 255
       },
       "ackoled": {
-        "x": 1649.01728,
-        "y": 319.88759999999974
-      },
-      "ackrst": {
-        "x": 883.2249600000002,
-        "y": 482.14191999999963
+        "x": 1580,
+        "y": 255
       },
       "acktx": {
-        "x": 875.0501599999999,
-        "y": 305.7439999999999
+        "x": 794,
+        "y": 212
       },
       "doc_overview": {
-        "x": 40,
-        "y": 360
-      },
-      "en": {
-        "x": 42.29600000000025,
-        "y": 118.58399999999992
+        "x": 0,
+        "y": 0
       },
       "fmt": {
-        "x": 821.2799200000004,
-        "y": 73.29447999999998
+        "x": 528,
+        "y": 149
       },
       "n1": {
-        "x": 274.0000000000001,
-        "y": 116.00000000000003
+        "x": 0,
+        "y": 217
       },
       "n10": {
-        "x": 1105.50384,
-        "y": 637.1296800000001
+        "x": 1580,
+        "y": 396
       },
       "n3": {
-        "x": 572.44912,
-        "y": 71.08927999999997
+        "x": 262,
+        "y": 177
       },
       "n6": {
-        "x": 554.02664,
-        "y": 636.6743200000001
+        "x": 262,
+        "y": 300
       },
       "n8": {
-        "x": 52.400000000000006,
-        "y": 136.00000000000009
+        "x": 0,
+        "y": 0
       },
       "n9": {
-        "x": 1116.33256,
-        "y": 51.721119999999914
+        "x": 1580,
+        "y": 114
       }
     }
   }

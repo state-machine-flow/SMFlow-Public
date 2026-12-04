@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "opta-relay-toggle",
   "target": "opta",
   "targets": [
@@ -14,19 +14,16 @@
   ],
   "nodes": [
     {
-      "id": "enable",
-      "type": "variable-read",
-      "name": "Enable",
-      "comment": "Always true (nothing writes it), so the blinker runs. The blink IN input is required and this is the constant that satisfies it."
-    },
-    {
       "id": "blink",
       "type": "blink",
       "properties": {
         "timeHigh": "1000",
         "timeLow": "1000"
       },
-      "comment": "0.5 Hz square wave (1000 ms high, 1000 ms low). Its pause input is left open for now, so it never pauses. The button we add later wires into pause."
+      "comment": "0.5 Hz square wave (1000 ms high, 1000 ms low). Its pause input is left open for now, so it never pauses. The button we add later wires into pause.",
+      "inputs": {
+        "IN": "true"
+      }
     },
     {
       "id": "invert",
@@ -56,52 +53,106 @@
   ],
   "connections": [
     {
-      "from": { "node": "enable", "port": "value" },
-      "to": { "node": "blink", "port": "IN" }
+      "from": {
+        "node": "blink",
+        "port": "Q"
+      },
+      "to": {
+        "node": "relay1",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "blink", "port": "Q" },
-      "to": { "node": "relay1", "port": "value" }
+      "from": {
+        "node": "blink",
+        "port": "Q"
+      },
+      "to": {
+        "node": "relay3",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "blink", "port": "Q" },
-      "to": { "node": "relay3", "port": "value" }
+      "from": {
+        "node": "blink",
+        "port": "Q"
+      },
+      "to": {
+        "node": "invert",
+        "port": "in"
+      }
     },
     {
-      "from": { "node": "blink", "port": "Q" },
-      "to": { "node": "invert", "port": "in" }
+      "from": {
+        "node": "invert",
+        "port": "out"
+      },
+      "to": {
+        "node": "relay2",
+        "port": "value"
+      }
     },
     {
-      "from": { "node": "invert", "port": "out" },
-      "to": { "node": "relay2", "port": "value" }
-    },
-    {
-      "from": { "node": "invert", "port": "out" },
-      "to": { "node": "relay4", "port": "value" }
-    }
-  ],
-  "variables": [
-    {
-      "name": "Enable",
-      "type": "bool",
-      "initial": "true"
+      "from": {
+        "node": "invert",
+        "port": "out"
+      },
+      "to": {
+        "node": "relay4",
+        "port": "value"
+      }
     }
   ],
   "hardware": [
-    { "logical": "Relay1", "direction": "output", "type": "bool" },
-    { "logical": "Relay2", "direction": "output", "type": "bool" },
-    { "logical": "Relay3", "direction": "output", "type": "bool" },
-    { "logical": "Relay4", "direction": "output", "type": "bool" }
+    {
+      "logical": "Relay1",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Relay2",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Relay3",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "Relay4",
+      "direction": "output",
+      "type": "bool"
+    }
   ],
   "ui": {
     "nodes": {
-      "enable": { "x": 20, "y": 160 },
-      "blink": { "x": 240, "y": 160, "commentExpanded": true },
-      "invert": { "x": 540, "y": 300, "commentExpanded": true },
-      "relay1": { "x": 820, "y": 40 },
-      "relay3": { "x": 820, "y": 130 },
-      "relay2": { "x": 820, "y": 240 },
-      "relay4": { "x": 820, "y": 330 }
+      "blink": {
+        "x": 0,
+        "y": 131,
+        "commentExpanded": true
+      },
+      "invert": {
+        "x": 262,
+        "y": 227,
+        "commentExpanded": true
+      },
+      "relay1": {
+        "x": 528,
+        "y": 0
+      },
+      "relay2": {
+        "x": 528,
+        "y": 202
+      },
+      "relay3": {
+        "x": 528,
+        "y": 101
+      },
+      "relay4": {
+        "x": 528,
+        "y": 303
+      }
     }
   }
 }

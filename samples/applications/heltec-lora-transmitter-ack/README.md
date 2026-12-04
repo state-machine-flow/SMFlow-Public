@@ -10,7 +10,7 @@ Press the button and:
 
 1. **TON** debounces the physical button input with a 50 ms on-delay filter, rejecting mechanical contact chatter.
 2. **Rising Edge** converts the debounced press into a single-scan pulse, ensuring each physical press registers exactly once even while held.
-3. **Select** chooses `One` (1) over `Zero` (0) during the pulse.
+3. **Select** outputs 1 during the pulse and 0 otherwise — both values are constants typed straight onto its `whenTrue`/`whenFalse` inputs, no variables needed.
 4. **Update Variable** atomically adds 1 to `PressCount`, persisting across power loss via `retained` NVS storage.
 5. **Persist Save** triggers saving the `retained` region on the button press pulse.
 6. **Create Payload** packs the count as a 32-bit big-endian `pressCount` into a `Bytes<256>` buffer.
@@ -20,9 +20,7 @@ Press the button and:
 
 ```
 Button (DI) ──► [IN] TON (50ms) [Q] ──► [IN] Rising Edge [Q] ──┬──► [cond] Select [out] ──► [value] Update Variable ("PressCount", add)
-                                                               │       ▲       ▲
-                                                               │       │       └── [value] Variable Read ("Zero")
-                                                               │       └────────── [value] Variable Read ("One")
+                                                               │   [whenTrue]=1  [whenFalse]=0
                                                                │
                                                                ├──► [trigger] Persist Save ("retained")
                                                                │

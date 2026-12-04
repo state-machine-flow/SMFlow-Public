@@ -11,7 +11,7 @@ pause/resume that freezes the relays in their current state**:
   restart).
 
 ```
-Enable (true) ─▶ IN ┌───────────────┐
+         true ─▶ IN ┌───────────────┐
                     │     Blink     │ Q ──┬─────────────────────▶ Relay1, Relay3
   Input1 ─▶ ┌────────┐ 1000/1000 ms │     │
  (button)   │ Toggle │ Q ─▶ pause   │     └──▶ ┌─────┐
@@ -31,8 +31,8 @@ blinker was to drop its `IN` (enable) input, which *clears* `Q` to false — and
 Relays 2 & 4 then forced those two ON every time. The `pause` input holds the state instead of
 clearing it, so there is no sample-and-hold to build by hand.
 
-`Enable` is a variable held `true` that satisfies Blink's required `IN` input so the blinker runs;
-nothing ever writes it.
+Blink's required `IN` input carries an inline constant `true` (typed directly on the input, no
+wire), so the blinker always runs.
 
 ## Relays & Front-Panel Status LEDs
 
@@ -59,7 +59,7 @@ internal mechanical relay coils will energize and click in sync with the LEDs.
 
 This sample ships in two files so the pause button can be added as a live edit:
 
-1. **`opta-relay-toggle.start.smflow`** — the always-running version: `Enable → Blink → relays`,
+1. **`opta-relay-toggle.start.smflow`** — the always-running version: `Blink (IN = true) → relays`,
    with Blink's `pause` input left open (so it never pauses).
 2. **`opta-relay-toggle.smflow`** — the finished version with the user button.
 
@@ -117,35 +117,36 @@ The entire scan loop body from `application.cpp`:
 ```cpp
 void MainTask(IO& io, State& state)
 {
-    const bool t0 = LoadShared_Enable();
     const bool input1 = io.Input1;
-    const bool t2 = state.s1_latched;
-    const bool t3 = state.s1_previous;
-    const bool t8 = false ? false : input1 && !t3 ? !t2 : t2;   // toggle: the pause flag
+    const bool t1 = state.s1_latched;
+    const bool t2 = state.s1_previous;
+    const bool t7 = false ? false : input1 && !t2 ? !t1 : t1;   // toggle: the pause flag
 
-    state.s1_latched = t8;
+    state.s1_latched = t7;
     state.s1_previous = input1;
-    const uint64_t t9 = Now();
-    const bool t10 = state.s2_running;
-    const uint64_t t11 = state.s2_started;
-    const uint64_t t12 = state.s2_last;
-    const uint64_t t14 = t0 ? (t10 ? t11 : t9) : 0ull;
-    const uint64_t t19 = t0 && t8 && t10 ? t14 + (t9 - t12) : t14;  // paused: carry start forward
-    const uint64_t t22 = (t9 - t19) % (1000ull + 1000ull);
-    const bool t24 = t0 && t22 < 1000ull;                          // Q (high phase)
+    const uint64_t t8 = Now();
+    const bool t9 = state.s2_running;
+    const uint64_t t10 = state.s2_started;
+    const uint64_t t11 = state.s2_last;
+    const uint64_t t13 = true ? (t9 ? t10 : t8) : 0ull;
+    const uint64_t t18 = true && t7 && t9 ? t13 + (t8 - t11) : t13;  // paused: carry start forward
+    const uint64_t t21 = 1000ull + 1000ull != 0 ? (t8 - t18) % (1000ull + 1000ull) : 0;
+    const bool t23 = true && t21 < 1000ull;                          // Q (high phase)
 
-    state.s2_running = t0;
-    state.s2_started = t19;
-    state.s2_last = t9;
-    const bool t26 = !t24;
+    state.s2_running = true;
+    state.s2_started = t18;
+    state.s2_last = t8;
+    const bool t25 = !t23;
 
-    io.Relay1 = t24;
-    io.Relay2 = t26;
-    io.Relay3 = t24;
-    io.Relay4 = t26;
+    io.Relay1 = t23;
+    io.Relay2 = t25;
+    io.Relay3 = t23;
+    io.Relay4 = t25;
+    io.Output1 = !t7;
 }
 ```
 
-The pause lives in `t19`: while the pause flag `t8` is set, the blinker's start time is carried
-forward by the time elapsed since the last scan (`t9 - t12`), so its phase stands still and `Q`
-holds.
+The inline `true` on Blink's `IN` is folded straight into the expressions — there is no load of a
+shared variable. The pause lives in `t18`: while the pause flag `t7` is set, the blinker's start
+time is carried forward by the time elapsed since the last scan (`t8 - t11`), so its phase stands
+still and `Q` holds.

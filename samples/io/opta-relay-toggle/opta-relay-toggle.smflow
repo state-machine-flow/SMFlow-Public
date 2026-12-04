@@ -1,5 +1,5 @@
 {
-  "formatVersion": 5,
+  "formatVersion": 7,
   "name": "opta-relay-toggle",
   "target": "opta",
   "targets": [
@@ -14,19 +14,16 @@
   ],
   "nodes": [
     {
-      "id": "enable",
-      "type": "variable-read",
-      "name": "Enable",
-      "comment": "Always true (nothing writes it), so the blinker runs. The blink IN input is required and this is the constant that satisfies it."
-    },
-    {
       "id": "blink",
       "type": "blink",
       "properties": {
         "timeHigh": "1000",
         "timeLow": "1000"
       },
-      "comment": "0.5 Hz square wave (1000 ms high, 1000 ms low). The button\u0027s toggle drives the pause input: while paused, Q freezes at its current level and the phase stands still, so the relays hold in place and resume mid-cycle."
+      "comment": "0.5 Hz square wave (1000 ms high, 1000 ms low). The button\u0027s toggle drives the pause input: while paused, Q freezes at its current level and the phase stands still, so the relays hold in place and resume mid-cycle.",
+      "inputs": {
+        "IN": "true"
+      }
     },
     {
       "id": "invert",
@@ -75,16 +72,6 @@
     }
   ],
   "connections": [
-    {
-      "from": {
-        "node": "enable",
-        "port": "value"
-      },
-      "to": {
-        "node": "blink",
-        "port": "IN"
-      }
-    },
     {
       "from": {
         "node": "n1",
@@ -176,13 +163,6 @@
       }
     }
   ],
-  "variables": [
-    {
-      "name": "Enable",
-      "type": "bool",
-      "initial": "true"
-    }
-  ],
   "hardware": [
     {
       "logical": "Relay1",
@@ -218,53 +198,48 @@
   "ui": {
     "nodes": {
       "blink": {
-        "x": 420,
-        "y": 110.39999999999998,
-        "commentExpanded": true
-      },
-      "enable": {
-        "x": 20.000000000000057,
-        "y": 48.00000000000006,
+        "x": 512,
+        "y": 148,
         "commentExpanded": true
       },
       "invert": {
-        "x": 664.8000000000001,
-        "y": 270.4,
+        "x": 778,
+        "y": 233,
         "commentExpanded": true
       },
       "n1": {
-        "x": -46.39999999999998,
-        "y": 244.80000000000007,
+        "x": 0,
+        "y": 245,
         "commentExpanded": true
       },
       "n4": {
-        "x": 173.60000000000002,
-        "y": 244.80000000000007,
+        "x": 254,
+        "y": 260,
         "commentExpanded": true
       },
       "n5": {
-        "x": 647.6,
-        "y": 443.19999999999993
+        "x": 1048,
+        "y": 404
       },
       "n6": {
-        "x": 421.20000000000016,
-        "y": 456.80000000000007
+        "x": 512,
+        "y": 333
       },
       "relay1": {
-        "x": 910.4000000000001,
-        "y": 48
+        "x": 1048,
+        "y": 0
       },
       "relay2": {
-        "x": 910.4000000000001,
-        "y": 248
+        "x": 1048,
+        "y": 202
       },
       "relay3": {
-        "x": 910.4000000000001,
-        "y": 138
+        "x": 1048,
+        "y": 101
       },
       "relay4": {
-        "x": 910.4000000000001,
-        "y": 338
+        "x": 1048,
+        "y": 303
       }
     }
   }
