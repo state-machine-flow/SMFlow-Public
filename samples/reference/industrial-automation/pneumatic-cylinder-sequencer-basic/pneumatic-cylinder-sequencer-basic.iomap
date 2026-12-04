@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "project": "pneumatic-cylinder-sequencer-basic",
+  "bindings": {
+    "opta": {
+      "ExtendSolenoid": "RELAY1",
+      "ExtendedSensor": "I5",
+      "RetractSolenoid": "RELAY2",
+      "RetractedSensor": "I4",
+      "StartButton": "I1"
+    },
+    "rp2040-pico": {
+      "ExtendSolenoid": "GP20",
+      "ExtendedSensor": "GP18",
+      "RetractSolenoid": "GP21",
+      "RetractedSensor": "GP17",
+      "StartButton": "GP14"
+    },
+    "simulator": {
+      "ExtendSolenoid": "virtual.ExtendSolenoid",
+      "ExtendedSensor": "virtual.ExtendedSensor",
+      "RetractSolenoid": "virtual.RetractSolenoid",
+      "RetractedSensor": "virtual.RetractedSensor",
+      "StartButton": "virtual.StartButton"
+    }
+  }
+}

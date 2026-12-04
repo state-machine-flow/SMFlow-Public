@@ -1,0 +1,220 @@
+{
+  "formatVersion": 7,
+  "name": "alternator-regulator-basic",
+  "targets": [
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_ign",
+      "type": "digital-input",
+      "name": "Ignition",
+      "comment": "Ignition ON."
+    },
+    {
+      "id": "in_vbatt",
+      "type": "analog-input",
+      "name": "BatterySense",
+      "comment": "Battery voltage, V."
+    },
+    {
+      "id": "cmp_vlow",
+      "type": "compare",
+      "properties": {
+        "operator": "\u003C"
+      },
+      "comment": "Below 14.15 V: boost.",
+      "inputs": {
+        "b": "14.15"
+      }
+    },
+    {
+      "id": "cmp_vhigh",
+      "type": "compare",
+      "properties": {
+        "operator": "\u003E"
+      },
+      "comment": "Above 14.25 V: back off.",
+      "inputs": {
+        "b": "14.25"
+      }
+    },
+    {
+      "id": "latch_boost",
+      "type": "set-reset",
+      "comment": "Bang-bang regulator with a 0.1 V dead band."
+    },
+    {
+      "id": "sel_duty",
+      "type": "select",
+      "properties": {
+        "type": "float32"
+      },
+      "comment": "80 % field when boosting, 20 % otherwise.",
+      "inputs": {
+        "whenFalse": "0.20",
+        "whenTrue": "0.80"
+      }
+    },
+    {
+      "id": "sel_field",
+      "type": "select",
+      "properties": {
+        "type": "float32"
+      },
+      "comment": "Field off with ignition off.",
+      "inputs": {
+        "whenFalse": "0.00"
+      }
+    },
+    {
+      "id": "out_pwm",
+      "type": "pwm-output",
+      "name": "FieldPwm",
+      "comment": "Field coil PWM duty."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_vbatt",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_vlow",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_vbatt",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_vhigh",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_vlow",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_boost",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_vhigh",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_boost",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_boost",
+        "port": "Q"
+      },
+      "to": {
+        "node": "sel_duty",
+        "port": "cond"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "sel_field",
+        "port": "cond"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_duty",
+        "port": "out"
+      },
+      "to": {
+        "node": "sel_field",
+        "port": "whenTrue"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_field",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_pwm",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Ignition",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "BatterySense",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "FieldPwm",
+      "direction": "output",
+      "type": "float32",
+      "channel": "pwm"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "cmp_vhigh": {
+        "x": 262,
+        "y": 186
+      },
+      "cmp_vlow": {
+        "x": 262,
+        "y": 65
+      },
+      "in_ign": {
+        "x": 0,
+        "y": 0
+      },
+      "in_vbatt": {
+        "x": 0,
+        "y": 126
+      },
+      "latch_boost": {
+        "x": 524,
+        "y": 124
+      },
+      "out_pwm": {
+        "x": 1294,
+        "y": 54
+      },
+      "sel_duty": {
+        "x": 782,
+        "y": 94
+      },
+      "sel_field": {
+        "x": 1040,
+        "y": 53
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "formatVersion": 5,
+  "name": "wiper-controller-basic",
+  "targets": [
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_ign",
+      "type": "digital-input",
+      "name": "Ignition",
+      "comment": "Ignition ON."
+    },
+    {
+      "id": "in_low",
+      "type": "digital-input",
+      "name": "Low",
+      "comment": "Stalk in LOW."
+    },
+    {
+      "id": "in_park",
+      "type": "digital-input",
+      "name": "ParkSwitch",
+      "comment": "Cam switch: true when the blades are parked."
+    },
+    {
+      "id": "not_parked",
+      "type": "not",
+      "comment": "Blades are out of park."
+    },
+    {
+      "id": "gate_run",
+      "type": "or",
+      "comment": "Run while LOW is selected, or until the blades reach park."
+    },
+    {
+      "id": "gate_motor",
+      "type": "and",
+      "comment": "Only with ignition on."
+    },
+    {
+      "id": "out_motor",
+      "type": "digital-output",
+      "name": "WiperMotorLow",
+      "comment": "Low-speed motor relay."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_park",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_parked",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_low",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_run",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_parked",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_run",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_motor",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_motor",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_motor",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_motor",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Ignition",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "ParkSwitch",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "Low",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "WiperMotorLow",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "gate_motor": {
+        "x": 782,
+        "y": 88
+      },
+      "gate_run": {
+        "x": 524,
+        "y": 132
+      },
+      "in_ign": {
+        "x": 0,
+        "y": 0
+      },
+      "in_low": {
+        "x": 0,
+        "y": 101
+      },
+      "in_park": {
+        "x": 0,
+        "y": 202
+      },
+      "not_parked": {
+        "x": 262,
+        "y": 185
+      },
+      "out_motor": {
+        "x": 1036,
+        "y": 73
+      }
+    }
+  }
+}

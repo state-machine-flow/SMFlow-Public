@@ -1,0 +1,69 @@
+test "cold engine keeps fan off"
+
+Given:
+    Ignition = true
+    EngineRun = true
+    CoolantTemp = 80.0
+
+When:
+    execute 1 cycle
+
+Then:
+    Fan1Pwm == 0.0
+
+test "fan turns on at 88C"
+
+Given:
+    Ignition = true
+    EngineRun = true
+    CoolantTemp = 88.0
+
+When:
+    execute 1 cycle
+
+Then:
+    Fan1Pwm == 1.0
+
+test "fan stays on inside the dead band"
+
+Given:
+    Ignition = true
+    EngineRun = true
+    CoolantTemp = 90.0
+
+When:
+    execute 1 cycle
+    CoolantTemp = 85.0
+    execute 1 cycle
+
+Then:
+    Fan1Pwm == 1.0
+
+test "fan turns off below 83C"
+
+Given:
+    Ignition = true
+    EngineRun = true
+    CoolantTemp = 90.0
+
+When:
+    execute 1 cycle
+    CoolantTemp = 82.0
+    execute 1 cycle
+
+Then:
+    Fan1Pwm == 0.0
+
+test "engine off blocks the fan"
+
+Given:
+    Ignition = true
+    EngineRun = false
+    CoolantTemp = 95.0
+
+When:
+    execute 1 cycle
+
+Then:
+    Fan1Pwm == 0.0
+

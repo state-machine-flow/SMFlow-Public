@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "project": "temperature-controller-basic",
+  "bindings": {
+    "opta": {
+      "AlarmOutput": "RELAY3",
+      "EnableSwitch": "I2",
+      "HeaterOutput": "RELAY1",
+      "ProcessTemperature": "I1"
+    },
+    "rp2040-pico": {
+      "AlarmOutput": "GP22",
+      "EnableSwitch": "GP14",
+      "HeaterOutput": "GP20",
+      "ProcessTemperature": "GP26"
+    },
+    "simulator": {
+      "AlarmOutput": "virtual.AlarmOutput",
+      "EnableSwitch": "virtual.EnableSwitch",
+      "HeaterOutput": "virtual.HeaterOutput",
+      "ProcessTemperature": "virtual.ProcessTemperature"
+    }
+  }
+}

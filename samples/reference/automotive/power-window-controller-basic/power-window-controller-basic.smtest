@@ -1,0 +1,56 @@
+test "up switch drives up"
+
+Given:
+    Up = true
+    Down = false
+    MotorCurrent = 3.0
+
+When:
+    execute 1 cycle
+
+Then:
+    MotorUp == true
+    MotorDown == false
+
+test "down switch drives down"
+
+Given:
+    Up = false
+    Down = true
+    MotorCurrent = 3.0
+
+When:
+    execute 1 cycle
+
+Then:
+    MotorUp == false
+    MotorDown == true
+
+test "both pressed drives down only"
+
+Given:
+    Up = true
+    Down = true
+    MotorCurrent = 3.0
+
+When:
+    execute 1 cycle
+
+Then:
+    MotorUp == false
+    MotorDown == true
+
+test "stall current cuts the motor"
+
+Given:
+    Up = true
+    Down = false
+    MotorCurrent = 12.0
+
+When:
+    execute 1 cycle
+
+Then:
+    MotorUp == false
+    MotorDown == false
+

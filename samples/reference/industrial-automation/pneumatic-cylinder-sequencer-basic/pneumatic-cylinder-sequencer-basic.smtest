@@ -1,0 +1,56 @@
+test "idle at home with both solenoids off"
+
+Given:
+    StartButton = false
+    RetractedSensor = true
+    ExtendedSensor = false
+
+When:
+    execute 1 cycle
+
+Then:
+    ExtendSolenoid == false
+    RetractSolenoid == false
+
+test "start extends, dwell then retracts, home ends the cycle"
+
+Given:
+    StartButton = false
+    RetractedSensor = true
+    ExtendedSensor = false
+
+When:
+    StartButton = true
+    execute 1 cycle
+    StartButton = false
+    RetractedSensor = false
+    execute 1 cycle
+
+Then:
+    ExtendSolenoid == true
+    RetractSolenoid == false
+
+When:
+    ExtendedSensor = true
+    execute 1 cycle
+
+Then:
+    ExtendSolenoid == false
+    RetractSolenoid == false
+
+When:
+    advance 2000 ms
+    execute 1 cycle
+
+Then:
+    RetractSolenoid == true
+
+When:
+    ExtendedSensor = false
+    execute 1 cycle
+    RetractedSensor = true
+    execute 1 cycle
+
+Then:
+    ExtendSolenoid == false
+    RetractSolenoid == false

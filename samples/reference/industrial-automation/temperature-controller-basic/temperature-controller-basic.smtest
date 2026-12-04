@@ -1,0 +1,58 @@
+test "cold process turns the heater on when enabled"
+
+Given:
+    EnableSwitch = true
+    ProcessTemperature = 50.0
+
+When:
+    execute 1 cycle
+
+Then:
+    HeaterOutput == true
+    AlarmOutput == false
+
+test "heater holds through the dead band and drops above 60"
+
+Given:
+    EnableSwitch = true
+    ProcessTemperature = 50.0
+
+When:
+    execute 1 cycle
+    ProcessTemperature = 59.0
+    execute 1 cycle
+
+Then:
+    HeaterOutput == true
+
+When:
+    ProcessTemperature = 61.0
+    execute 1 cycle
+
+Then:
+    HeaterOutput == false
+
+test "disabled controller never heats"
+
+Given:
+    EnableSwitch = false
+    ProcessTemperature = 50.0
+
+When:
+    execute 1 cycle
+
+Then:
+    HeaterOutput == false
+
+test "implausible probe reading raises the alarm and blocks heating"
+
+Given:
+    EnableSwitch = true
+    ProcessTemperature = -20.0
+
+When:
+    execute 1 cycle
+
+Then:
+    HeaterOutput == false
+    AlarmOutput == true

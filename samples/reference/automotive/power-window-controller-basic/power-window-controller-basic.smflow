@@ -1,0 +1,269 @@
+{
+  "formatVersion": 8,
+  "name": "power-window-controller-basic",
+  "targets": [
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_up",
+      "type": "digital-input",
+      "name": "Up",
+      "comment": "Up switch."
+    },
+    {
+      "id": "in_down",
+      "type": "digital-input",
+      "name": "Down",
+      "comment": "Down switch."
+    },
+    {
+      "id": "in_current",
+      "type": "analog-input",
+      "name": "MotorCurrent",
+      "comment": "Motor current, A."
+    },
+    {
+      "id": "cmp_stall",
+      "type": "compare",
+      "properties": {
+        "operator": "\u003E="
+      },
+      "comment": "Stall: current at or above 10 A.",
+      "inputs": {
+        "b": "10.0"
+      }
+    },
+    {
+      "id": "not_stall",
+      "type": "not",
+      "comment": "True while the motor is not stalled."
+    },
+    {
+      "id": "not_down",
+      "type": "not",
+      "comment": "Down switch not pressed."
+    },
+    {
+      "id": "gate_up_only",
+      "type": "and",
+      "comment": "Up only when Down is not also pressed (never drive both)."
+    },
+    {
+      "id": "gate_up",
+      "type": "and",
+      "comment": "Up while not stalled."
+    },
+    {
+      "id": "gate_down",
+      "type": "and",
+      "comment": "Down while not stalled."
+    },
+    {
+      "id": "out_up",
+      "type": "digital-output",
+      "name": "MotorUp",
+      "comment": "Motor up relay."
+    },
+    {
+      "id": "out_down",
+      "type": "digital-output",
+      "name": "MotorDown",
+      "comment": "Motor down relay."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_current",
+        "port": "value"
+      },
+      "to": {
+        "node": "cmp_stall",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "cmp_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "not_stall",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_down",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_down",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_up",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_up_only",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_down",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_up_only",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_up_only",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_up",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_up",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_down",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_down",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_stall",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_down",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_up",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_up",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_down",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_down",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Up",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "Down",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "MotorCurrent",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "MotorUp",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "MotorDown",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "cmp_stall": {
+        "x": 266,
+        "y": 182
+      },
+      "gate_down": {
+        "x": 798,
+        "y": 177
+      },
+      "gate_up": {
+        "x": 798,
+        "y": 71
+      },
+      "gate_up_only": {
+        "x": 532,
+        "y": 61
+      },
+      "in_current": {
+        "x": 0,
+        "y": 202
+      },
+      "in_down": {
+        "x": 0,
+        "y": 101
+      },
+      "in_up": {
+        "x": 0,
+        "y": 0
+      },
+      "not_down": {
+        "x": 266,
+        "y": 94
+      },
+      "not_stall": {
+        "x": 532,
+        "y": 174
+      },
+      "out_down": {
+        "x": 1056,
+        "y": 162
+      },
+      "out_up": {
+        "x": 1056,
+        "y": 56
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "formatVersion": 7,
+  "name": "cooling-fan-controller-basic",
+  "targets": [
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_ign",
+      "type": "digital-input",
+      "name": "Ignition",
+      "comment": "Ignition ON."
+    },
+    {
+      "id": "in_eng",
+      "type": "digital-input",
+      "name": "EngineRun",
+      "comment": "Engine running."
+    },
+    {
+      "id": "in_temp",
+      "type": "analog-input",
+      "name": "CoolantTemp",
+      "comment": "Coolant temperature, \u00B0C."
+    },
+    {
+      "id": "gate_running",
+      "type": "and",
+      "comment": "Fan may run only with ignition on and engine running."
+    },
+    {
+      "id": "hyst_fan",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "rising"
+      },
+      "comment": "Fan on at 88 \u00B0C, off below 83 \u00B0C.",
+      "inputs": {
+        "off": "83.0",
+        "on": "88.0"
+      }
+    },
+    {
+      "id": "gate_fan",
+      "type": "and",
+      "comment": "Running AND hot."
+    },
+    {
+      "id": "sel_duty",
+      "type": "select",
+      "properties": {
+        "type": "float32"
+      },
+      "comment": "Full duty when demanded, else off.",
+      "inputs": {
+        "whenFalse": "0.00",
+        "whenTrue": "1.00"
+      }
+    },
+    {
+      "id": "out_fan",
+      "type": "pwm-output",
+      "name": "Fan1Pwm",
+      "comment": "Fan PWM duty."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_running",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_eng",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_running",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "hyst_fan",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_running",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "hyst_fan",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_fan",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_fan",
+        "port": "out"
+      },
+      "to": {
+        "node": "sel_duty",
+        "port": "cond"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_duty",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_fan",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Ignition",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "EngineRun",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "CoolantTemp",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "Fan1Pwm",
+      "direction": "output",
+      "type": "float32",
+      "channel": "pwm"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "gate_fan": {
+        "x": 520,
+        "y": 121
+      },
+      "gate_running": {
+        "x": 262,
+        "y": 69
+      },
+      "hyst_fan": {
+        "x": 262,
+        "y": 175
+      },
+      "in_eng": {
+        "x": 0,
+        "y": 101
+      },
+      "in_ign": {
+        "x": 0,
+        "y": 0
+      },
+      "in_temp": {
+        "x": 0,
+        "y": 202
+      },
+      "out_fan": {
+        "x": 1028,
+        "y": 109
+      },
+      "sel_duty": {
+        "x": 774,
+        "y": 108
+      }
+    }
+  }
+}

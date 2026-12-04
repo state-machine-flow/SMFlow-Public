@@ -1,0 +1,198 @@
+{
+  "formatVersion": 7,
+  "name": "pump-controller-basic",
+  "targets": [
+    "opta",
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_pv",
+      "type": "analog-input",
+      "name": "ProcessVariable",
+      "comment": "Tank pressure or level, 0..100."
+    },
+    {
+      "id": "in_auto",
+      "type": "digital-input",
+      "name": "AutoSwitch",
+      "comment": "HOA selector in AUTO."
+    },
+    {
+      "id": "in_overload",
+      "type": "digital-input",
+      "name": "OverloadFault",
+      "comment": "Motor overload relay contact. True = tripped."
+    },
+    {
+      "id": "hyst_demand",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "falling"
+      },
+      "comment": "Pump-up demand: on when the value falls to 35, off once it rises above 55.",
+      "inputs": {
+        "off": "55.0",
+        "on": "35.0"
+      }
+    },
+    {
+      "id": "not_overload",
+      "type": "not",
+      "comment": "Healthy when the overload relay is not tripped."
+    },
+    {
+      "id": "and_auto",
+      "type": "and",
+      "comment": "Demand only counts in AUTO."
+    },
+    {
+      "id": "and_run",
+      "type": "and",
+      "comment": "Run only while the motor is healthy."
+    },
+    {
+      "id": "out_pump",
+      "type": "digital-output",
+      "name": "PumpContactor",
+      "comment": "Pump motor contactor."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_pv",
+        "port": "value"
+      },
+      "to": {
+        "node": "hyst_demand",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "hyst_demand",
+        "port": "out"
+      },
+      "to": {
+        "node": "and_auto",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_auto",
+        "port": "value"
+      },
+      "to": {
+        "node": "and_auto",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_overload",
+        "port": "value"
+      },
+      "to": {
+        "node": "not_overload",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "and_auto",
+        "port": "out"
+      },
+      "to": {
+        "node": "and_run",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "not_overload",
+        "port": "out"
+      },
+      "to": {
+        "node": "and_run",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "and_run",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_pump",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "ProcessVariable",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "AutoSwitch",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "OverloadFault",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "PumpContactor",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "and_auto": {
+        "x": 524,
+        "y": 83
+      },
+      "and_run": {
+        "x": 782,
+        "y": 108
+      },
+      "hyst_demand": {
+        "x": 262,
+        "y": 28
+      },
+      "in_auto": {
+        "x": 0,
+        "y": 101
+      },
+      "in_overload": {
+        "x": 0,
+        "y": 202
+      },
+      "in_pv": {
+        "x": 0,
+        "y": 0
+      },
+      "not_overload": {
+        "x": 262,
+        "y": 185
+      },
+      "out_pump": {
+        "x": 1036,
+        "y": 92
+      }
+    }
+  }
+}

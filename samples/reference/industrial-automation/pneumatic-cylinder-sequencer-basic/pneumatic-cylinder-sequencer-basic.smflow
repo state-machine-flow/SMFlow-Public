@@ -1,0 +1,229 @@
+{
+  "formatVersion": 5,
+  "name": "pneumatic-cylinder-sequencer-basic",
+  "targets": [
+    "opta",
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_start",
+      "type": "digital-input",
+      "name": "StartButton",
+      "comment": "Cycle start push-button."
+    },
+    {
+      "id": "in_retracted",
+      "type": "digital-input",
+      "name": "RetractedSensor",
+      "comment": "Reed switch: rod fully retracted (home)."
+    },
+    {
+      "id": "in_extended",
+      "type": "digital-input",
+      "name": "ExtendedSensor",
+      "comment": "Reed switch: rod fully extended."
+    },
+    {
+      "id": "and_start",
+      "type": "and",
+      "comment": "Start only from home."
+    },
+    {
+      "id": "latch_extend",
+      "type": "set-reset",
+      "comment": "Extend step: set by start, cleared when the rod reaches the end."
+    },
+    {
+      "id": "timer_dwell",
+      "type": "ton",
+      "properties": {
+        "presetTime": "1500"
+      },
+      "comment": "Dwell 1.5 s at full extension."
+    },
+    {
+      "id": "latch_retract",
+      "type": "set-reset",
+      "comment": "Retract step: set when dwell ends, cleared back at home."
+    },
+    {
+      "id": "out_extend",
+      "type": "digital-output",
+      "name": "ExtendSolenoid",
+      "comment": "Valve solenoid A: extend."
+    },
+    {
+      "id": "out_retract",
+      "type": "digital-output",
+      "name": "RetractSolenoid",
+      "comment": "Valve solenoid B: retract."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_start",
+        "port": "value"
+      },
+      "to": {
+        "node": "and_start",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "and_start",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "and_start",
+        "port": "out"
+      },
+      "to": {
+        "node": "latch_extend",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "latch_extend",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "in_extended",
+        "port": "value"
+      },
+      "to": {
+        "node": "timer_dwell",
+        "port": "IN"
+      }
+    },
+    {
+      "from": {
+        "node": "timer_dwell",
+        "port": "Q"
+      },
+      "to": {
+        "node": "latch_retract",
+        "port": "S"
+      }
+    },
+    {
+      "from": {
+        "node": "in_retracted",
+        "port": "value"
+      },
+      "to": {
+        "node": "latch_retract",
+        "port": "R"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_extend",
+        "port": "Q"
+      },
+      "to": {
+        "node": "out_extend",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "latch_retract",
+        "port": "Q"
+      },
+      "to": {
+        "node": "out_retract",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "StartButton",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "RetractedSensor",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "ExtendedSensor",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "ExtendSolenoid",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "RetractSolenoid",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "and_start": {
+        "x": 270,
+        "y": 52
+      },
+      "in_extended": {
+        "x": 0,
+        "y": 101
+      },
+      "in_retracted": {
+        "x": 0,
+        "y": 202
+      },
+      "in_start": {
+        "x": 0,
+        "y": 0
+      },
+      "latch_extend": {
+        "x": 536,
+        "y": 68
+      },
+      "latch_retract": {
+        "x": 536,
+        "y": 191
+      },
+      "out_extend": {
+        "x": 794,
+        "y": 51
+      },
+      "out_retract": {
+        "x": 794,
+        "y": 174
+      },
+      "timer_dwell": {
+        "x": 270,
+        "y": 160
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "project": "power-window-controller-basic",
+  "bindings": {
+    "rp2040-pico": {
+      "Down": "GP17",
+      "MotorCurrent": "GP26",
+      "MotorDown": "GP19",
+      "MotorUp": "GP18",
+      "Up": "GP16"
+    },
+    "simulator": {
+      "Down": "virtual.Down",
+      "MotorCurrent": "virtual.MotorCurrent",
+      "MotorDown": "virtual.MotorDown",
+      "MotorUp": "virtual.MotorUp",
+      "Up": "virtual.Up"
+    }
+  }
+}

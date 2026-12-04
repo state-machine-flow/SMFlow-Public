@@ -1,0 +1,212 @@
+{
+  "formatVersion": 7,
+  "name": "temperature-controller-basic",
+  "targets": [
+    "opta",
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_temp",
+      "type": "analog-input",
+      "name": "ProcessTemperature",
+      "comment": "Process temperature, deg C."
+    },
+    {
+      "id": "in_enable",
+      "type": "digital-input",
+      "name": "EnableSwitch",
+      "comment": "Controller enable."
+    },
+    {
+      "id": "hyst_heat",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "falling"
+      },
+      "comment": "Heat demand: on at 58 C or below, off once above 60 C.",
+      "inputs": {
+        "off": "60.0",
+        "on": "58.0"
+      }
+    },
+    {
+      "id": "rng_sensor",
+      "type": "in-range",
+      "comment": "Probe plausible between -10 and 150 C; outside that it is open or shorted.",
+      "inputs": {
+        "high": "150.0",
+        "low": "-10.0"
+      }
+    },
+    {
+      "id": "and_enable",
+      "type": "and",
+      "comment": "Heat only when enabled."
+    },
+    {
+      "id": "and_sensor_ok",
+      "type": "and",
+      "comment": "Heat only while the probe reading is plausible."
+    },
+    {
+      "id": "out_heater",
+      "type": "digital-output",
+      "name": "HeaterOutput",
+      "comment": "Heater contactor or SSR."
+    },
+    {
+      "id": "out_alarm",
+      "type": "digital-output",
+      "name": "AlarmOutput",
+      "comment": "On while the probe reading is implausible."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "hyst_heat",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "rng_sensor",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "hyst_heat",
+        "port": "out"
+      },
+      "to": {
+        "node": "and_enable",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_enable",
+        "port": "value"
+      },
+      "to": {
+        "node": "and_enable",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "and_enable",
+        "port": "out"
+      },
+      "to": {
+        "node": "and_sensor_ok",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "inRange"
+      },
+      "to": {
+        "node": "and_sensor_ok",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "and_sensor_ok",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_heater",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "rng_sensor",
+        "port": "outOfRange"
+      },
+      "to": {
+        "node": "out_alarm",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "ProcessTemperature",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "EnableSwitch",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "HeaterOutput",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "AlarmOutput",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "and_enable": {
+        "x": 528,
+        "y": 57
+      },
+      "and_sensor_ok": {
+        "x": 790,
+        "y": 81
+      },
+      "hyst_heat": {
+        "x": 262,
+        "y": 0
+      },
+      "in_enable": {
+        "x": 0,
+        "y": 122
+      },
+      "in_temp": {
+        "x": 0,
+        "y": 20
+      },
+      "out_alarm": {
+        "x": 1048,
+        "y": 165
+      },
+      "out_heater": {
+        "x": 1048,
+        "y": 64
+      },
+      "rng_sensor": {
+        "x": 262,
+        "y": 143
+      }
+    }
+  }
+}

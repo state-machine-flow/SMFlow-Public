@@ -1,0 +1,60 @@
+test "low level starts the pump in AUTO"
+
+Given:
+    AutoSwitch = true
+    OverloadFault = false
+    ProcessVariable = 30.0
+
+When:
+    execute 1 cycle
+
+Then:
+    PumpContactor == true
+
+test "pump keeps running inside the dead band, stops above the off level"
+
+Given:
+    AutoSwitch = true
+    OverloadFault = false
+    ProcessVariable = 30.0
+
+When:
+    execute 1 cycle
+    ProcessVariable = 45.0
+    execute 1 cycle
+
+Then:
+    PumpContactor == true
+
+When:
+    ProcessVariable = 60.0
+    execute 1 cycle
+
+Then:
+    PumpContactor == false
+
+test "pump stays off when not in AUTO"
+
+Given:
+    AutoSwitch = false
+    OverloadFault = false
+    ProcessVariable = 30.0
+
+When:
+    execute 1 cycle
+
+Then:
+    PumpContactor == false
+
+test "overload stops the pump"
+
+Given:
+    AutoSwitch = true
+    OverloadFault = true
+    ProcessVariable = 30.0
+
+When:
+    execute 1 cycle
+
+Then:
+    PumpContactor == false

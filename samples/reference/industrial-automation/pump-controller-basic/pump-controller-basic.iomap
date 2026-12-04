@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "project": "pump-controller-basic",
+  "bindings": {
+    "opta": {
+      "AutoSwitch": "I2",
+      "OverloadFault": "I6",
+      "ProcessVariable": "I1",
+      "PumpContactor": "RELAY1"
+    },
+    "rp2040-pico": {
+      "AutoSwitch": "GP14",
+      "OverloadFault": "GP18",
+      "ProcessVariable": "GP26",
+      "PumpContactor": "GP20"
+    },
+    "simulator": {
+      "AutoSwitch": "virtual.AutoSwitch",
+      "OverloadFault": "virtual.OverloadFault",
+      "ProcessVariable": "virtual.ProcessVariable",
+      "PumpContactor": "virtual.PumpContactor"
+    }
+  }
+}

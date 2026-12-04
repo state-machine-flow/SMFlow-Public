@@ -1,0 +1,205 @@
+{
+  "formatVersion": 7,
+  "name": "seat-climate-controller-basic",
+  "targets": [
+    "rp2040-pico",
+    "simulator"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in_ign",
+      "type": "digital-input",
+      "name": "Ignition",
+      "comment": "Ignition ON."
+    },
+    {
+      "id": "in_occ",
+      "type": "digital-input",
+      "name": "SeatOccupied",
+      "comment": "Seat occupancy sensor."
+    },
+    {
+      "id": "in_temp",
+      "type": "analog-input",
+      "name": "SeatTemp",
+      "comment": "Seat cushion temperature, \u00B0C."
+    },
+    {
+      "id": "gate_enable",
+      "type": "and",
+      "comment": "Heat only an occupied seat with the ignition on."
+    },
+    {
+      "id": "hyst_heat",
+      "type": "hysteresis",
+      "properties": {
+        "direction": "falling"
+      },
+      "comment": "Heat when at or below 35 \u00B0C, stop above 38 \u00B0C.",
+      "inputs": {
+        "off": "38.0",
+        "on": "35.0"
+      }
+    },
+    {
+      "id": "gate_heat",
+      "type": "and",
+      "comment": "Enabled AND cold."
+    },
+    {
+      "id": "sel_duty",
+      "type": "select",
+      "properties": {
+        "type": "float32"
+      },
+      "comment": "65 % heater duty when heating, else off.",
+      "inputs": {
+        "whenFalse": "0.00",
+        "whenTrue": "0.65"
+      }
+    },
+    {
+      "id": "out_heater",
+      "type": "pwm-output",
+      "name": "HeaterPwm",
+      "comment": "Heater element PWM."
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "in_ign",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_enable",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "in_occ",
+        "port": "value"
+      },
+      "to": {
+        "node": "gate_enable",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "in_temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "hyst_heat",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_enable",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "hyst_heat",
+        "port": "out"
+      },
+      "to": {
+        "node": "gate_heat",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "gate_heat",
+        "port": "out"
+      },
+      "to": {
+        "node": "sel_duty",
+        "port": "cond"
+      }
+    },
+    {
+      "from": {
+        "node": "sel_duty",
+        "port": "out"
+      },
+      "to": {
+        "node": "out_heater",
+        "port": "value"
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "Ignition",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "SeatOccupied",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "SeatTemp",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "HeaterPwm",
+      "direction": "output",
+      "type": "float32",
+      "channel": "pwm"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "gate_enable": {
+        "x": 262,
+        "y": 69
+      },
+      "gate_heat": {
+        "x": 520,
+        "y": 121
+      },
+      "hyst_heat": {
+        "x": 262,
+        "y": 175
+      },
+      "in_ign": {
+        "x": 0,
+        "y": 0
+      },
+      "in_occ": {
+        "x": 0,
+        "y": 101
+      },
+      "in_temp": {
+        "x": 0,
+        "y": 202
+      },
+      "out_heater": {
+        "x": 1028,
+        "y": 109
+      },
+      "sel_duty": {
+        "x": 774,
+        "y": 108
+      }
+    }
+  }
+}

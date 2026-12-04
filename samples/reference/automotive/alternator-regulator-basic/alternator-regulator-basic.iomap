@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "project": "alternator-regulator-basic",
+  "bindings": {
+    "rp2040-pico": {
+      "BatterySense": "GP26",
+      "FieldPwm": "GP16",
+      "Ignition": "GP14"
+    },
+    "simulator": {
+      "BatterySense": "virtual.BatterySense",
+      "FieldPwm": "virtual.FieldPwm",
+      "Ignition": "virtual.Ignition"
+    }
+  }
+}

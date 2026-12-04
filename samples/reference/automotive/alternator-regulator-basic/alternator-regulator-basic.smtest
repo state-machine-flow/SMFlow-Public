@@ -1,0 +1,50 @@
+test "low battery boosts the field"
+
+Given:
+    Ignition = true
+    BatterySense = 13.5
+
+When:
+    execute 1 cycle
+
+Then:
+    FieldPwm == 0.80
+
+test "high battery backs off"
+
+Given:
+    Ignition = true
+    BatterySense = 14.5
+
+When:
+    execute 1 cycle
+
+Then:
+    FieldPwm == 0.20
+
+test "dead band holds boost"
+
+Given:
+    Ignition = true
+    BatterySense = 13.5
+
+When:
+    execute 1 cycle
+    BatterySense = 14.2
+    execute 1 cycle
+
+Then:
+    FieldPwm == 0.80
+
+test "ignition off removes the field"
+
+Given:
+    Ignition = false
+    BatterySense = 12.0
+
+When:
+    execute 1 cycle
+
+Then:
+    FieldPwm == 0.0
+

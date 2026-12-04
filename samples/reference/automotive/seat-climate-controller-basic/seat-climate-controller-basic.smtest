@@ -1,0 +1,56 @@
+test "cold occupied seat heats"
+
+Given:
+    Ignition = true
+    SeatOccupied = true
+    SeatTemp = 20.0
+
+When:
+    execute 1 cycle
+
+Then:
+    HeaterPwm == 0.65
+
+test "empty seat is not heated"
+
+Given:
+    Ignition = true
+    SeatOccupied = false
+    SeatTemp = 20.0
+
+When:
+    execute 1 cycle
+
+Then:
+    HeaterPwm == 0.0
+
+test "heater keeps going inside the dead band"
+
+Given:
+    Ignition = true
+    SeatOccupied = true
+    SeatTemp = 20.0
+
+When:
+    execute 1 cycle
+    SeatTemp = 37.0
+    execute 1 cycle
+
+Then:
+    HeaterPwm == 0.65
+
+test "heater stops above 38C"
+
+Given:
+    Ignition = true
+    SeatOccupied = true
+    SeatTemp = 20.0
+
+When:
+    execute 1 cycle
+    SeatTemp = 39.0
+    execute 1 cycle
+
+Then:
+    HeaterPwm == 0.0
+

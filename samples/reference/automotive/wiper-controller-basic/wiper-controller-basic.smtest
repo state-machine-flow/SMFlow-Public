@@ -1,0 +1,52 @@
+test "low runs the motor"
+
+Given:
+    Ignition = true
+    Low = true
+    ParkSwitch = true
+
+When:
+    execute 1 cycle
+
+Then:
+    WiperMotorLow == true
+
+test "off and parked stops the motor"
+
+Given:
+    Ignition = true
+    Low = false
+    ParkSwitch = true
+
+When:
+    execute 1 cycle
+
+Then:
+    WiperMotorLow == false
+
+test "switched off mid-sweep runs to park"
+
+Given:
+    Ignition = true
+    Low = false
+    ParkSwitch = false
+
+When:
+    execute 1 cycle
+
+Then:
+    WiperMotorLow == true
+
+test "ignition off stops the motor"
+
+Given:
+    Ignition = false
+    Low = true
+    ParkSwitch = false
+
+When:
+    execute 1 cycle
+
+Then:
+    WiperMotorLow == false
+
