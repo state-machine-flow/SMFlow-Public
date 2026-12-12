@@ -10,6 +10,35 @@ All notable changes to SMFlow are recorded here. The format follows
 ### Changed
 ### Fixed
 
+## [1.6.0] - 2026-12-11
+
+### Added
+
+- **SMFlow for Mac.** Installers for Apple Silicon (`SMFlow-osx-arm64-Setup.pkg`) and Intel
+  (`SMFlow-osx-x64-Setup.pkg`) Macs, alongside the Windows installer. They include the editor and
+  the `smflow` CLI, and update themselves like the Windows version. The first time you open the
+  installer, macOS asks you to approve it in System Settings › Privacy & Security — see
+  [installation](../docs/getting-started/installation.md).
+- **A notice when your board's tools are missing.** Pick a target whose tools are not installed —
+  an Arduino board without the Arduino CLI, say — and a strip under the toolbar says what is
+  missing, with a button that takes you to Settings › Tools to install it. It disappears once
+  everything is installed.
+- **Board pinouts** (Help menu). Pin diagrams for the Arduino Uno and Nano, ESP32 DevKitC,
+  Raspberry Pi Pico, STM32 Blue Pill and the Raspberry Pi 40-pin header, in their own window so
+  you can keep one open beside your flow.
+- **Click a problem to go to it.** Each problem in the Build pane now says which page it is on,
+  and clicking it takes you there and centres the node. Problems inside a subflow open the
+  subflow, and subflow tabs show when they contain problems.
+
+### Changed
+
+- **A new application icon.**
+
+### Fixed
+
+- **Arduino tools installed with Homebrew are found on a Mac**, so boards show up as deploy targets.
+- **Connectors inside a subflow** no longer pair with a connector of the same name outside it.
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
