@@ -71,8 +71,9 @@ Every client wants the same shape of configuration:
 Two details matter:
 
 - **Use the full path.** The installer does not put `smflow` on your `PATH`, so a bare `"smflow"`
-  works only if you added it yourself. Point at the `current` directory rather than a
-  version-stamped one — an update installs alongside and repoints `current`.
+  works only if you added it yourself. On Windows, point at the `current` directory rather than a
+  version-stamped one — an update installs alongside and repoints `current`. On macOS the path is
+  `/Applications/SMFlow.app/Contents/MacOS/smflow`.
 - **Use forward slashes.** A backslash is an escape character in JSON. A raw Windows path usually
   makes the client fail to load its config without telling you why.
 

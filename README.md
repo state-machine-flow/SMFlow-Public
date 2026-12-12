@@ -25,14 +25,17 @@ Here you'll find:
 | [`docs/`](docs/) | User documentation — installation, first flow, node reference, target guides |
 | [`samples/`](samples/) | Ready-to-open example flows, from a NOT gate to LoRa telemetry |
 | [`releases/`](releases/) | Release notes and the changelog |
-| [Releases](../../releases) | Installer downloads for Windows, macOS, and Linux |
+| [Releases](../../releases) | Installer downloads for Windows and macOS (Apple Silicon and Intel) |
 | [Issues](../../issues) | Bug reports and feature requests |
 | [Discussions](../../discussions) | Questions, showcase, and help |
 
 ## Quick start
 
-1. Download the installer for your platform from [Releases](../../releases).
-2. Install and launch SMFlow.
+1. Download the installer for your platform from [Releases](../../releases):
+   `SMFlow-win-Setup.exe` for Windows, `SMFlow-osx-arm64-Setup.pkg` for Apple Silicon Macs, or
+   `SMFlow-osx-x64-Setup.pkg` for Intel Macs.
+2. Install and launch SMFlow. On a Mac, the first launch of the installer needs your approval — see
+   [installation](docs/getting-started/installation.md).
 3. Open `samples/basics/not-gate` — the smallest complete program: `Motor = !StartButton`.
 4. Press **F5** to run it in the simulator, or pick a hardware target and press **F6** to build.
 

@@ -11,7 +11,9 @@ one compiler, which is why they cannot disagree about what a project means.
 ## Where it is
 
 The installer does not put `smflow` on your `PATH`. It lives in the install directory alongside the
-editor:
+editor.
+
+**Windows:**
 
 ```
 %LocalAppData%\SMFlow\current\smflow.exe
@@ -20,6 +22,19 @@ editor:
 To use it as a bare `smflow` command, add that directory to your `PATH`. Note that a Velopack update
 installs into a new directory and repoints `current`, so add the `current` path rather than a
 version-stamped one.
+
+**macOS:** inside the app bundle.
+
+```
+/Applications/SMFlow.app/Contents/MacOS/smflow
+```
+
+To use it as a bare `smflow` command, link it onto your `PATH` once. An update replaces the bundle in
+place, so the link keeps working:
+
+```
+sudo ln -s /Applications/SMFlow.app/Contents/MacOS/smflow /usr/local/bin/smflow
+```
 
 ## Commands
 
