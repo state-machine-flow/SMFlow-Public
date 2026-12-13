@@ -15,6 +15,7 @@ native C++ with no runtime on the controller.
 - [The editor](guide/editor.md) — canvas, palette, inspector, keyboard
 - [Tasks and timing](guide/tasks-and-timing.md) — periodic tasks, what determinism guarantees
 - [Simulation](guide/simulation.md) — running and stepping a flow on the desktop
+- [The web portal](guide/web-portal.md) — read-only web pages of shared variables, served by the controller
 - [Building and deploying](guide/building-and-deploying.md) — targets, artifacts, flashing
 - [Testing flows](guide/testing.md) — `.smtest` files and `smflow test`
 - [Working with an AI assistant](guide/ai-assistants.md) — connecting Claude, Cursor, Copilot, and friends

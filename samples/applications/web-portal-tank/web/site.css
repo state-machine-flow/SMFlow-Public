@@ -1,0 +1,112 @@
+/* The tank portal's stylesheet. Served as /static/site.css, it replaces the built-in one.
+   Every selector here is from the markup contract, so it keeps working across releases. */
+
+body.smf-portal {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #eef2f5;
+  color: #1d2733;
+}
+
+.smf-header {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #1d4e89;
+  color: #fff;
+}
+
+.smf-project {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.smf-nav ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smf-nav a {
+  color: #cfe0f5;
+  text-decoration: none;
+}
+
+.smf-nav a[aria-current=page] {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.smf-page {
+  max-width: 40rem;
+  padding: 1rem 1.5rem;
+}
+
+.smf-section {
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem 0.75rem;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.smf-section h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5a6b7d;
+}
+
+.smf-entry {
+  display: flex;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  border-top: 1px solid #e3e8ee;
+}
+
+.smf-entry:first-of-type {
+  border-top: none;
+}
+
+.smf-label {
+  flex: 1;
+}
+
+.smf-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.smf-unit {
+  margin-left: 0.3rem;
+  color: #5a6b7d;
+}
+
+/* A boolean is shown as a coloured badge instead of the words true and false. */
+.smf-entry[data-type=bool] .smf-value {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: #8795a3;
+}
+
+.smf-entry[data-type=bool][data-state=true] .smf-value {
+  background: #2e8b57;
+}
+
+/* The high-level switch is an alarm, so true is the bad state there. */
+#smf-var-HighLevel[data-state=true] .smf-value {
+  background: #c0392b;
+}
+
+.smf-footer {
+  padding: 0 1.5rem 1rem;
+  font-size: 0.75rem;
+  color: #8795a3;
+}

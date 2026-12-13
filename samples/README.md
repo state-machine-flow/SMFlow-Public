@@ -57,6 +57,7 @@ smflow build    samples/basics/not-gate/project.smflow --target linux-x64
 | `lora-press-counter` | rp2040-pico, esp32-s3 | Binary LoRa packets with a payload schema |
 | `modbus-analog` | atmega2560-mega | Four analog channels served as Modbus TCP input registers, and a fallback when the client goes away |
 | `modbus-diagnostic` | atmega2560-mega | The same server with its status counters on a 20x4 LCD — a commissioning tool for when a client gets nothing back |
+| `web-portal-tank` | atmega2560-mega | A tank's sensors served as two styled web pages over DHCP, previewable in the simulator |
 
 ### reference/ — industry reference architectures and retrofits
 | Sample | Targets | Shows |
