@@ -4,6 +4,7 @@
   "bindings": {
     "atmega2560-mega": {
       "AlarmLamp": "D8",
+      "DrainValve": "D9",
       "FloatSwitch": {
         "pin": "D2",
         "resistor": "pullUp"
@@ -13,6 +14,7 @@
     },
     "esp32-s3": {
       "AlarmLamp": "GPIO2",
+      "DrainValve": "GPIO5",
       "FloatSwitch": {
         "pin": "GPIO4",
         "resistor": "pullUp"

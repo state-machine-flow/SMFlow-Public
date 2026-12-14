@@ -15,13 +15,14 @@ LevelIn       (A0) ──► [TankLevel]
 TemperatureIn (A1) ──► [Temperature]
 FloatSwitch   (D2) ──► [HighLevel]
               └──────► AlarmLamp (D8)
+[DrainOpen]        ──► DrainValve (D9)   (writable from the portal)
 ```
 
 ## The pages
 
 | Route | Title | Shows |
 |---|---|---|
-| `/` | Tank | **Levels**: `TankLevel` (V, two decimals), `HighLevel`. **Environment**: `Temperature` (V, two decimals). Refreshes every 5 s. |
+| `/` | Tank | **Levels**: `TankLevel` (V, two decimals), `HighLevel`. **Environment**: `Temperature` (V, two decimals). **Controls**: `DrainOpen` (writable `true`/`false` toggle). |
 | `/status` | Controller status | **Ethernet**: `EthernetControllerOk`, `EthernetAddressed` |
 
 The sensors are shown in volts, as the analog inputs read them: scale them in the graph if you want
@@ -46,8 +47,9 @@ client-side SVG sparkline of recent `TankLevel` readings.
 ## Trying it without the board
 
 Open the project in the editor, go to the **Web** tab and press **Preview in browser**. The simulator
-serves the same pages at `127.0.0.1`; press **Run** in the simulator window and set the inputs there
-to watch the values change. Edit `web/site.css`, press **Restart**, and reload the page.
+serves the same pages at `127.0.0.1`; press **Run** in the simulator window and adjust `LevelIn`,
+`TemperatureIn`, or `FloatSwitch` there to watch the values and sparkline change (or click `DrainOpen`'s
+`true`/`false` buttons in the browser to drive `DrainValve`). Edit `web/site.css` or `web/site.js`, press **Restart**, and reload the page.
 
 ## Hardware
 

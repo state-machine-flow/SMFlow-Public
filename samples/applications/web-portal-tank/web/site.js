@@ -4,7 +4,24 @@
 (function () {
   var HISTORY_MAX = 60;
   var POLL_MS = 2000;
-  var samples = [];
+  var STORAGE_KEY = "smf-tank-samples";
+  var samples = loadSamples();
+
+  function loadSamples() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(-HISTORY_MAX) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSamples() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+    } catch (e) { /* ignore storage errors */ }
+  }
 
   function updateVars(data) {
     for (var name in data) {
@@ -29,6 +46,7 @@
     if (typeof data.TankLevel === "number") {
       samples.push(data.TankLevel);
       if (samples.length > HISTORY_MAX) samples.shift();
+      saveSamples();
       renderSparkline();
     }
   }
@@ -48,17 +66,18 @@
 
   function renderSparkline() {
     var container = ensureSparklineContainer();
-    if (!container || samples.length < 2) return;
+    if (!container || samples.length === 0) return;
 
     var w = 320;
     var h = 48;
     var min = Math.min.apply(null, samples);
     var max = Math.max.apply(null, samples);
-    var span = max - min || 1;
+    var span = max - min;
+    var yMid = h / 2;
 
-    var pts = samples.map(function (v, i) {
-      var x = (i / (samples.length - 1)) * w;
-      var y = h - 4 - ((v - min) / span) * (h - 8);
+    var pts = (samples.length === 1 ? [samples[0], samples[0]] : samples).map(function (v, i, arr) {
+      var x = (i / (arr.length - 1)) * w;
+      var y = span === 0 ? yMid : h - 4 - ((v - min) / span) * (h - 8);
       return x.toFixed(1) + "," + y.toFixed(1);
     }).join(" ");
 
@@ -76,6 +95,7 @@
       .catch(function () { /* ignore transient offline errors */ });
   }
 
+  renderSparkline();
   poll();
   setInterval(poll, POLL_MS);
 })();

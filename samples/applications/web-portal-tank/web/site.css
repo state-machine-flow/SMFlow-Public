@@ -105,6 +105,25 @@ body.smf-portal {
   background: #c0392b;
 }
 
+.smf-form {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-left: 0.75rem;
+}
+
+.smf-toggle {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #1d2733;
+  cursor: pointer;
+}
+
+.smf-toggle:hover {
+  background: #e2e8f0;
+}
+
 .smf-footer {
   padding: 0 1.5rem 1rem;
   font-size: 0.75rem;

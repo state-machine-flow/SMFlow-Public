@@ -1,0 +1,284 @@
+{
+  "formatVersion": 10,
+  "name": "web-portal-tank",
+  "target": "atmega2560-mega",
+  "targets": [
+    "atmega2560-mega"
+  ],
+  "tasks": [
+    {
+      "name": "Main",
+      "periodMs": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "level",
+      "type": "analog-input",
+      "name": "LevelIn"
+    },
+    {
+      "id": "temp",
+      "type": "analog-input",
+      "name": "TemperatureIn"
+    },
+    {
+      "id": "float",
+      "type": "digital-input",
+      "name": "FloatSwitch"
+    },
+    {
+      "id": "pubLevel",
+      "type": "variable-write",
+      "name": "TankLevel"
+    },
+    {
+      "id": "pubTemp",
+      "type": "variable-write",
+      "name": "Temperature"
+    },
+    {
+      "id": "pubHigh",
+      "type": "variable-write",
+      "name": "HighLevel"
+    },
+    {
+      "id": "alarm",
+      "type": "digital-output",
+      "name": "AlarmLamp"
+    },
+    {
+      "id": "readDrain",
+      "type": "variable-read",
+      "name": "DrainOpen"
+    },
+    {
+      "id": "drainValve",
+      "type": "digital-output",
+      "name": "DrainValve"
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "level",
+        "port": "value"
+      },
+      "to": {
+        "node": "pubLevel",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "temp",
+        "port": "value"
+      },
+      "to": {
+        "node": "pubTemp",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "float",
+        "port": "value"
+      },
+      "to": {
+        "node": "pubHigh",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "float",
+        "port": "value"
+      },
+      "to": {
+        "node": "alarm",
+        "port": "value"
+      }
+    },
+    {
+      "from": {
+        "node": "readDrain",
+        "port": "value"
+      },
+      "to": {
+        "node": "drainValve",
+        "port": "value"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "TankLevel",
+      "type": "float32",
+      "initial": "0"
+    },
+    {
+      "name": "Temperature",
+      "type": "float32",
+      "initial": "0"
+    },
+    {
+      "name": "HighLevel",
+      "type": "bool",
+      "initial": "false"
+    },
+    {
+      "name": "DrainOpen",
+      "type": "bool",
+      "initial": "false"
+    },
+    {
+      "name": "EthernetControllerOk",
+      "type": "bool",
+      "initial": "false"
+    },
+    {
+      "name": "EthernetAddressed",
+      "type": "bool",
+      "initial": "false"
+    }
+  ],
+  "hardware": [
+    {
+      "logical": "LevelIn",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "TemperatureIn",
+      "direction": "input",
+      "type": "float32"
+    },
+    {
+      "logical": "FloatSwitch",
+      "direction": "input",
+      "type": "bool"
+    },
+    {
+      "logical": "AlarmLamp",
+      "direction": "output",
+      "type": "bool"
+    },
+    {
+      "logical": "DrainValve",
+      "direction": "output",
+      "type": "bool"
+    }
+  ],
+  "peripherals": [
+    {
+      "name": "Eth",
+      "type": "wiznet:w5100"
+    }
+  ],
+  "ui": {
+    "nodes": {
+      "alarm": {
+        "x": 254,
+        "y": 360
+      },
+      "drainValve": {
+        "x": 254,
+        "y": 450
+      },
+      "float": {
+        "x": 0,
+        "y": 270
+      },
+      "level": {
+        "x": 0,
+        "y": 0
+      },
+      "pubHigh": {
+        "x": 254,
+        "y": 270
+      },
+      "pubLevel": {
+        "x": 254,
+        "y": 0
+      },
+      "pubTemp": {
+        "x": 254,
+        "y": 135
+      },
+      "readDrain": {
+        "x": 0,
+        "y": 450
+      },
+      "temp": {
+        "x": 0,
+        "y": 135
+      }
+    }
+  },
+  "web": {
+    "staticFolder": "web",
+    "pages": [
+      {
+        "route": "/",
+        "title": "Tank",
+        "sections": [
+          {
+            "title": "Levels",
+            "entries": [
+              {
+                "variable": "TankLevel",
+                "label": "Level sensor",
+                "unit": "V",
+                "format": "{0.00}"
+              },
+              {
+                "variable": "HighLevel",
+                "label": "High-level switch"
+              }
+            ]
+          },
+          {
+            "title": "Environment",
+            "entries": [
+              {
+                "variable": "Temperature",
+                "label": "Temperature sensor",
+                "unit": "V",
+                "format": "{0.00}"
+              }
+            ]
+          },
+          {
+            "title": "Controls",
+            "entries": [
+              {
+                "variable": "DrainOpen",
+                "label": "Drain valve",
+                "writable": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "route": "/status",
+        "title": "Controller status",
+        "sections": [
+          {
+            "title": "Ethernet",
+            "entries": [
+              {
+                "variable": "EthernetControllerOk",
+                "label": "Controller found"
+              },
+              {
+                "variable": "EthernetAddressed",
+                "label": "Address leased"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
