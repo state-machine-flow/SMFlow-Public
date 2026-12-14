@@ -29,7 +29,7 @@ centimetres and degrees. The two status variables on `/status` belong to the Eth
 whether the shield answered as the part the project declares, and whether DHCP has leased it an
 address. They are on a page of their own so the home page stays about the tank.
 
-## The stylesheet
+## The stylesheet and script
 
 `web/site.css` replaces the built-in stylesheet. It is plain CSS against the portal's markup
 contract: a coloured banner, the sections as cards, and booleans as coloured badges instead of the
@@ -39,6 +39,10 @@ words `true` and `false`. One rule shows how to pick out a single variable:
 #smf-var-HighLevel[data-state=true] .smf-value { background: #c0392b; }
 ```
 
+`web/site.js` is served as `/static/site.js` and loaded automatically by every page. It polls
+`/api/vars` every 2 seconds to update values in place without a full-page reload and draws a
+client-side SVG sparkline of recent `TankLevel` readings.
+
 ## Trying it without the board
 
 Open the project in the editor, go to the **Web** tab and press **Preview in browser**. The simulator
@@ -47,7 +51,9 @@ to watch the values change. Edit `web/site.css`, press **Restart**, and reload t
 
 ## Hardware
 
-An **Arduino Mega 2560** (or an Elegoo Mega 2560 R3) with a **W5100 Ethernet shield**.
+You can build this sample for either an **Arduino Mega 2560** (wired Ethernet) or an **ESP32-S3** (on-board Wi-Fi SoftAP).
+
+### Option A: Arduino Mega 2560 + W5100 Ethernet shield
 
 | What | Where | Note |
 |---|---|---|
@@ -58,21 +64,27 @@ An **Arduino Mega 2560** (or an Elegoo Mega 2560 R3) with a **W5100 Ethernet shi
 | Ethernet controller | `spi0`, CS on **D10** | Through the ICSP header, as on any Mega shield |
 | SD card chip select | **D4** | Deselected at startup |
 
-The shield gets its address from **DHCP**. Find it in your router's lease list, or declare the
-controller's `EthernetIpAddress` status variable and show it on a display. The MAC is set in `project.iomap`, and must be unique on your
-network.
+The shield uses the static IP configured in `web-portal-tank.iomap` (`192.168.4.245`).
 
-With DHCP holding one of the W5100's four connections, the portal gets the other three, so a browser
-can fetch the page and its stylesheet at the same time.
+### Option B: ESP32-S3 (Wi-Fi SoftAP)
+
+| What | Where | Note |
+|---|---|---|
+| Level sensor | GPIO1 | 0–3.3 V (ADC1) |
+| Temperature sensor | GPIO3 | 0–3.3 V (ADC1) |
+| High-level switch | GPIO4 | Internal pull-up |
+| Alarm lamp | GPIO2 | An LED and a resistor is enough |
+| Wi-Fi interface | `wifi0` | SoftAP SSID `SMFlow-Tank` at `http://192.168.4.1/` |
 
 ## Building it
 
-The Ethernet library is not bundled with the AVR core: install it from **Settings → Tools** in the
+For Mega 2560, the Ethernet library is not bundled with the AVR core: install it from **Settings → Tools** in the
 editor, or with `arduino-cli lib install "Ethernet"`. Then:
 
 ```
-smflow validate samples/applications/web-portal-tank/project.smflow
-smflow build    samples/applications/web-portal-tank/project.smflow --target atmega2560-mega
+smflow validate samples/applications/web-portal-tank/web-portal-tank.smflow
+smflow build    samples/applications/web-portal-tank/web-portal-tank.smflow --target atmega2560-mega
+smflow build    samples/applications/web-portal-tank/web-portal-tank.smflow --target esp32-s3
 ```
 
 ## Security

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 2,
+  "project": "web-portal-tank",
+  "bindings": {
+    "atmega2560-mega": {
+      "AlarmLamp": "D8",
+      "FloatSwitch": {
+        "pin": "D2",
+        "resistor": "pullUp"
+      },
+      "LevelIn": "A0",
+      "TemperatureIn": "A1"
+    },
+    "esp32-s3": {
+      "AlarmLamp": "GPIO2",
+      "FloatSwitch": {
+        "pin": "GPIO4",
+        "resistor": "pullUp"
+      },
+      "LevelIn": "GPIO1",
+      "TemperatureIn": "GPIO3"
+    }
+  },
+  "peripherals": {
+    "atmega2560-mega": {
+      "Eth": {
+        "bus": "spi0",
+        "cs": "D10",
+        "pins": {
+          "sd_cs": "D4"
+        },
+        "config": {
+          "addressing": "static",
+          "mac": "DE:AD:BE:EF:01:01",
+          "ip": "192.168.4.245"
+        }
+      }
+    }
+  },
+  "web": {
+    "atmega2560-mega": {
+      "controller": "Eth",
+      "port": 80,
+      "octetsPerTick": 128
+    },
+    "esp32-s3": {
+      "interface": "wifi0",
+      "wifi": {
+        "mode": "ap",
+        "ssid": "SMFlow-Tank",
+        "ip": "192.168.4.1"
+      },
+      "port": 80,
+      "octetsPerTick": 128,
+      "maxConnections": 4
+    }
+  }
+}
